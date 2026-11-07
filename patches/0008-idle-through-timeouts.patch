@@ -1,0 +1,105 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0008] a responder's idle count runs through a header or response that is cut off, and a timeout does not restart it
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched file keeps NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md LP-8.3 ("The count runs from the last bus event, whatever the core is doing", revision 15) and V-19 (the window (n*U, (n+1)*U] from the last
+event, for every kind of last event), with LP-11.9 (an event the core is told of restarts the count; activity is LIN_NO_EVENT with the timeout flag clear); ISO 17987-6 PT-CT 64.4 to
+64.7 (after a break and sync field, or a frame cut off after a data byte, the bus recessive or dominant: 4 s < t_SLEEP < 10 s from the last transition) and LIN 2.2A 2.6.3 (inactivity is no
+transition on the bus). Review defect RV-B-14 (reproduced on the bench model and on the S12X port); gap G-20; option (b), this patch.
+Defect: two things of lowlevel/lin.c made the count of a responder (LIN_SLAVE) stop or restart on the core's own account after a header or a response was cut off.
+  (i) lin_lld_timeout_service decremented idle_timeout_cnt only in `case LIN_NODE_STATE_IDLE`. While the node waited for the rest of a header (RECV_SYNC, RECV_PID) or a response
+      (RECV_DATA, SEND_DATA) the count did not run; it ran again only when the core's own timeout brought the node back to IDLE (9.0 to 9.4 ms after the end of a cut header's sync byte at
+      19.2 kbit/s: the 8-byte frame maximum counted from the break).
+  (ii) CallbackHandler ended with `idle_timeout_cnt = max_idle_timeout_cnt` for EVERY driver event, including the response timeout that the timer service reports as LIN_NO_EVENT with
+      timeoutCounterFlag set. A timeout is not bus activity, so a cut response restarted the count 5.5 to 5.7 ms after its last byte.
+  Configured 9999 ms at 500 us (the largest value V-19 accepts) the responder slept 10.0085 s after a cut header and 10.0049 to 10.0052 s (bench model and S12X port) after a cut frame
+  (outside PT-CT 64.4 to 64.7); 9990 ms passed and 9991 ms failed; the default 5000 ms and 4000 ms passed. The pause was at most the core's own frame timeout, X = (H + R8 + 1) * U.
+Change: (i) before the state switch, a responder whose node is in any awake state but IDLE (that is, not SLEEP_MODE, not UNINIT, not IDLE) decrements the count, and holds it at 0
+(it never wraps); in IDLE the case is exactly as before (the decrement, and at 0 the LIN_LLD_BUS_ACTIVITY_TIMEOUT callback, the reload and LIN_DRV_GoToSleepMode), so every tick counts once.
+The node goes to sleep from IDLE only: a count that ran out in another state (impossible for the configured 4000..10000 ms against frame timeouts of tens of ms) stays at 0 and puts the
+node to sleep at the first tick that finds it in IDLE, unless an event restarts it first. (ii) CallbackHandler no longer reloads the count when the event is LIN_NO_EVENT with
+timeoutCounterFlag set; every other event, LIN_NO_EVENT with the flag clear (the driver's report of a byte, a break or an edge) included, reloads it as before.
+Tick-level behaviour that changes: (1) a tick that finds a responder in any awake state other than IDLE now counts (it did not); (2) the response-timeout report no longer restarts the count.
+So after a header or a response cut off, the node sleeps (n*U, (n+1)*U] after the last event it was told of (the sync byte, the PID, a byte the port reports), no later than that, instead of
+after the core's own timeout as well; a frame that ends normally behaves as before (the node is back in IDLE before the next tick). Tick-level behaviour that does not change: the IDLE case
+(decrement, the timeout callback, the reload, the sleep, the baud-rate re-calculation), the frame timeouts and the return to IDLE after them, every event the core hands to the upper layers,
+the status word, the error flags, the wake-up path (patch 0005: a full count after any way out of sleep) and the commander (the supervision stays LIN_SLAVE only, patch 0001: a commander's
+count is never decremented, so the changed reload leaves it at its maximum as before). The node state the tick acts on is the one read at the start of the tick, as before.
+Measured at 9999 ms and 500 us, in ms after the end of the last byte the node received (the review's origin), at five timer phases on the bench model: complete frame 9999.08 to 9999.43 (unchanged);
+header cut after its sync byte 9999.00 to 9999.35 (10008.50 to 10008.85 before the patch); frame cut after its third data byte 9999.06 to 9999.46 (10004.86 to 10005.21 before), the same from the
+node's last event, the third data byte. On the S12X port (two phases): cut header 9999.00 to 9999.25 (10008.50 to 10008.75 before), cut frame 9999.71 to 9999.96 (10004.96 to 10005.21 before).
+Found with this patch and fixed afterwards in the bench model, not in the core (RV-B-15; the figures above are with the fix): the model raised no event for the data bytes of a response the node is
+receiving (LP-11.9 asks a port for one per byte), so the node's last event after a cut frame was the PID, 34 bit times (1.77 ms) before the end of the third data byte, and at 4000 ms the model slept 3998.46 to
+3998.71 ms after that byte (the core's own response timeout, which restarted the count 5.5 ms after the byte, used to hide it); and its vb_last_transition_ns() still counted the bytes of a response that a read-back
+error had cancelled (2.6 ms too late). The figures first published with this patch (9994.75 to 9995.10 ms, 10002.25 to 10002.60 ms before, 3995.9 to 3996.1 ms at 4000 ms) came from that origin.
+Not changed: the port's event conventions (LP-11.9), spec/, the generator (V-19, config.md section 5: no term for the core).
+Also: the marker macros (RV-D1-09): include/lin.h announces LIN_CORE_CARRIES_IDLE_THROUGH_TIMEOUTS, lin.c refuses to compile unless the generated lin_cfg.h defines
+LIN_CFG_CLAIMS_IDLE_THROUGH_TIMEOUTS (core.patches = ["idle-through-timeouts"]).
+Test: bench scenarios idle_window_complete (the control), idle_window_cut_header, idle_window_cut_response, idle_timeout_event_is_not_activity and idle_count_runs_out_while_waiting (tests/bench/bench_pair.c, run by tests/test_bench.py
+at 4000, 5000 and 9999 ms and at five phases of the 500 us timer: strictly inside 4 s < t < 10 s from the last byte the node received, and from the node's last event never before the configured time and at most
+one tick late; the last scenario forces the count to run out while the node waits for a PID: it stays at 0 and the node sleeps at its first tick in IDLE). They fail on the stock core and on a core with 0001 to 0007 only
+(BenchWithoutPatch0008 in tests/test_bench.py; at 9999 ms the cut frames end after 10 s) and pass with it; each part is needed (BenchHalfPatch0008: a patched core without the running part fails the cut header,
+cut response and run-out scenarios, one without the reload part fails the timeout-report scenario and the cut response, one whose count wraps instead of holding at 0 fails the run-out scenario);
+BenchResponderTrace compares the responder's node state, status word, driver event count and the commander's word at every timer tick of a mixed run with a header and a frame cut off, on a core with 0001 to 0007
+and on the patched core (equal; the idle count is never above the other one); IdleThroughTimeouts in tests/test_patches.py checks what the patch touches and that every other bench scenario prints and returns the
+same. tests/review/repro_RV-B-14.py exits 0 on the bench model and on the S12X port.
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack, after the patches before it (the tests and the build scripts do it in name order).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -43,6 +43,7 @@
+ #define LIN_CORE_CARRIES_SLEEP_AND_IDLE 1U
+ #define LIN_CORE_CARRIES_COMMANDER_BUS_ACTIVITY 1U
+ #define LIN_CORE_CARRIES_NO_TL_DESCRIPTOR 1U
++#define LIN_CORE_CARRIES_IDLE_THROUGH_TIMEOUTS 1U
+ 
+ /*******************************************************************************
+  * Definitions
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -70,6 +70,12 @@
+  * reports matches this core (RV-D1-09). */
+ #ifndef LIN_CFG_CLAIMS_NO_TL_DESCRIPTOR
+ #error "core patch no-tl-descriptor is applied: add it to core.patches of the generator configuration"
++#endif
++
++/* lin-tools patch idle-through-timeouts: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_IDLE_THROUGH_TIMEOUTS
++#error "core patch idle-through-timeouts is applied: add it to core.patches of the generator configuration"
+ #endif
+ 
+ /*******************************************************************************
+@@ -498,6 +504,16 @@
+     /* Callback to transport layer to handle N_As and N_Cr timeout for LIN 2.1 and above*/
+     (void)LIN_TL_CALLBACK_HANDLER(iii, TL_TIMEOUT_SERVICE, 0);
+ #endif /*(SUPPORT_PROTOCOL_21 == 1)*/
++    /* lin-tools patch 0008 (spec/lincp-profile.md LP-8.3, V-19; ISO 17987-6 PT-CT 64.4 to 64.7): a responder's idle count runs in every awake node state, not only in
++     * IDLE, so that waiting for the rest of a header or of a response does not pause it. In IDLE the case below decrements it and acts on it, as before; here it is
++     * decremented in every other state but sleep and uninitialised, and held at 0 (the node goes to sleep from IDLE only: a count that ran out in another state
++     * sleeps the node at the first tick that finds it in IDLE, unless an event restarts it first). */
++    if (((bool)LIN_SLAVE == g_lin_protocol_user_cfg_array[iii].function) && (LIN_NODE_STATE_IDLE != linState.currentNodeState) &&
++        (LIN_NODE_STATE_SLEEP_MODE != linState.currentNodeState) && (LIN_NODE_STATE_UNINIT != linState.currentNodeState) &&
++        (prot_state_ptr->idle_timeout_cnt > 0U))
++    {
++        prot_state_ptr->idle_timeout_cnt--;
++    }
+     switch (linState.currentNodeState)
+     {
+         case LIN_NODE_STATE_IDLE:
+@@ -675,7 +691,12 @@
+             break;
+     }
+ 
+-    prot_state_ptr->idle_timeout_cnt = prot_user_config_ptr->max_idle_timeout_cnt;
++    /* lin-tools patch 0008 (LP-11.9): every event restarts the idle count but the timer service's response timeout (LIN_NO_EVENT with the timeout flag set), which is not
++     * bus activity; LIN_NO_EVENT with the flag clear is the driver's report of a byte, a break or an edge and restarts it as before */
++    if ((LIN_NO_EVENT != linCurrentState->currentEventId) || (linCurrentState->timeoutCounterFlag != (bool)1U))
++    {
++        prot_state_ptr->idle_timeout_cnt = prot_user_config_ptr->max_idle_timeout_cnt;
++    }
+     /*
+      * @violates MISRA 2012 Advisory Rule 8.13 Advisory
+      */

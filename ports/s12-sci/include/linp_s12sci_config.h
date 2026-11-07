@@ -1,0 +1,44 @@
+/*
+ * SPDX-License-Identifier: BSD-3-Clause
+ * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+ *
+ * linp_s12sci_config.h - build-time configuration of the S12 SCI-only port (ports/s12-sci/): the byte engine of ports/s12x-xgate (src/linp_engine.c) run from CPU
+ * interrupts. Every source of this port that includes shared code is a one-line wrapper (src/linp_*_s12sci.c) that includes THIS file first, so that the macros below are
+ * in force before ports/s12x-xgate/include/linp_config.h gives its defaults (those use #ifndef). The firmware sets, with -D or before the wrapper is compiled:
+ *
+ *   LINP_PART_XET256 | LINP_PART_G96     the part (exactly one; ports/s12-sci/DESIGN.md section 1.3)
+ *   LINP_BUS_HZ                          the bus clock (one definition: the firmware's MCU_BUS_FREQ); the divisor is computed from it
+ *   LINP_SCI0_ENABLED .. LINP_SCI2_ENABLED   which SCIs carry a LIN interface (the generator's `hardware` index is the SCI number)
+ *   LINP_SCI_IRQ_LEVEL, LINP_TICK_IRQ_LEVEL  CPU interrupt level of the LIN SCIs and of the timeout tick (S12XET256 only; default 1 = the RTI's)
+ *
+ * and may set any other macro of linp_config.h (LINP_FIRST_HEADER_LOST, LINP_BERRM, LINP_TRACE_DEPTH, ...) as in the XGATE port.
+ */
+#ifndef LINP_S12SCI_CONFIG_H
+#define LINP_S12SCI_CONFIG_H
+
+/* The engine runs on the CPU: the XGATE hand-off of rung 1 becomes function calls (DESIGN.md section 3). */
+#ifdef LINP_ENGINE_ON_XGATE
+#undef LINP_ENGINE_ON_XGATE
+#endif
+#define LINP_ENGINE_ON_XGATE 0
+
+/* The SCI block version of the part's HAL (linp_hal.h): 5 = S12SCIV5. */
+#ifndef LINP_SCI_VERSION
+#define LINP_SCI_VERSION 5
+#endif
+
+/* CPU interrupt priority of the LIN SCI and of the timeout tick, as the part's interrupt module gives it (S12XINTV2: seven levels, S12SINTV1: none, fixed by vector address).
+   1 is the RTI's reset level: the pure comparison (INTEGRATION.md section 4). Anything above the RTI's level makes the engine preempt l_sch_tick;
+   the port then defers the core's callbacks and the timeout service to a doorbell at the RTI's level (linp_hal_s12sci.c, DESIGN.md section 5): INTEGRATION.md says what it costs. */
+#ifndef LINP_SCI_IRQ_LEVEL
+#define LINP_SCI_IRQ_LEVEL 1
+#endif
+#ifndef LINP_TICK_IRQ_LEVEL
+#define LINP_TICK_IRQ_LEVEL 1
+#endif
+/* the application's RTI level (where l_sch_tick runs): the level the doorbell and everything that calls the core run at. Reset value 1 on the S12XE. */
+#ifndef LINP_RTI_IRQ_LEVEL
+#define LINP_RTI_IRQ_LEVEL 1
+#endif
+
+#endif /* LINP_S12SCI_CONFIG_H */

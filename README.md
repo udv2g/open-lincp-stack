@@ -1,0 +1,87 @@
+# open-LINCP-stack
+
+An open LIN stack for small MCUs: NXP's BSD-3-Clause LIN core, a generator that turns an LDF into the configuration code the core expects, UART-based ports (S12/S12X with and
+without the XGATE), a minimal core for parts with very little RAM, a host test bench with a virtual LIN bus, and a guide to porting all of it to another MCU. It targets the LIN
+profile of SAE J3068 (LIN-CP, the LIN communication of EV charging).
+
+## Why
+
+* NXP has released the core of a LIN stack as open source under BSD-3-Clause (`mcux-lin_stack`). It is missing parts a product needs: a generator that turns an LDF (LIN description
+  file) into the configuration code the core expects, and low-level UART drivers for more MCUs. NXP's driver covers one UART (the LPUART); a LIN transceiver is driven through a UART,
+  so each MCU family needs its own driver.
+* This repository adds those parts: a generator, ports to S12/S12X (including the XGATE coprocessor), a template and a porting guide for the next MCU, and the tests that tell you a
+  port is right.
+* The vendored core stays unchanged in `upstream/`; the changes it needs are kept as patches in `patches/`, each tied to a requirement and a test (`docs/core-gaps-and-patches.md`).
+
+## What is in it
+
+| Part | What | Where |
+|---|---|---|
+| The open core | NXP's `mcux-lin_stack`, verbatim, plus eight patches that make it meet the profile | `upstream/`, `patches/` |
+| The generator | LDF plus a TOML configuration in, `lin_cfg.c`, `lin_cfg.h`, `lin_app_names.h` and `frames.json` out; validates the LDF against the profile | `src/lingen/`, `docs/GENERATOR.md` |
+| The lite core | a minimal LIN-CP core written from the specification, for parts with about 2 KB of RAM or less to spare; a smaller seam to port | `lite/` |
+| Ports | the seam of the open core on S12X with the byte engine on the XGATE, and on S12 and S12X from CPU interrupts | `ports/s12x-xgate/`, `ports/s12-sci/` |
+| A port template | the skeleton of a port for an imaginary UART, compiling and linking as it stands | `ports/template/` |
+| The specification | the behaviour a node must have, as facts and requirements with stable ids | `spec/` |
+| The host bench | a virtual LIN bus with driver models: every port scenario runs on the host, no hardware needed | `tests/` |
+| Documents | porting guide, architecture, footprint, platform facts, compiler notes | `docs/` |
+
+## Quick start
+
+You need Python 3.11 or newer (standard library only), a C compiler (gcc or clang), POSIX `patch` and `sh`.
+
+```sh
+# generate the configuration of the open core from an LDF (a fixture LDF and configuration as the example)
+PYTHONPATH=src python3 -m lingen --ldf tests/fixtures/bus.ldf --config tests/fixtures/single.toml --out build/lin/
+
+# the host tests and benches (several minutes; the bench sweeps many timer phases)
+python3 -I -m unittest discover -s tests
+
+# one test module
+python3 -I -m unittest discover -s tests -p 'test_pid.py'
+```
+
+`docs/GENERATOR.md` describes the inputs, the outputs and the validators; `spec/config.md` is the reference for the TOML configuration.
+
+## Hardware support
+
+Support is labelled honestly: **tested** means run on a part, **builds** means compiled and linked for that target, **host-simulated** means run against register-level models only
+(`docs/HARDWARE-MATRIX.md`).
+
+| Target | Port | Status |
+|---|---|---|
+| MC9S12XET256 (S12XE, SCI v5, XGATE) | `ports/s12x-xgate/` | **tested** by the authors on a part: an hour of traffic with every error counter at 0, sleep and wake in both directions; the record, with the bus captures and a decoder to check it, is [`tests/results/s12x-xgate/2026-10-20-xet256/`](tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md) (an early build of the port; a run of the present files is still to do) |
+| MC9S12XET256 with the engine on the CPU; MC9S12G96 (S12G, SCI v5) | `ports/s12-sci/` | **builds**, **host-simulated** |
+| any part, small RAM | `lite/` | **host-simulated**; sized for an 8 KB part with two commanders and for an 8-bit part (`docs/footprint.md`); the adapters from the S12 engines to its seam are not written yet (`lite/DESIGN.md` section 10) |
+| LPC55S3x FLEXCOMM, STM32 USART, LPUART, KEA UART, S08 SCI and others | none | planned; start from `ports/template/` |
+
+## Porting to another MCU
+
+[`docs/PORTING.md`](docs/PORTING.md) is the guide: what your hardware must provide (a UART with break detection, a periodic timer, a critical section), the 19 symbols of the seam rule by
+rule, the execution models, the three steps that prove a port, and the pitfalls each of which was a defect once. [`ports/template/`](ports/template/) is the skeleton to start from;
+[`docs/platforms/s12-s12x.md`](docs/platforms/s12-s12x.md) shows what the platform facts of one family look like when written down.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `upstream/mcux-lin_stack/` | verbatim BSD-3 snapshot of NXP's stack (`upstream/UPSTREAM.md`) |
+| `patches/` | our changes to the vendored core as patches (`patches/README.md`); `upstream/` itself is never edited |
+| `src/` | the generator (`lingen`) |
+| `lite/` | the lite core |
+| `ports/` | the ports, the template and the HC12 `stdint.h`/`stdbool.h` shims |
+| `spec/` | the specification: profile, LDF subset, model, configuration, interface names |
+| `docs/` | guides and platform notes; `docs/reviews/` holds the independent review's defect register and part reports |
+| `tests/` | the host bench, the virtual LIN bus, per-port tests, the review reproducers; `tests/results/` the format of a validation record |
+| `tools/` | `tools/ci/run_all.sh` (the whole suite, as CI runs it) and `tools/patches/build_patches.py` (regenerates the patch files) |
+
+## Contributing
+
+Ports to new MCUs are the main need; generator fixes, tests, defect reports and documentation are welcome too. [`CONTRIBUTING.md`](CONTRIBUTING.md) says where code may come from, how to
+build and test, and how to report a defect. Write from public sources (the standards, the MCU reference manual, this repository's `spec/` and the BSD core) and do not paste code you cannot license under BSD-3-Clause.
+
+## Licence
+
+BSD-3-Clause. Upstream files keep NXP's notices (`upstream/mcux-lin_stack/LICENSE`); everything else is copyright the Systems and Standards Group, Institute of Energy Conversion,
+University of Delaware (`LICENSE`). Every new source file carries `SPDX-License-Identifier: BSD-3-Clause` and that copyright line. [`THIRD-PARTY.md`](THIRD-PARTY.md) lists what is
+not ours.

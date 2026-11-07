@@ -1,0 +1,46 @@
+/*
+ * SPDX-License-Identifier: BSD-3-Clause
+ * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+ *
+ * Test fixture written for this repository. Two nodes, two frames: with the commander on the SECOND interface (bench_last.toml) the frame
+ * the commander subscribes to is the last one in the global frame buffer (RV-D2-09).
+ */
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: Cmdr, 1 ms, 0 ms;
+  Slaves: Resp;
+}
+
+Signals {
+  Order:  8,  0x11,   Cmdr, Resp;
+  Answer: 16, 0x2233, Resp, Cmdr;
+}
+
+Frames {
+  FOrder: 1, Cmdr, 2 {
+    Order, 0;
+  }
+  FAnswer: 20, Resp, 3 {
+    Answer, 4;
+  }
+}
+
+Node_attributes {
+  Resp {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x01;
+    initial_NAD = 0x01;
+    product_id = 0x7FFF, 0x0001, 0;
+  }
+}
+
+Schedule_tables {
+  S {
+    FOrder delay 10 ms;
+    FAnswer delay 10 ms;
+  }
+}

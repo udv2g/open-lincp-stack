@@ -1,0 +1,116 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0004] driver-event guards: foreign ids and a failed init touch no table
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched files keep NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md LP-11.3 (an event naming an id the node does not own is ignored) and LP-11.10 (a failed l_ifc_init returns non-zero and
+leaves every other call on the interface a safe no-op), gap G-12. Review defects RV-D1-03 and RV-D1-04.
+Gap closed: G-12. (a) lin_get_frame_index returns 0xFF for an id the node does not own; lin_update_tx and lin_handle_error used it unchecked as an index (a TX
+completion for a foreign id wrote element 255 of the frame flag table, an error event read element 255 of the frame table). (b) A failed l_ifc_init left
+master_data.schedule_start_entry_ptr NULL, and l_sch_set stored through it (a write at 0 + schedule handle: the register block on the S12X).
+Change: (a) lin_pid_resp_callback_handler returns at once for a completion or error event whose id is not 0xFF ("no id") and not in the node's table: no
+table indexed, no state or flag changed; the idle count (reloaded by lowlevel/lin.c after every callback) is not affected. lin_handle_error also stops indexing
+the frame table with 0xFF for an event without an id. (b) l_sch_set, l_sch_tick and l_ifc_goto_sleep return at once when the interface's
+schedule_start_entry_ptr is NULL, i.e. before a successful l_ifc_init.
+Also: the marker macros (RV-D1-09): LIN_CORE_CARRIES_DRIVER_EVENT_GUARDS / LIN_CFG_CLAIMS_DRIVER_EVENT_GUARDS (core.patches = ["driver-event-guards"]).
+Test: bench scenarios foreign_id_event_ignored and failed_init_safe (tests/bench/bench_pair.c) fail on the stock core and pass with this patch.
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack, after the patches before it (the tests and the build scripts do it in name order).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -39,6 +39,7 @@
+ #define LIN_CORE_CARRIES_COMMANDER_NO_IDLE_SLEEP 1U
+ #define LIN_CORE_CARRIES_COMMANDER_FLAG_AFTER_DATA 1U
+ #define LIN_CORE_CARRIES_S12_BUILD_ADAPTATIONS 1U
++#define LIN_CORE_CARRIES_DRIVER_EVENT_GUARDS 1U
+ 
+ /*******************************************************************************
+  * Definitions
+--- a/coreapi/lin_common_api.c
++++ b/coreapi/lin_common_api.c
+@@ -79,6 +79,10 @@
+             l_u8 tmp_entry = entry;
+             lin_master_data_t *master_data_ptr =
+                 &g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle];
++            if (NULL == master_data_ptr->schedule_start_entry_ptr)
++            {
++                return; /* lin-tools patch 0004: l_ifc_init has not succeeded: a safe no-op */
++            }
+             /* save the new schedule which is activated after the */
+             /* current schedule reaches its next schedule entry point */
+             master_data_ptr->previous_schedule_id = master_data_ptr->active_schedule_id;
+@@ -259,6 +263,10 @@
+     if (prot_user_config_ptr->function == (bool)LIN_MASTER)
+     {
+         master_data_ptr = &g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle];
++        if (NULL == master_data_ptr->schedule_start_entry_ptr)
++        {
++            return 0U; /* lin-tools patch 0004: l_ifc_init has not succeeded: a safe no-op */
++        }
+ 
+         lin_master_update_signal(iii);
+ 
+@@ -401,8 +409,9 @@
+     prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
+     master_data_ptr      = &g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle];
+ 
+-    if (prot_user_config_ptr->function == (bool)LIN_MASTER)
+-    {
++    if ((prot_user_config_ptr->function == (bool)LIN_MASTER) && (NULL != master_data_ptr->schedule_start_entry_ptr))
++    {
++        /* lin-tools patch 0004: before a successful l_ifc_init this is a safe no-op */
+         /* Set active schedule as GOTO_SLEEP_SCHEDULE */
+         /* current schedule reaches its next schedule entry point */
+         master_data_ptr->previous_schedule_id = master_data_ptr->active_schedule_id;
+--- a/coreapi/lin_common_proto.c
++++ b/coreapi/lin_common_proto.c
+@@ -49,6 +49,15 @@
+  *END**************************************************************************/
+ void lin_pid_resp_callback_handler(l_ifc_handle iii, const lin_lld_event_id_t event_id, l_u8 id)
+ {
++    /* lin-tools patch 0004: an event that names an id this node does not own is ignored (0xFF means: no id); nothing is indexed or changed */
++    if (((event_id == LIN_LLD_TX_COMPLETED) || (event_id == LIN_LLD_RX_COMPLETED) || (event_id == LIN_LLD_PID_ERR) ||
++         (event_id == LIN_LLD_FRAME_ERR) || (event_id == LIN_LLD_CHECKSUM_ERR) || (event_id == LIN_LLD_READBACK_ERR) ||
++         (event_id == LIN_LLD_NODATA_TIMEOUT) || (event_id == LIN_LLD_LAST_RESPONSE_SHORT_ERR)) &&
++        (id != 0xFFU) && (lin_get_frame_index(iii, id) == 0xFFU))
++    {
++        return;
++    }
++
+     switch (event_id)
+     {
+         case LIN_LLD_PID_OK:
+@@ -468,7 +477,7 @@
+             /* Check if frame type is event trigger */
+             /* Find the corresponding frame */
+ 
+-            if (LIN_FRM_EVNT == prot_user_config_ptr->frame_tbl_ptr[frame_index].frm_type)
++            if ((0xFFU != frame_index) && (LIN_FRM_EVNT == prot_user_config_ptr->frame_tbl_ptr[frame_index].frm_type))
+             {
+ #if (SUPPORT_MASTER_MODE == 1U)
+                 if (prot_user_config_ptr->function == (bool)LIN_MASTER)
+@@ -503,7 +512,7 @@
+ #if (SUPPORT_PROTOCOL_21 == 1U)
+         if (prot_user_config_ptr->protocol_version == LIN_PROTOCOL_21)
+         {
+-            if (prot_state_ptr->error_in_response == 1U)
++            if ((prot_state_ptr->error_in_response == 1U) && (0xFFU != frame_index))
+             {
+                 lin_update_err_signal(iii, frame_index);
+             }
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -46,6 +46,12 @@
+  * reports matches this core (RV-D1-09). */
+ #ifndef LIN_CFG_CLAIMS_S12_BUILD_ADAPTATIONS
+ #error "core patch s12-build-adaptations is applied: add it to core.patches of the generator configuration"
++#endif
++
++/* lin-tools patch driver-event-guards: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_DRIVER_EVENT_GUARDS
++#error "core patch driver-event-guards is applied: add it to core.patches of the generator configuration"
+ #endif
+ 
+ /*******************************************************************************

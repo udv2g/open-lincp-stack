@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+# Hardware numbers of an application with two responders: SCI2 and SCI1.
+# Host bench: two responder interfaces from one LDF (the same node on both), on separate virtual buses.
+
+[core]
+state_in_cfg = false
+patches = ["commander-no-idle-sleep", "commander-flag-after-data", "s12-build-adaptations", "driver-event-guards", "sleep-and-idle", "commander-bus-activity", "no-tl-descriptor", "idle-through-timeouts"]    # the build applies every patches/*.patch; the core refuses a missing claim
+
+[interface.LI0]
+node     = "Resp"
+role     = "responder"
+hardware = 2
+
+[interface.LI1]
+node     = "Resp"
+role     = "responder"
+hardware = 1

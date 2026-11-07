@@ -1,0 +1,6 @@
+PORT samples: 120; with a non-zero error counter: 0
+LINK samples: 120; not complete/complete/permit and awake on both nodes: 0
+tick_replayed values seen: 3 
+lag_max values seen: 2 
+dec_max_us values seen: 268 274 
+thr_max_us values seen: 9 

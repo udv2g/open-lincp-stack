@@ -1,0 +1,11 @@
+sleep-attempt-capture.log: 20929 bytes
+frames with a good checksum: 1739; BAD CHECKSUM: 0; no response: 18; bad PID parity: 0; stray bytes: 7
+per id: 2 x167, 3 x164, 4 x82, 11 x84, 12 x82, 15 x164, 16 x167, 21 x163, 22 x167, 23 x164, 24 x168, 25 x167
+largest gap between two lines of the log: 0.021 s (after t=950.977)
+stray byte 0xff in the line at t=932.220
+stray byte 0xff in the line at t=932.220
+stray byte 0xff in the line at t=932.220
+stray byte 0xff in the line at t=932.220
+stray byte 0xff in the line at t=932.220
+stray byte 0xff in the line at t=932.220
+stray byte 0x20 in the line at t=932.220

@@ -1,0 +1,7 @@
+sleepwake-capture.log: 74041 bytes
+frames with a good checksum: 6170; BAD CHECKSUM: 0; no response: 0; bad PID parity: 0; stray bytes: 1
+per id: 0 x6, 1 x6, 2 x589, 3 x588, 4 x291, 5 x4, 6 x4, 7 x2, 8 x2, 9 x2, 11 x299, 12 x297, 15 x584, 16 x584, 21 x582, 22 x582, 23 x582, 24 x582, 25 x582, 60 x2
+largest gap between two lines of the log: 11.165 s (after t=642.922)
+gap of 11.124 s after t=605.943
+gap of 11.165 s after t=642.922
+stray byte 0x80 in the line at t=617.067

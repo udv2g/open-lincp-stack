@@ -1,0 +1,14 @@
+soak-capture.log.gz: 3980986 bytes
+frames with a good checksum: 331748; BAD CHECKSUM: 0; no response: 0; bad PID parity: 0; stray bytes: 10
+per id: 2 x31595, 3 x31595, 4 x15798, 11 x15797, 12 x15797, 15 x31595, 16 x31595, 21 x31595, 22 x31595, 23 x31595, 24 x31595, 25 x31596
+largest gap between two lines of the log: 0.022 s (after t=316.348)
+stray byte 0xd8 in the line at t=706.120
+stray byte 0x00 in the line at t=706.120
+stray byte 0x03 in the line at t=706.120
+stray byte 0xff in the line at t=706.120
+stray byte 0xff in the line at t=706.120
+stray byte 0xff in the line at t=706.120
+stray byte 0x00 in the line at t=706.120
+stray byte 0xff in the line at t=706.120
+stray byte 0xff in the line at t=706.120
+stray byte 0x24 in the line at t=706.120

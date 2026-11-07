@@ -1,0 +1,102 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0002] a commander's frame flag appears with its data, not before
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched files keep NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md LP-6.1 and gap G-10 (LIN 2.2A 7.2.3 with 2.2.4: a flag is set when the frame is considered received, which for a
+master is at the next time base tick). Review defect RV-D1-01.
+Gap closed: G-10. A commander copies a received frame into the signal buffer at the next l_sch_tick (lin_master_update_signal), but the frame flag was set at
+RX completion, up to one time base earlier: an application that reads the flag between the two saw the flag set and the previous frame's data (19.9 % of the
+frames at an application's 1.083 ms tick and call order).
+Change: lin_update_rx sets the frame flag at once only on a responder (whose data is already in place); on a commander it records the frame index in
+lin_master_data_t.frame_flag_index, and lin_master_update_signal, in the same l_sch_tick call that copies the data, sets the flag after the copy. Signal flags
+already waited for the tick; nothing else about flags changes (they are cleared only by the application). A responder behaves as before.
+Also: the marker macros (RV-D1-09): include/lin.h announces LIN_CORE_CARRIES_COMMANDER_FLAG_AFTER_DATA, lin.c refuses to compile unless the generated
+lin_cfg.h defines LIN_CFG_CLAIMS_COMMANDER_FLAG_AFTER_DATA (core.patches = ["commander-flag-after-data"]).
+Test: bench scenario flag_implies_data (tests/bench/bench_pair.c): the application reads the flag and the signal in an application's order, before l_sch_tick, at every
+tick phase: no flag without its data; it fails on the stock core (BenchStockCoreControl in tests/test_bench.py).
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack, after the patches before it (the tests and the build scripts do it in name order).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -37,6 +37,7 @@
+ /* lin-tools core patches carried by this copy (patches/README.md). lin_cfg.c refuses a configuration that claims a patch
+  * this file does not announce (core.patches in the generator configuration). */
+ #define LIN_CORE_CARRIES_COMMANDER_NO_IDLE_SLEEP 1U
++#define LIN_CORE_CARRIES_COMMANDER_FLAG_AFTER_DATA 1U
+ 
+ /*******************************************************************************
+  * Definitions
+@@ -542,6 +543,7 @@
+     l_u8 frm_size;                      /*!< Size of frame */
+     l_u8 flag_offset;                   /*!< Flag offset */
+     l_u8 flag_size;                     /*!< Flag size */
++    l_u8 frame_flag_index;              /*!< Frame flag waiting for its data (0xFF: none), lin-tools patch 0002 */
+     l_bool send_slave_res_flg;          /*!< Flag to send Slave Response Schedule */
+     l_bool send_functional_request_flg; /*!< Flag send Functional Request */
+ } lin_master_data_t;
+--- a/coreapi/lin_common_api.c
++++ b/coreapi/lin_common_api.c
+@@ -132,6 +132,13 @@
+         }
+ 
+         master_data_ptr->frm_offset = 0xFFFFU;
++    }
++
++    if (master_data_ptr->frame_flag_index != 0xFFU)
++    {
++        /* lin-tools patch 0002: the frame flag appears after the data it stands for, in the same call */
++        g_lin_frame_flag_handle_tbl[master_data_ptr->frame_flag_index] = true;
++        master_data_ptr->frame_flag_index = 0xFFU;
+     }
+ 
+     if (master_data_ptr->flag_offset != 0xFFU)
+@@ -437,6 +444,7 @@
+             master_data_ptr->flag_offset                 = 0xFFU;
+             master_data_ptr->frm_offset                  = 0xFFFFU;
+             master_data_ptr->flag_size                   = 0x00U;
++            master_data_ptr->frame_flag_index            = 0xFFU;
+             master_data_ptr->frm_size                    = 0x00U;
+             master_data_ptr->schedule_start_entry_ptr    = &lin_schedule_start_entry[0U];
+             master_data_ptr->send_slave_res_flg          = (bool)1;
+--- a/coreapi/lin_common_proto.c
++++ b/coreapi/lin_common_proto.c
+@@ -269,11 +269,10 @@
+                 break;
+         }
+ 
+-        /* Update rx frame flag */
+-        g_lin_frame_flag_handle_tbl[frame_index] = true;
+-
+         if ((bool)LIN_SLAVE == prot_user_config_ptr->function)
+         {
++            /* Update rx frame flag: the responder's data is in place (lin-tools patch 0002 keeps this order) */
++            g_lin_frame_flag_handle_tbl[frame_index] = true;
+             /* Update rx signal flags */
+             flag_offset = prot_user_config_ptr->frame_tbl_ptr[frame_index].flag_offset;
+             flag_size   = prot_user_config_ptr->frame_tbl_ptr[frame_index].flag_size;
+@@ -289,6 +288,8 @@
+             master_data_ptr = &g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle];
+             master_data_ptr->flag_offset = prot_user_config_ptr->frame_tbl_ptr[frame_index].flag_offset;
+             master_data_ptr->flag_size   = prot_user_config_ptr->frame_tbl_ptr[frame_index].flag_size;
++            /* lin-tools patch 0002: the commander's frame flag waits for its data; l_sch_tick sets it after the copy */
++            master_data_ptr->frame_flag_index = frame_index;
+         }
+ #endif /* End (SUPPORT_MASTER_MODE == 1U) */
+ 
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -34,6 +34,12 @@
+  * reports matches this core (RV-D1-09). */
+ #ifndef LIN_CFG_CLAIMS_COMMANDER_NO_IDLE_SLEEP
+ #error "core patch commander-no-idle-sleep is applied: add it to core.patches of the generator configuration"
++#endif
++
++/* lin-tools patch commander-flag-after-data: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_COMMANDER_FLAG_AFTER_DATA
++#error "core patch commander-flag-after-data is applied: add it to core.patches of the generator configuration"
+ #endif
+ 
+ /*******************************************************************************

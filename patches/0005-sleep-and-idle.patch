@@ -1,0 +1,89 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0005] sleep and idle: own wake-up restarts the idle count, commander sleeps after its own go-to-sleep, parked schedule starts at the next tick
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched files keep NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md LP-8.2 and gap G-14 (a commander sleeps after its own go-to-sleep frame was transmitted successfully, whatever schedule is
+active meanwhile), LP-8.3 and gap G-13 (leaving sleep by any route gives a full idle count; the node's own wake-up pulse restarts it), LP-3.3 and gap G-11 (a schedule
+selected while the commander is parked starts at the next tick). Review defects RV-D2-12, RV-D1-05, RV-D2-14 and RV-D1-02.
+Gaps closed: G-11, G-13, G-14. (1) lin_update_tx put the commander to sleep only if the active schedule was NULL when its go-to-sleep frame completed, so an
+application that selected another schedule while the frame was on the bus left the responders asleep and the commander awake. (2) lin_lld_tx_wake_up left the
+responder's idle count where it was, half-run after an application sleep: a node that woke itself was asleep again 0.03 to 2 s later. (3) l_sch_tick froze
+next_transmit_tick while the NULL schedule was active, so a schedule selected after a long park (or after the go-to-sleep schedule, or after l_ifc_init) started n-1
+ticks late: the countdown of a slot that ended long ago was still waiting.
+Change: (1) the commander sleeps when its transmitted id-60 frame carries the go-to-sleep command (first data byte 0), and no longer looks at the active schedule.
+(2) lin_lld_tx_wake_up reloads the idle count with the interface's maximum after the wake-up pulse was sent. (3) l_sch_tick keeps counting next_transmit_tick down
+while the active schedule is NULL, so a countdown spent during the park is zero when the application selects the next schedule, which then starts at the next tick; a
+schedule selected before the slot in progress has run out still waits for its end, the next entry point (LIN 7.2.4.2).
+Also: the marker macros (RV-D1-09): LIN_CORE_CARRIES_SLEEP_AND_IDLE / LIN_CFG_CLAIMS_SLEEP_AND_IDLE (core.patches = ["sleep-and-idle"]).
+Test: bench scenarios commander_sleeps_any_schedule, own_wake_up_restarts_idle and sch_start_latency (tests/bench/bench_pair.c) fail on the stock core and pass with this patch.
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack, after the patches before it (the tests and the build scripts do it in name order).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -40,6 +40,7 @@
+ #define LIN_CORE_CARRIES_COMMANDER_FLAG_AFTER_DATA 1U
+ #define LIN_CORE_CARRIES_S12_BUILD_ADAPTATIONS 1U
+ #define LIN_CORE_CARRIES_DRIVER_EVENT_GUARDS 1U
++#define LIN_CORE_CARRIES_SLEEP_AND_IDLE 1U
+ 
+ /*******************************************************************************
+  * Definitions
+--- a/coreapi/lin_common_api.c
++++ b/coreapi/lin_common_api.c
+@@ -371,6 +371,15 @@
+                 }
+             }
+         } /* End (LIN_SCH_TBL_NULL != active_schedule_struct_ptr->sch_tbl_type) */
++        else
++        {
++            /* lin-tools patch 0005: the countdown of the slot in progress keeps running while parked: a schedule selected after it has run out
++             * starts at the next tick, one selected before waits for the end of the slot */
++            if (0U != prot_state_ptr->next_transmit_tick)
++            {
++                prot_state_ptr->next_transmit_tick -= 1U;
++            }
++        }
+ 
+         /* In the master node the status word is updated in the l_sch_tick function*/
+         switch (prot_user_config_ptr->protocol_version)
+--- a/coreapi/lin_common_proto.c
++++ b/coreapi/lin_common_proto.c
+@@ -368,8 +368,10 @@
+     if (((bool)LIN_MASTER == prot_user_config_ptr->function) && (0x3CU == id))
+     {
+         master_data_ptr = &g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle];
+-        /* At this point, the schedule table is LIN_SCH_TBL_NULL */
+-        if (prot_user_config_ptr->schedule_tbl[master_data_ptr->active_schedule_id].sch_tbl_type == LIN_SCH_TBL_NULL)
++        /* lin-tools patch 0005: the go-to-sleep command (first data byte 0) was transmitted: the commander sleeps whatever schedule
++         * the application selected meanwhile */
++        (void)master_data_ptr;
++        if (0U == prot_state_ptr->response_buffer_ptr[0])
+         {
+             /* Set go to sleep flag in state structure */
+             prot_state_ptr->go_to_sleep_flg = true;
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -52,6 +52,12 @@
+  * reports matches this core (RV-D1-09). */
+ #ifndef LIN_CFG_CLAIMS_DRIVER_EVENT_GUARDS
+ #error "core patch driver-event-guards is applied: add it to core.patches of the generator configuration"
++#endif
++
++/* lin-tools patch sleep-and-idle: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_SLEEP_AND_IDLE
++#error "core patch sleep-and-idle is applied: add it to core.patches of the generator configuration"
+ #endif
+ 
+ /*******************************************************************************
+@@ -270,6 +276,8 @@
+     if (retVal == (l_u8)STATUS_SUCCESS)
+     {
+         retVal = (l_u8)LIN_LLD_OK;
++        /* lin-tools patch 0005: the node's own wake-up pulse restarts the idle count (a full count after any way out of sleep) */
++        g_lin_protocol_state_array[iii].idle_timeout_cnt = g_lin_protocol_user_cfg_array[iii].max_idle_timeout_cnt;
+     }
+ 
+     return retVal;

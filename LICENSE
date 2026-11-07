@@ -1,6 +1,9 @@
 BSD 3-Clause License
 
-Copyright (c) 2026, University of Delaware Vehicle-to-Grid
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+This licence covers the files written for this repository (everything outside `upstream/`).
+Files under `upstream/` keep their own notices (see `upstream/mcux-lin_stack/LICENSE`).
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:

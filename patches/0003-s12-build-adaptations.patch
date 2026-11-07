@@ -1,0 +1,306 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0003] lowlevel/lin.c, coreapi/lin_common_api.c: asserts below the declarations (S12(X) build)
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched files keep NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md LP-12.2 and gap G-7 item 3 (the core builds with the HC12 compiler).
+Gap closed: G-7 item 3 (review defect RV-A-04). CodeWarrior for S12(X) 5.2 accepts no declaration after a statement (C90), and 17 functions
+of these two files start with DEV_ASSERT (a statement) and declare their locals after it; the build had to delete the assertions with sed
+in a scratch copy, which also deleted the three that precede no declaration.
+Change: in every one of those 17 functions the assertion moves below the declarations, unchanged. Where a declaration's initialiser reads a
+table at the interface index (lin_lld_timeout_service, l_ifc_goto_sleep) the declaration is split from the initialisation, so that the
+assertion still runs before the read. No assertion is removed and no behaviour changes.
+Also: the marker macros (RV-D1-09): include/lin.h announces LIN_CORE_CARRIES_S12_BUILD_ADAPTATIONS, lin.c refuses to compile unless the
+generated lin_cfg.h defines LIN_CFG_CLAIMS_S12_BUILD_ADAPTATIONS (core.patches = ["s12-build-adaptations"]).
+Test: tests/test_patches.py compiles the stock and the patched files with -Wdeclaration-after-statement (stock: 17 warnings, patched: none)
+and the bench runs with live assertions (tests/stubs/fsl_common.h, LIN_STUB_LIVE_ASSERT=1); the build script of the HC12 build applies the
+patches instead of deleting the lines, and the S12(X) compile is clean.
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack, after the patches before it (the tests and the build scripts do it in name order).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -38,6 +38,7 @@
+  * this file does not announce (core.patches in the generator configuration). */
+ #define LIN_CORE_CARRIES_COMMANDER_NO_IDLE_SLEEP 1U
+ #define LIN_CORE_CARRIES_COMMANDER_FLAG_AFTER_DATA 1U
++#define LIN_CORE_CARRIES_S12_BUILD_ADAPTATIONS 1U
+ 
+ /*******************************************************************************
+  * Definitions
+--- a/coreapi/lin_common_api.c
++++ b/coreapi/lin_common_api.c
+@@ -65,9 +65,10 @@
+  *END**************************************************************************/
+ void l_sch_set(l_ifc_handle iii, l_schedule_handle schedule_iii, l_u8 entry)
+ {
++    const lin_protocol_user_config_t *prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
++
+     DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+     DEV_ASSERT((l_u8)schedule_iii < LIN_NUM_OF_SCHD_TBL);
+-    const lin_protocol_user_config_t *prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
+ 
+     /* Check if the interface is LIN Master */
+     if (prot_user_config_ptr->function == (bool)LIN_MASTER)
+@@ -239,7 +240,6 @@
+  *END**************************************************************************/
+ l_u8 l_sch_tick(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+     const lin_schedule_t *active_schedule_struct_ptr;
+     l_u8 *current_entry;
+     l_u8 frame_index;
+@@ -252,6 +252,8 @@
+     lin_protocol_state_t *prot_state_ptr                   = &g_lin_protocol_state_array[iii];
+ 
+     lin_master_data_t *master_data_ptr;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Check if the interface is LIN Master */
+     if (prot_user_config_ptr->function == (bool)LIN_MASTER)
+@@ -392,10 +394,12 @@
+  *END**************************************************************************/
+ void l_ifc_goto_sleep(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    const lin_protocol_user_config_t *prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
+-    lin_master_data_t *master_data_ptr = &g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle];
++    const lin_protocol_user_config_t *prot_user_config_ptr;
++    lin_master_data_t *master_data_ptr;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
++    prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
++    master_data_ptr      = &g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle];
+ 
+     if (prot_user_config_ptr->function == (bool)LIN_MASTER)
+     {
+@@ -421,7 +425,6 @@
+  *END**************************************************************************/
+ l_bool l_ifc_init(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+     lin_protocol_state_t *prot_state_ptr = &g_lin_protocol_state_array[iii];
+ #if (SUPPORT_MASTER_MODE == 1U)
+     const lin_protocol_user_config_t *prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
+@@ -429,6 +432,8 @@
+     lin_master_data_t *master_data_ptr;
+ #endif /* End (SUPPORT_MASTER_MODE == 1U) */
+     l_bool ret_val;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+     prot_state_ptr->diagnostic_mode = DIAG_NONE;
+ 
+     /* Call Low level initialization function */
+@@ -486,10 +491,10 @@
+  *END**************************************************************************/
+ l_u16 l_ifc_read_status(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+     l_u16 tmp_word_status                = 0U;
+     lin_protocol_state_t *prot_state_ptr = &g_lin_protocol_state_array[iii];
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+     tmp_word_status                      = ((l_u16)prot_state_ptr->word_status.last_pid << 8U);
+     if (prot_state_ptr->word_status.save_config_flg == 1U)
+     {
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -40,6 +40,12 @@
+  * reports matches this core (RV-D1-09). */
+ #ifndef LIN_CFG_CLAIMS_COMMANDER_FLAG_AFTER_DATA
+ #error "core patch commander-flag-after-data is applied: add it to core.patches of the generator configuration"
++#endif
++
++/* lin-tools patch s12-build-adaptations: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_S12_BUILD_ADAPTATIONS
++#error "core patch s12-build-adaptations is applied: add it to core.patches of the generator configuration"
+ #endif
+ 
+ /*******************************************************************************
+@@ -96,14 +102,14 @@
+  *END**************************************************************************/
+ l_bool lin_lld_init(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+     l_u32 lin_hardware_instance;
+     l_u8 index;
+     l_u8 ret_val                                           = (l_u8)LIN_LLD_ERROR;
+     const lin_protocol_user_config_t *prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
+     lin_protocol_state_t *prot_state_ptr                   = &g_lin_protocol_state_array[iii];
+     static l_u8 lin_lld_response_buffer[LIN_NUM_OF_IFCS][10];
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     prot_state_ptr->response_buffer_ptr = lin_lld_response_buffer[iii];
+     /* Get the LIN hardware instance number */
+@@ -165,10 +171,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_deinit(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    l_u32 lin_hardware_instance;
+-    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++    l_u32 lin_hardware_instance;
++    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -188,10 +194,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_get_state(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+     l_u32 lin_hardware_instance;
+     l_u8 retVal;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -211,11 +217,11 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_tx_header(l_ifc_handle iii, l_u8 id)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+     l_u32 lin_hardware_instance;
+     lin_protocol_state_t *prot_state_ptr = &g_lin_protocol_state_array[iii];
+     l_u8 retVal                          = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -244,10 +250,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_tx_wake_up(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    l_u32 lin_hardware_instance;
+-    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++    l_u32 lin_hardware_instance;
++    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -272,10 +278,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_int_enable(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    l_u32 lin_hardware_instance;
+-    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++    l_u32 lin_hardware_instance;
++    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -295,10 +301,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_int_disable(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    l_u32 lin_hardware_instance;
+-    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++    l_u32 lin_hardware_instance;
++    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -318,10 +324,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_ignore_response(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    l_u32 lin_hardware_instance;
+-    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++    l_u32 lin_hardware_instance;
++    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -341,10 +347,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_set_low_power_mode(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    l_u32 lin_hardware_instance;
+-    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++    l_u32 lin_hardware_instance;
++    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -365,11 +371,11 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_set_response(l_ifc_handle iii, l_u8 response_length)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+     l_u32 lin_hardware_instance;
+     l_u8 retVal = (l_u8)LIN_LLD_ERROR;
+     const l_u8 *buffer;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Check if response_length is from 1 to 8 */
+     if ((response_length <= 8U) && (response_length != 0U))
+@@ -406,10 +412,10 @@
+  *END**************************************************************************/
+ l_u8 lin_lld_rx_response(l_ifc_handle iii, l_u8 response_length)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-
+-    l_u32 lin_hardware_instance;
+-    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++    l_u32 lin_hardware_instance;
++    l_u8 retVal = (l_u8)LIN_LLD_ERROR;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+ 
+     /* Get the LIN hardware instance number */
+     lin_hardware_instance = g_lin_virtual_ifc[iii];
+@@ -442,11 +448,15 @@
+  *END**************************************************************************/
+ void lin_lld_timeout_service(l_ifc_handle iii)
+ {
+-    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
+-    l_u32 lin_hardware_instance          = g_lin_virtual_ifc[iii];
+-    lin_state_t linState                 = s_lin_state_array[iii];
+-    lin_protocol_state_t *prot_state_ptr = &g_lin_protocol_state_array[iii];
++    l_u32 lin_hardware_instance;
++    lin_state_t linState;
++    lin_protocol_state_t *prot_state_ptr;
+     l_u8 index;
++
++    DEV_ASSERT((l_u8)iii < LIN_NUM_OF_IFCS);
++    lin_hardware_instance = g_lin_virtual_ifc[iii];
++    linState              = s_lin_state_array[iii];
++    prot_state_ptr        = &g_lin_protocol_state_array[iii];
+ 
+     LIN_DRV_TimeoutService(lin_hardware_instance);
+ #if (SUPPORT_PROTOCOL_21 == 1U)

@@ -1,0 +1,242 @@
+[ 706.100] soak start, 3600 s
+[ 713.908] t=7 PORT brk=35163 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=18421 tx_ok=16741 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 713.908] t=7 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 744.055] t=37 PORT brk=38269 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=20048 tx_ok=18221 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 744.055] t=37 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 774.202] t=68 PORT brk=41026 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=21491 tx_ok=19534 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 774.202] t=68 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 804.349] t=98 PORT brk=43782 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=22936 tx_ok=20846 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 804.350] t=98 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 834.497] t=128 PORT brk=46539 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=24379 tx_ok=22159 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 834.497] t=128 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 864.645] t=158 PORT brk=49296 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=25824 tx_ok=23471 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 864.645] t=158 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 894.793] t=188 PORT brk=52052 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=27267 tx_ok=24785 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 894.793] t=188 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 924.940] t=218 PORT brk=54809 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=28711 tx_ok=26097 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 924.940] t=218 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 955.089] t=248 PORT brk=57566 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=30156 tx_ok=27409 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 955.089] t=248 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 985.236] t=279 PORT brk=60322 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=31599 tx_ok=28723 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 985.236] t=279 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[  15.384] t=309 PORT brk=63079 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=33043 tx_ok=30035 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  15.384] t=309 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[  45.532] t=339 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=34487 tx_ok=31348 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  45.532] t=339 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[  75.680] t=369 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=35932 tx_ok=32660 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  75.680] t=369 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 105.828] t=399 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=37375 tx_ok=33973 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 105.828] t=399 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 135.976] t=429 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=38820 tx_ok=35285 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 135.976] t=429 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 166.124] t=460 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=40263 tx_ok=36599 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 166.124] t=460 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 196.272] t=490 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=41707 tx_ok=37911 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 196.272] t=490 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 226.420] t=520 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=43151 tx_ok=39224 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 226.420] t=520 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 256.568] t=550 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=44595 tx_ok=40537 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 256.568] t=550 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 286.716] t=580 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=46039 tx_ok=41849 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 286.716] t=580 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 316.864] t=610 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=47483 tx_ok=43162 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 316.864] t=610 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 347.011] t=640 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=48927 tx_ok=44475 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 347.011] t=640 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 377.159] t=671 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=50371 tx_ok=45787 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 377.159] t=671 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 407.307] t=701 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=51815 tx_ok=47100 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 407.307] t=701 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 437.455] t=731 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=53258 tx_ok=48413 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 437.455] t=731 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 467.603] t=761 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=54703 tx_ok=49725 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 467.603] t=761 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 497.751] t=791 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=56147 tx_ok=51038 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 497.751] t=791 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 527.899] t=821 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=57591 tx_ok=52350 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 527.899] t=821 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 558.047] t=851 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=59034 tx_ok=53664 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 558.047] t=851 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 588.195] t=882 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=60479 tx_ok=54976 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 588.195] t=882 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 618.343] t=912 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=61922 tx_ok=56289 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 618.343] t=912 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 648.491] t=942 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=63367 tx_ok=57601 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 648.491] t=942 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 678.639] t=972 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=64810 tx_ok=58915 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 678.639] t=972 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 708.787] t=1002 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=60227 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 708.787] t=1002 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 738.935] t=1032 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=61539 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 738.935] t=1032 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 769.083] t=1062 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=62853 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 769.083] t=1062 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 799.231] t=1093 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=64165 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 799.231] t=1093 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 829.379] t=1123 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65478 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 829.379] t=1123 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 859.527] t=1153 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 859.527] t=1153 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 889.675] t=1183 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 889.675] t=1183 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 919.823] t=1213 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 919.823] t=1213 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 949.970] t=1243 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 949.971] t=1243 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 980.118] t=1274 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 980.118] t=1274 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[  10.266] t=1304 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  10.266] t=1304 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[  40.414] t=1334 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  40.414] t=1334 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[  70.562] t=1364 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  70.562] t=1364 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 100.710] t=1394 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 100.710] t=1394 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 130.858] t=1424 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 130.858] t=1424 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 161.006] t=1454 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 161.006] t=1454 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 191.154] t=1485 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 191.154] t=1485 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 221.302] t=1515 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 221.302] t=1515 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 251.450] t=1545 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 251.450] t=1545 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 281.599] t=1575 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 281.599] t=1575 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 311.747] t=1605 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 311.747] t=1605 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 341.895] t=1635 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 341.895] t=1635 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 372.043] t=1665 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 372.043] t=1665 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 402.192] t=1696 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 402.192] t=1696 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 432.398] t=1726 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 432.398] t=1726 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 462.546] t=1756 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 462.546] t=1756 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 492.694] t=1786 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 492.694] t=1786 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 522.843] t=1816 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 522.843] t=1816 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 552.991] t=1846 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 552.991] t=1846 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 583.139] t=1877 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 583.139] t=1877 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 613.288] t=1907 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 613.288] t=1907 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 643.494] t=1937 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 643.494] t=1937 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 673.642] t=1967 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 673.642] t=1967 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 703.790] t=1997 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 703.790] t=1997 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 733.939] t=2027 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 733.939] t=2027 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 764.087] t=2057 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 764.087] t=2057 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 794.235] t=2088 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 794.235] t=2088 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 824.384] t=2118 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 824.384] t=2118 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 854.532] t=2148 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 854.532] t=2148 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 884.738] t=2178 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 884.738] t=2178 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 914.886] t=2208 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 914.886] t=2208 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 945.035] t=2238 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 945.035] t=2238 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 975.183] t=2269 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 975.183] t=2269 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[   5.389] t=2299 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[   5.389] t=2299 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[  35.538] t=2329 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  35.538] t=2329 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[  65.686] t=2359 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  65.686] t=2359 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[  95.834] t=2389 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[  95.834] t=2389 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 125.982] t=2419 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=268 thr_max_us=9
+[ 125.982] t=2419 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 156.131] t=2450 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 156.131] t=2450 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 186.279] t=2480 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 186.279] t=2480 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 216.427] t=2510 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 216.427] t=2510 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 246.576] t=2540 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 246.576] t=2540 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 276.724] t=2570 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 276.724] t=2570 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 306.872] t=2600 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 306.873] t=2600 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 337.079] t=2630 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 337.079] t=2630 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 367.285] t=2661 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 367.285] t=2661 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 397.434] t=2691 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 397.434] t=2691 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 427.582] t=2721 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 427.582] t=2721 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 457.730] t=2751 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 457.730] t=2751 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 487.937] t=2781 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 487.937] t=2781 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 518.085] t=2811 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 518.085] t=2811 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 548.233] t=2842 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 548.233] t=2842 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 578.381] t=2872 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 578.381] t=2872 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 608.529] t=2902 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 608.529] t=2902 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 638.677] t=2932 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 638.677] t=2932 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 668.826] t=2962 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 668.826] t=2962 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 699.032] t=2992 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 699.032] t=2992 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 729.239] t=3023 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 729.239] t=3023 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[ 759.387] t=3053 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 759.387] t=3053 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 789.536] t=3083 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 789.536] t=3083 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 819.684] t=3113 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 819.684] t=3113 LINK ev=complete/complete/permit sleep=awake state=6 | se=complete/complete/permit sleep=awake
+[ 849.891] t=3143 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 849.891] t=3143 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 880.039] t=3173 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 880.039] t=3173 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 910.188] t=3204 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 910.188] t=3204 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 940.336] t=3234 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 940.336] t=3234 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 970.485] t=3264 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 970.485] t=3264 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[   0.633] t=3294 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[   0.633] t=3294 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[  30.782] t=3324 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[  30.782] t=3324 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[  60.930] t=3354 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[  60.930] t=3354 LINK ev=complete/complete/permit sleep=awake state=4 | se=complete/complete/permit sleep=awake
+[  91.078] t=3384 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[  91.078] t=3384 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 121.227] t=3415 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 121.227] t=3415 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 151.375] t=3445 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 151.375] t=3445 LINK ev=complete/complete/permit sleep=awake state=7 | se=complete/complete/permit sleep=awake
+[ 181.582] t=3475 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 181.582] t=3475 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 211.730] t=3505 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 211.730] t=3505 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 241.937] t=3535 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 241.937] t=3535 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 272.085] t=3565 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 272.085] t=3565 LINK ev=complete/complete/permit sleep=awake state=2 | se=complete/complete/permit sleep=awake
+[ 302.233] t=3596 PORT brk=65535 fe=0 ovr=0 nf=0 csum=0 rdbk=0 berr=0 hdr=0 shrt=0 wake=1 rx_ok=65535 tx_ok=65535 stale=0 evdrop=0 orphan=0 cmd_drop=0 evt_stale=0 tick_replayed=3 tick_lost=0 lag_max=2 hand_max=2 dec_max_us=274 thr_max_us=9
+[ 302.233] t=3596 LINK ev=complete/complete/permit sleep=awake state=9 | se=complete/complete/permit sleep=awake
+[ 332.234] soak end after 120 samples

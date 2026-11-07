@@ -1,0 +1,149 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0006] a commander's status word reports bus activity only when there was some
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched files keep NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md LP-7.4 (the status word is optional; where it is kept it follows LIN 2.2A 7.2.5.8) and LIN 2.2A 7.2.5.8, l_ifc_read_status
+(the word is read-reset; "Bus activity will be set if the node has detected bus activity on the bus"), with 2.6.3 (activity is a transition between recessive and
+dominant; inactivity is none). Review defect RV-D1-08 (NIT; patched, not documented).
+Defect: a commander updates its status word only in l_sch_tick, which called lin_update_word_status_lin21 with the event LIN_LLD_PID_OK at every tick; that function
+sets the bus-activity bit for every event except LIN_LLD_BUS_ACTIVITY_TIMEOUT. So bit 4 was set on every tick, also for a commander parked in the NULL schedule on a
+silent bus: a read after 500 ms of silence still showed it. (The responder's word is updated by its driver events and was right.)
+Change: lin_master_data_t gains bus_activity_seen. It is set (a) by the driver callback (lowlevel/lin.c CallbackHandler) for every driver event except LIN_NO_EVENT,
+the timer service's "nothing happened" report: a header, a response, a break or an error that the commander sees, whoever sent it, and (b) by lin_lld_tx_wake_up on a
+commander (its own wake-up pulse). l_sch_tick treats a tick as bus activity if that flag was set since the previous tick (it takes the flag, clearing it) or if the tick
+itself sent a header (lin_lld_tx_header returned OK), and passes LIN_LLD_PID_OK in that case and LIN_LLD_BUS_ACTIVITY_TIMEOUT (the event that carries "no activity") otherwise.
+lin_update_word_status_lin21 itself is not changed and runs at every tick as before. l_ifc_init clears the flag.
+Tick-level behaviour that changes: bit 4 is no longer set by a tick that sent no header and saw no driver event since the previous tick (the NULL schedule on a silent bus,
+and the ticks of a slot after its frame is over). Tick-level behaviour that does not change: the update still runs at every tick, so successful transfer, error in response,
+overrun, last PID, go-to-sleep, the event-triggered collision bit and the save-configuration bit are copied at the same ticks as before, and the bit is still cleared by
+l_ifc_read_status only. The bit is still set at the tick that sends a header, and at the first tick after any driver event (as before, a tick that follows the event;
+a driver event reaches the word only through the next l_sch_tick, as before). Not changed: the responder's path (lin_update_word_status_lin21 is called from its callbacks
+as before and no responder state is touched), the J2602 branch, the schedule logic, the frame flags.
+J2602: lin_update_word_status_j2602 never sets bit 4 (it has no bus-activity code at all, for a commander or a responder), so the defect does not exist there; nothing changed.
+Not seen: a bare wake-up pulse from another node that the driver does not report as an event never reaches the core, so it is not counted (the next header or response is).
+The flag is written by the driver callback and cleared by l_sch_tick, the same single-byte hand-over as error_in_response or frame_flag_index (patch 0002); an event that lands
+between the test and the clear in the tick is covered by that tick's own report (the bit is being set at that tick anyway).
+Also: the marker macros (RV-D1-09): LIN_CORE_CARRIES_COMMANDER_BUS_ACTIVITY / LIN_CFG_CLAIMS_COMMANDER_BUS_ACTIVITY (core.patches = ["commander-bus-activity"]).
+Test: bench scenarios commander_silent_bus_no_activity, commander_header_is_activity, commander_foreign_traffic_is_activity, commander_wake_pulse_is_activity,
+commander_timeout_is_not_activity and init_clears_commander_activity_flag (tests/bench/bench_pair.c: bit 4 is clear before the stimulus and set after it, or stays clear for a timeout report or after a
+re-initialisation, and is gone after the read; all six fail on the stock core, BenchReviewStockControl in tests/test_bench.py builds it, and on a core with 0001 to 0005 only, BenchWithoutPatch0006;
+each fails on a core that drops the part of this patch it checks). "Nothing else changes": the scenario commander_status_trace prints the commander's word after every tick
+of a mixed run, and BenchCommanderStatusTrace in tests/test_bench.py builds it on a core with 0001 to 0005 and on the patched core and compares the two traces with bit 4 masked out.
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack, after the patches before it (the tests and the build scripts do it in name order).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -41,6 +41,7 @@
+ #define LIN_CORE_CARRIES_S12_BUILD_ADAPTATIONS 1U
+ #define LIN_CORE_CARRIES_DRIVER_EVENT_GUARDS 1U
+ #define LIN_CORE_CARRIES_SLEEP_AND_IDLE 1U
++#define LIN_CORE_CARRIES_COMMANDER_BUS_ACTIVITY 1U
+ 
+ /*******************************************************************************
+  * Definitions
+@@ -547,6 +548,7 @@
+     l_u8 flag_offset;                   /*!< Flag offset */
+     l_u8 flag_size;                     /*!< Flag size */
+     l_u8 frame_flag_index;              /*!< Frame flag waiting for its data (0xFF: none), lin-tools patch 0002 */
++    l_u8 bus_activity_seen;             /*!< Driver event or own wake-up pulse since the last l_sch_tick (0: none), lin-tools patch 0006 */
+     l_bool send_slave_res_flg;          /*!< Flag to send Slave Response Schedule */
+     l_bool send_functional_request_flg; /*!< Flag send Functional Request */
+ } lin_master_data_t;
+--- a/coreapi/lin_common_api.c
++++ b/coreapi/lin_common_api.c
+@@ -250,6 +250,7 @@
+     l_u8 cur_id;
+     l_u8 active_schedule_id;
+     l_u8 retVal = 0U;
++    l_u8 bus_activity = 0U; /* lin-tools patch 0006 */
+ 
+     const lin_tl_descriptor_t *tl_desc_ptr                 = &g_lin_tl_descriptor_array[iii];
+     const lin_protocol_user_config_t *prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
+@@ -335,7 +336,10 @@
+                     lin_master_update_frame_before_transmit(iii, cur_id, frame_index);
+ 
+                     /* Start transmit header */
+-                    (void)lin_lld_tx_header(iii, cur_id);
++                    if ((l_u8)LIN_LLD_OK == lin_lld_tx_header(iii, cur_id))
++                    {
++                        bus_activity = 1U; /* lin-tools patch 0006: a header on the bus is bus activity */
++                    }
+                 }
+                 /* increase start entry */
+                 *current_entry = (l_u8)(*current_entry + 1U);
+@@ -381,11 +385,19 @@
+             }
+         }
+ 
++        /* lin-tools patch 0006 (LIN 2.2A 7.2.5.8): the bus-activity bit is set only if this tick sent a header or a driver event came in since
++         * the previous tick; LIN_LLD_BUS_ACTIVITY_TIMEOUT is the event that carries "no activity" (the rest of the update runs as before) */
++        if (0U != master_data_ptr->bus_activity_seen)
++        {
++            master_data_ptr->bus_activity_seen = 0U;
++            bus_activity                       = 1U;
++        }
++
+         /* In the master node the status word is updated in the l_sch_tick function*/
+         switch (prot_user_config_ptr->protocol_version)
+         {
+             case LIN_PROTOCOL_21:
+-                lin_update_word_status_lin21(iii, LIN_LLD_PID_OK);
++                lin_update_word_status_lin21(iii, (0U != bus_activity) ? LIN_LLD_PID_OK : LIN_LLD_BUS_ACTIVITY_TIMEOUT);
+                 break;
+             case LIN_PROTOCOL_J2602:
+                 lin_update_word_status_j2602(iii);
+@@ -468,6 +480,7 @@
+             master_data_ptr->frm_offset                  = 0xFFFFU;
+             master_data_ptr->flag_size                   = 0x00U;
+             master_data_ptr->frame_flag_index            = 0xFFU;
++            master_data_ptr->bus_activity_seen           = 0U;
+             master_data_ptr->frm_size                    = 0x00U;
+             master_data_ptr->schedule_start_entry_ptr    = &lin_schedule_start_entry[0U];
+             master_data_ptr->send_slave_res_flg          = (bool)1;
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -58,6 +58,12 @@
+  * reports matches this core (RV-D1-09). */
+ #ifndef LIN_CFG_CLAIMS_SLEEP_AND_IDLE
+ #error "core patch sleep-and-idle is applied: add it to core.patches of the generator configuration"
++#endif
++
++/* lin-tools patch commander-bus-activity: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_COMMANDER_BUS_ACTIVITY
++#error "core patch commander-bus-activity is applied: add it to core.patches of the generator configuration"
+ #endif
+ 
+ /*******************************************************************************
+@@ -278,6 +284,13 @@
+         retVal = (l_u8)LIN_LLD_OK;
+         /* lin-tools patch 0005: the node's own wake-up pulse restarts the idle count (a full count after any way out of sleep) */
+         g_lin_protocol_state_array[iii].idle_timeout_cnt = g_lin_protocol_user_cfg_array[iii].max_idle_timeout_cnt;
++#if (SUPPORT_MASTER_MODE == 1U)
++        /* lin-tools patch 0006: a commander's own wake-up pulse is bus activity (reported by the next l_sch_tick) */
++        if ((bool)LIN_MASTER == g_lin_protocol_user_cfg_array[iii].function)
++        {
++            g_lin_master_data_array[g_lin_protocol_user_cfg_array[iii].master_ifc_handle].bus_activity_seen = 1U;
++        }
++#endif /* End (SUPPORT_MASTER_MODE == 1U) */
+     }
+ 
+     return retVal;
+@@ -562,6 +575,15 @@
+     lin_protocol_state_t *prot_state_ptr                   = &g_lin_protocol_state_array[iii];
+ #if (SUPPORT_MASTER_MODE == 1U)
+     lin_master_data_t *master_data_ptr;
++#endif /* End (SUPPORT_MASTER_MODE == 1U) */
++
++#if (SUPPORT_MASTER_MODE == 1U)
++    /* lin-tools patch 0006 (LIN 2.2A 7.2.5.8, 2.6.3): every driver event but the timer service's LIN_NO_EVENT is bus activity for a commander;
++     * l_sch_tick reports it in the status word at its next call */
++    if (((bool)LIN_MASTER == prot_user_config_ptr->function) && (LIN_NO_EVENT != linCurrentState->currentEventId))
++    {
++        g_lin_master_data_array[prot_user_config_ptr->master_ifc_handle].bus_activity_seen = 1U;
++    }
+ #endif /* End (SUPPORT_MASTER_MODE == 1U) */
+ 
+     switch (linCurrentState->currentEventId)

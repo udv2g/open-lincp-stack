@@ -1,0 +1,59 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0001] lowlevel/lin.c: a commander never enters bus sleep by inactivity
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched file keeps NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md LP-8.4 (LIN 2.6.3 and ISO 17987-2 5.4 put automatic sleep on slave nodes only; J3068 10.1.1.2 says when the SE sleeps).
+Gap closed: G-9. `lin_lld_timeout_service` supervised bus inactivity on every node in state IDLE and, when the counter
+ran out (at most 65535 ticks, 32.8 s at 500 us), put the node to sleep. Our SE parks in LIN_NULL_SCHEDULE for hours
+whenever no EV is connected, so a commander would sleep after 32.8 s.
+Change: the idle supervision runs only when the interface's function is LIN_SLAVE. Nothing else moves; a slave behaves as before.
+Also: the marker macros (RV-D1-09): include/lin.h announces LIN_CORE_CARRIES_COMMANDER_NO_IDLE_SLEEP, lin.c refuses to compile unless the
+generated lin_cfg.h defines LIN_CFG_CLAIMS_COMMANDER_NO_IDLE_SLEEP (core.patches = ["commander-no-idle-sleep"]).
+Test: bench scenario commander_no_idle_sleep (tests/bench/bench_pair.c) passes with this patch and fails on the stock core
+(BenchStockCoreControl in tests/test_bench.py); tests/test_patches.py checks that the patch applies and stays small, and records its digest
+(patches/SHA256SUMS).
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack (the tests and the build scripts do it into a build directory;
+upstream/ itself is never edited).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -33,6 +33,10 @@
+ #include "lin_types.h"
+ #include "lin_cfg.h"
+ #include "lin_driver.h"
++
++/* lin-tools core patches carried by this copy (patches/README.md). lin_cfg.c refuses a configuration that claims a patch
++ * this file does not announce (core.patches in the generator configuration). */
++#define LIN_CORE_CARRIES_COMMANDER_NO_IDLE_SLEEP 1U
+ 
+ /*******************************************************************************
+  * Definitions
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -29,6 +29,12 @@
+  */
+ 
+ #include "lin.h"
++
++/* lin-tools patch commander-no-idle-sleep: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_COMMANDER_NO_IDLE_SLEEP
++#error "core patch commander-no-idle-sleep is applied: add it to core.patches of the generator configuration"
++#endif
+ 
+ /*******************************************************************************
+  * Variables
+@@ -444,7 +450,10 @@
+     switch (linState.currentNodeState)
+     {
+         case LIN_NODE_STATE_IDLE:
+-            if (!(prot_state_ptr->idle_timeout_cnt-- > 0U))
++            /* lin-tools patch 0001 (spec/lincp-profile.md LP-8.4): only a slave supervises bus inactivity; a commander
++             * parked in the NULL schedule never goes to sleep by itself. */
++            if (((bool)LIN_SLAVE == g_lin_protocol_user_cfg_array[iii].function) &&
++                !(prot_state_ptr->idle_timeout_cnt-- > 0U))
+             {
+                 /* Callback to handle timeout */
+                 CALLBACK_HANDLER(iii, LIN_LLD_BUS_ACTIVITY_TIMEOUT, 0xFFU);

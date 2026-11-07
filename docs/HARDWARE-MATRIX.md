@@ -1,0 +1,44 @@
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware -->
+
+# Hardware support matrix
+
+The target families a LIN node can be built on, the peripheral each uses for LIN, what a port to it has to provide, and where this repository stands. "BSD core today" is what NXP's
+open `mcux-lin_stack` (vendored in `upstream/`) already covers; "Port" is the work in this repository.
+
+| Target family | Peripheral / mode | BSD core today | Port (a planned path is marked as such) |
+|---|---|---|---|
+| S08 GPIO bit-bang | 9S08QD4 | no | `ports/s08-gpio` (planned) |
+| S08 SLIC | 9S08EL32 | no | `ports/s08-slic` (planned) |
+| S08 SCI v2 / v4 | 9S08AW16A/AW60; SG32, SG8, DZ60, DZ128, EL32, MP16, LG32, SC4, RN60 | no | `ports/s08-sci` (planned) |
+| S08PA SCI | MC9S08PA16, PA32, PA60: three SCI modules with LIN break detect and a 13-bit break, **no bit-error detect** (it is not the S12 SCI v5) | no | none; the lite core is the only core that fits ([`footprint.md`](footprint.md) section 5) |
+| **S12 SCI v5** | S12G (GN32, G64, G96, G128, G240), P128, HY64, XS/XE/XD/XF/XEQ/XET, XHY | no | `ports/s12-sci`: **builds**, **host-simulated** (MC9S12XET256 with the engine on the CPU, MC9S12G96) |
+| **S12X SCI v5 + XGATE** | XEP100, XEQ512, XET256, XDP512, XF512 | no | `ports/s12x-xgate`: **tested** on the MC9S12XET256 |
+| S12 SCI v6 / S12Z | ZVL, ZVH, VR, ZVM*, ZVHY, ZVMA/B | no | `ports/s12z-sci` (planned) |
+| LIN-PHY SoCs | MM912F634, G634, H634, J637, Z1J638 | no | not planned |
+| Kinetis KEA UART | SKEAZN84, SKEAZN642, SKEAZ1284 | no (the KEA UART is not the LPUART) | `ports/kea-uart` (planned) |
+| **LPUART** (Kinetis, LPC, i.MX RT, S32K family) | NXP SDK driver `fsl_lin_lpuart` | **yes** (SDK driver, external) | validate the upstream path and document the SDK dependency |
+| **LPC55S3x FLEXCOMM USART** | LPC55S36, LPC5536, LPC5528 | no | `ports/lpc55-flexcomm` (planned), from NXP's BSD SDK `fsl_usart` / `fsl_flexcomm` and the reference manual |
+| **STM32 USART (LIN mode)** | for example F0/F4/G0/L4; pick one family first | no | `ports/stm32-usart` (planned): hardware break detect (LBD), 13-bit break, optional auto-baud |
+
+`ports/template/` is the skeleton to start a new port from. Every port needs the part's reference manual, a board with a LIN transceiver and a known-good node to test against
+([`PORT-AND-TEST-LADDER.md`](PORT-AND-TEST-LADDER.md)). The S08PA's SCI (three modules, LIN break detect and a 13-bit break, **no bit-error detect**) is not the S12SCIV5 of the S12 rows:
+read-back of the node's own bytes has to be done in software there.
+
+A port's size depends on the core. The open core needs the 19 symbols of the seam (17 functions and the 2 helpers `LIN_MakeChecksumByte` and `LIN_AutoBaudCapture`; the table is in
+[`BENCH.md`](BENCH.md)); the lite core needs 11 operations, 2 entry points and a critical-section pair ([`SCOPE-LIN-CP-PROFILE.md`](SCOPE-LIN-CP-PROFILE.md) section 4).
+
+## Transceivers and timing facts that every port must settle
+
+* Break generation: 13+ bit times low, through a 13-bit break if the peripheral has one, else the baud-rate switch trick.
+* Sync/PID framing and the 0x3D→0x7D PID case (a bug fixed upstream in 2.1.0; keep a regression test).
+* Read-back error detection on TX (bus-contention check): requires RX loopback sampling.
+* Timeout tick: the core's `lin_lld_timeout_service` cadence is set in the generated `TIME_OUT_UNIT_US`.
+* Wake-up pulse length and bus-idle (T-no-LIN) behaviour: J3068 sessions depend on it.
+* Sleep/wake and the transceiver's TXD-dominant timeout.
+
+## What "supported" means in the README
+
+A cell is **tested** only if a named test in `tests/` ran against that silicon and the run left a record (the format is in `tests/results/README.md`). The one port labelled **tested** above was run by its authors; its record is `tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md`, with the bus captures and a decoder that checks them. It is a run of an early build of the port, which has been revised since; a run of the present files is not done yet.
+Otherwise **builds** (compiled and linked for that target) or **host-simulated** (run against register-level models only). A port that has not been run on a part is labelled that way:
+this repository does not claim support it cannot show.

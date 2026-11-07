@@ -1,0 +1,94 @@
+From: UD-V2G Team <v2gteam@icloud.com>
+Subject: [PATCH 0007] the transport-layer descriptor array exists only with the transport layer
+
+SPDX-License-Identifier: BSD-3-Clause (this change; the patched files keep NXP's BSD-3-Clause notice)
+Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+
+Requirement: spec/lincp-profile.md G-5 (RAM note, revision 9) and lever (d2) of ports/s12-sci/RAM-STRATEGY.md (patch 0007). No profile requirement is touched.
+Gap closed: G-5, RAM note. lowlevel/lin.c defined g_lin_tl_descriptor_array[LIN_NUM_OF_IFCS] (sizeof(lin_tl_descriptor_t) bytes per interface, 61 on the S12) whatever SUPPORT_TRANSPORT_LAYER says.
+Outside transport/ and diagnostic/ (both empty objects with the layer off) it is used at two sites only, both in l_sch_tick: the declaration of tl_desc_ptr and the diagnostic-interleave
+branch `tl_desc_ptr->diag_interleave_state == DIAG_NO_RESPONSE && prot_state_ptr->diagnostic_mode == DIAG_INTERLEAVE_MODE && cur_id == 0x3D`. DIAG_INTERLEAVE_MODE is set only in
+transport/lin_commontl_proto.c, which is compiled only with the layer, so without the layer the branch cannot be taken.
+Change: the definition in lowlevel/lin.c, the declaration in include/lin.h and the two sites in l_sch_tick (coreapi/lin_common_api.c) are compiled only under SUPPORT_TRANSPORT_LAYER == 1U.
+With the layer on nothing changes at all (the preprocessed text of the changed files is the same); with it off the array is gone and the branch, which was unreachable,
+is gone with it: no behaviour changes. The type lin_tl_descriptor_t stays declared (other types of lin.h and the layer's headers name it). With a configuration that sets
+core.state_in_cfg = true the generator no longer defines the array either when the patch is claimed.
+Also: the marker macros (RV-D1-09): include/lin.h announces LIN_CORE_CARRIES_NO_TL_DESCRIPTOR, lin.c refuses to compile unless the generated lin_cfg.h defines LIN_CFG_CLAIMS_NO_TL_DESCRIPTOR
+(core.patches = ["no-tl-descriptor"]).
+Test: T:no_tl_descriptor_without_transport = tests/test_patches.py NoTlDescriptor: the bench built with the layer off has no symbol g_lin_tl_descriptor_array in lin.o or in the
+linked bench (nm), and the same build on a core with 0001 to 0006 only and on the stock core has it (the test fails on a core without the patch); every bench scenario prints and returns the same
+with and without the patch (both first-header modes); with SUPPORT_TRANSPORT_LAYER forced to 1 the preprocessed lin.c and lin_common_api.c are identical with and without the patch.
+Apply: patch -p1 in a copy of upstream/mcux-lin_stack, after the patches before it (the tests and the build scripts do it in name order).
+---
+--- a/include/lin.h
++++ b/include/lin.h
+@@ -42,6 +42,7 @@
+ #define LIN_CORE_CARRIES_DRIVER_EVENT_GUARDS 1U
+ #define LIN_CORE_CARRIES_SLEEP_AND_IDLE 1U
+ #define LIN_CORE_CARRIES_COMMANDER_BUS_ACTIVITY 1U
++#define LIN_CORE_CARRIES_NO_TL_DESCRIPTOR 1U
+ 
+ /*******************************************************************************
+  * Definitions
+@@ -596,7 +597,9 @@
+ extern lin_master_data_t g_lin_master_data_array[LIN_NUM_OF_MASTER_IFCS];
+ #endif /* End (SUPPORT_MASTER_MODE == 1U) */
+ 
++#if (SUPPORT_TRANSPORT_LAYER == 1U) /* lin-tools patch 0007: the descriptors exist only with the transport layer */
+ extern lin_tl_descriptor_t g_lin_tl_descriptor_array[LIN_NUM_OF_IFCS];
++#endif /* End (SUPPORT_TRANSPORT_LAYER == 1U) */
+ extern const lin_protocol_user_config_t g_lin_protocol_user_cfg_array[LIN_NUM_OF_IFCS];
+ extern lin_protocol_state_t g_lin_protocol_state_array[LIN_NUM_OF_IFCS];
+ extern volatile l_u8 g_lin_frame_data_buffer[LIN_FRAME_BUF_SIZE];
+--- a/coreapi/lin_common_api.c
++++ b/coreapi/lin_common_api.c
+@@ -252,7 +252,9 @@
+     l_u8 retVal = 0U;
+     l_u8 bus_activity = 0U; /* lin-tools patch 0006 */
+ 
++#if (SUPPORT_TRANSPORT_LAYER == 1U) /* lin-tools patch 0007 */
+     const lin_tl_descriptor_t *tl_desc_ptr                 = &g_lin_tl_descriptor_array[iii];
++#endif /* End (SUPPORT_TRANSPORT_LAYER == 1U) */
+     const lin_protocol_user_config_t *prot_user_config_ptr = &g_lin_protocol_user_cfg_array[iii];
+     lin_protocol_state_t *prot_state_ptr                   = &g_lin_protocol_state_array[iii];
+ 
+@@ -275,6 +277,7 @@
+         active_schedule_id = master_data_ptr->active_schedule_id;
+         cur_id             = prot_state_ptr->current_id;
+ 
++#if (SUPPORT_TRANSPORT_LAYER == 1U) /* lin-tools patch 0007: DIAG_INTERLEAVE_MODE is set only by the transport layer */
+         /* process diagnostic interleaved mode */
+         if ((tl_desc_ptr->diag_interleave_state == DIAG_NO_RESPONSE) &&
+             (prot_state_ptr->diagnostic_mode == DIAG_INTERLEAVE_MODE) && (cur_id == 0x3DU))
+@@ -284,6 +287,7 @@
+             master_data_ptr->active_schedule_id                           = active_schedule_id;
+             master_data_ptr->schedule_start_entry_ptr[active_schedule_id] = 0U;
+         }
++#endif /* End (SUPPORT_TRANSPORT_LAYER == 1U) */
+ 
+         active_schedule_struct_ptr = (const lin_schedule_t *)&prot_user_config_ptr->schedule_tbl[active_schedule_id];
+         current_entry              = (l_u8 *)&master_data_ptr->schedule_start_entry_ptr[active_schedule_id];
+--- a/lowlevel/lin.c
++++ b/lowlevel/lin.c
+@@ -66,13 +66,21 @@
+ #error "core patch commander-bus-activity is applied: add it to core.patches of the generator configuration"
+ #endif
+ 
++/* lin-tools patch no-tl-descriptor: the generator configuration must claim it (core.patches), so that what the generator
++ * reports matches this core (RV-D1-09). */
++#ifndef LIN_CFG_CLAIMS_NO_TL_DESCRIPTOR
++#error "core patch no-tl-descriptor is applied: add it to core.patches of the generator configuration"
++#endif
++
+ /*******************************************************************************
+  * Variables
+  ******************************************************************************/
+ /* Global variables */
+ /*  lin_tl_descriptor_t */
++#if (SUPPORT_TRANSPORT_LAYER == 1U) /* lin-tools patch 0007: the descriptors exist only with the transport layer */
+ lin_tl_descriptor_t g_lin_tl_descriptor_array[LIN_NUM_OF_IFCS]; /*!< Global array for storing transport configuration
+                                                                    for each interface */
++#endif /* End (SUPPORT_TRANSPORT_LAYER == 1U) */
+ lin_protocol_state_t
+     g_lin_protocol_state_array[LIN_NUM_OF_IFCS]; /*!< Global array for storing the protocol state for each interface */
+ #if (SUPPORT_MASTER_MODE == 1U)

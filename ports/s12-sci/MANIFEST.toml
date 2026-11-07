@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# Export manifest of the S12 SCI port: every file an integrator needs to build the port into an application tree, and nothing else.
+# The wrappers of src/ include sources of ports/s12x-xgate/src, so those are named here too; the XGATE port's own linp_hal.h is not
+# (this port's takes its name, ports/s12-sci/INTEGRATION.md section 1), and neither are its XGATE-only sources.
+# A vendoring script reads it and copies exactly these files, with the core, the shims, the stub and the generated configuration, into the application's tree. Its tests fail
+# when a file of ports/s12-sci/include or src is missing here, when a listed file includes a header this manifest and the core do not provide (a wrapper that includes a file of the
+# XGATE port that is not named below is exactly that), or when a listed name does not exist. The format is described in ports/s12x-xgate/MANIFEST.toml.
+
+schema = 1
+port   = "s12-sci"
+title  = "S12 SCI port: the byte engine from CPU interrupts (MC9S12XET256 without the XGATE, MC9S12G96)"
+
+[[files]]
+from  = "ports/s12-sci/include"
+to    = "port/include"
+names = ["linp_hal.h", "linp_hal_s12sciv5.h", "linp_part_g96.h", "linp_part_xet256.h", "linp_s12sci_config.h"]
+what  = "this port's headers; its `linp_hal.h` takes the name of the XGATE port's on purpose"
+
+[[files]]
+from  = "ports/s12x-xgate/include"
+to    = "port/include"
+names = ["linp_config.h", "linp_diag.h", "linp_engine.h", "linp_proto.h", "linp_sci_v5.h", "linp_shared.h"]
+what  = "headers shared with the XGATE port (its `linp_hal.h` is not used)"
+
+[[files]]
+from  = "ports/s12-sci/src"
+to    = "port/src"
+names = ["linp_cpu_s12sci.c", "linp_engine_s12sci.c", "linp_hal_s12sci.c", "linp_isr_s12sci.c", "linp_seam_s12sci.c"]
+what  = "this port's sources: the register code, the interrupt routines and the three wrappers"
+
+[[files]]
+from  = "ports/s12x-xgate/src"
+to    = "port/src"
+names = ["linp_cpu.c", "linp_data.c", "linp_engine.c", "linp_seam.c"]
+what  = "the XGATE port's engine, CPU side, seam and shared blocks that the wrappers include (compiled on the CPU here, no XGATE side)"
+
+[[files]]
+from  = "ports/shims/hc12"
+to    = "shims"
+names = ["stdbool.h", "stdint.h"]
+what  = "`stdint.h`, `stdbool.h` for the HC12 compiler, which ships neither"
+
+[[files]]
+from  = "tests/stubs"
+to    = "stubs"
+names = ["fsl_common.h"]
+what  = "what the core's `lin_driver.h` takes from the SDK (our stand-in)"
+
+[external]
+"linp_host.h" = "the register-level models of tests/ports/s12-sci/sim/, included only under LINP_TARGET_HOST; never part of a firmware build"
