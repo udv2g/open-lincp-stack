@@ -1,0 +1,5 @@
+lines after the banner: 617 (t=92 to t=708)
+last line: headers (brk) 67828, frames received 40096, sent 27732
+schedule sequence (changes): Op Ver Init Op Ver Init Op Ver Init Op Ver Init ...
+maxima: bwaitmax 473, dec 3952
+failures: 0

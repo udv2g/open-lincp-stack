@@ -1,0 +1,22 @@
+c0  default, three slots on modules 5, 2 and 3  image.elf da6c66a5a3e3bcce1f2c5e48fd160b3c5d0600d16a10dfaf784689dc35d3a452
+    image.bin c47d523279dae2c7bb9c78c98d06a52e07adfe434119d512fbf04322fd3582fb
+c1  default at -Os  image.elf 7579196c2b5295892fb83b9a6353d967bd460d88b45693ce96cd0c2f93f1de84
+    image.bin 0fe9de27e04306b97ff2f7e1f9a55c5b8e3702304341800dbe33cbad7e9ff160
+c2  default at -O1  image.elf acf1801d6095a758c9ccd71edc6ca5cea25bc643eb529ac1b619822c681eed6a
+    image.bin b1cd9186be9b167d913d9cbaf4121636185b68f2be2b19ace7a5d16d31d17626
+c3  default at -O3  image.elf 641e80adedbc659a5cfc3a6e864ec7e251f00f0e0808a9c9c56115bc26838d80
+    image.bin 955c898d8b8ffa1b5413a78605559a9804d40e570c055c4314016032c3b5d019
+c4  default at -O0  image.elf 75fa0283bf5699328994ee7a74646348a90906738a75779e1f230251cbb71cc8
+    image.bin 1095af25bcd9f373d8775c3493ecc06a995a767eb5a32918b122cd4f727546dc
+c5  slot 0 not enabled  image.elf 67d63d032b9a2200c9c299047192a36ee999b220e5bf5d40b31de65af8d897bf
+    image.bin d58c28f8c3b9d0fa99232ec2dac78134b89d87e85cf60b17cb66d7ffaca5fce1
+c6  software-timed break, break character discarded  image.elf 73530d04049e0c439ef77d53b5a620a4b581d2e66756930573ae826d71d75dd7
+    image.bin 6843dba5b070a96e424fb4035fac5b848cca155eac539a2d1fed6aebd21d64d1
+c7  48 MHz function clock, 96 MHz timer, divider 1, CTIMER4, transceiver hook  image.elf ed8246d0c24cc6e42f16d79fdda9d326eb73ea2e3d588e7812219ad1eee24364
+    image.bin b2cd253b2611853ab25d5235f6947bead06faf2a6dd3baef7d8a6dd179387ed8
+c8  modules 7 and 0, tick on CTIMER0, priority 7  image.elf 5769d5d44f30c113be10a791a4f153ec5c932174f24a343ed56d1603fa71af6f
+    image.bin 175e4342b9cc43fedccd8e7ef683bb5a85bd619a8b1430c6b4946377fd636c04
+c9  small rings and no trace (the smallest build)  image.elf bbbf99df4f294f544ebdc3d8f265373242ca05c0b024b132a377cee078a6c206
+    image.bin c61ad748be49206d00df30a94646677e3ff9656dd08e44e3f9935c63b1355ad3
+c10  trace depth 128, as in the host tests  image.elf 1d8641a857ac517a6bb3dd5bb1effd17fbc8fcdea662f686ee73c635bb6a4020
+    image.bin 272eeba1a0ad11bddff29ea53b382d344ef572c33c2c00ee1a5e1708071f340e

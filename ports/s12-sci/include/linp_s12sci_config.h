@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: BSD-3-Clause
  * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
  *
- * linp_s12sci_config.h - build-time configuration of the S12 SCI-only port (ports/s12-sci/): the byte engine of ports/s12x-xgate (src/linp_engine.c) run from CPU
+ * linp_s12sci_config.h - build-time configuration of the S12 SCI-only port (ports/s12-sci/): the byte engine of ports/common (engine/src/linp_engine.c) run from CPU
  * interrupts. Every source of this port that includes shared code is a one-line wrapper (src/linp_*_s12sci.c) that includes THIS file first, so that the macros below are
- * in force before ports/s12x-xgate/include/linp_config.h gives its defaults (those use #ifndef). The firmware sets, with -D or before the wrapper is compiled:
+ * in force before ports/common/engine/include/linp_config.h gives its defaults (those use #ifndef). The firmware sets, with -D or before the wrapper is compiled:
  *
  *   LINP_PART_XET256 | LINP_PART_G96     the part (exactly one; ports/s12-sci/DESIGN.md section 1.3)
  *   LINP_BUS_HZ                          the bus clock (one definition: the firmware's MCU_BUS_FREQ); the divisor is computed from it
@@ -39,6 +39,15 @@
 /* the application's RTI level (where l_sch_tick runs): the level the doorbell and everything that calls the core run at. Reset value 1 on the S12XE. */
 #ifndef LINP_RTI_IRQ_LEVEL
 #define LINP_RTI_IRQ_LEVEL 1
+#endif
+
+/* The commander's break, in bit times: 13 (default) or 14 (ports/common/hal/linp_sci_v5.h; DESIGN.md section 1.4). 13 is the standard's minimum, sent exactly: a responder that
+   counts bits of a slower nominal rate sees it short by the divisor's error. 14 gives one bit of margin (728 us at 19 231 bit/s), inside LIN's limits. */
+#ifndef LINP_BREAK_BITS
+#define LINP_BREAK_BITS 13
+#endif
+#if (LINP_BREAK_BITS != 13) && (LINP_BREAK_BITS != 14)
+#error "LINP_BREAK_BITS: the S12SCIV5 sends a break of 13 or 14 bit times"
 #endif
 
 #endif /* LINP_S12SCI_CONFIG_H */

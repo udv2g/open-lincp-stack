@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The port check's view of the LPC55 FLEXCOMM port (tools/check_port.py, docs/PORT-CONTRACT.md section 11, "Running the port check"). Its MANIFEST.toml is at schema 2, which carries
+# core, cpu, part and the interrupt model; the copies here are kept for a run with use_manifest = false. The scenario lists are the suite's (tests/ports/lpc55-flexcomm/fc_port_tests.py).
+
+name = "lpc55-flexcomm"
+core = "open"
+cpu = "cortex-m33"
+part = "LPC5536"
+suite = "test_port_lpc55_flexcomm"
+suite_module = "fc_port_tests"
+model = "tests/ports/lpc55-flexcomm/sim"
+defines = ["LINP_TARGET_HOST=1", "LINP_TRACE_DEPTH=128U", "LINP_SCI0_ENABLED=1", "LINP_SCI1_ENABLED=1", "LINP_SCI2_ENABLED=1", "LINP_SLOT0_FLEXCOMM=5",
+           "LINP_SLOT1_FLEXCOMM=2", "LINP_SLOT2_FLEXCOMM=3", "LINP_NVIC_PRIO=2"]
+engine_unit = "linp_engine_flexcomm.c"
+isr = "linp_isr_flexcomm.c"
+asm_in = ["linp_hal_flexcomm.c"]
+part_names = '\bFLEXCOMM|\bLPC55|LPC553|\bCTIMER\b|\bNVIC\b|\bNVIC_|\bIOCON\b|\bSYSCON\b'
+register_pages = ["0x40000000-0x400FFFFF", "0x50000000-0x500FFFFF"]   # the peripheral pages, plain and secure alias (L1)
+parts = ["LPC5536"]
+instances = ["FLEXCOMM0", "FLEXCOMM1", "FLEXCOMM2", "FLEXCOMM3", "FLEXCOMM4", "FLEXCOMM5", "FLEXCOMM6", "FLEXCOMM7"]
+board_hook = "required"
+latencies_us = [0, 25, 100]
+not_on_a_port = ["status_and_events_from_the_model", "rx_data_bytes_are_events"]
+interrupt_model_declared = "ONE_LEVEL"
+
+[[interrupt_model]]
+build = "the port as built (one NVIC priority, LINP_NVIC_PRIO)"
+defines = []
+model = "ONE_LEVEL"

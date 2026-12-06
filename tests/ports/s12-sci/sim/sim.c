@@ -9,8 +9,8 @@
  * on the G96) and the CPU's interrupt mask. They sit on the bench's virtual bus through the hook of tests/bench/vbus_ext.h, so the bench's scenarios, scripted nodes and faults run
  * unchanged against the port's real engine, and ports/s12-sci/src/linp_hal_s12sci.c runs as it is against the register bus below.
  *
- * Written from the MC9S12XE reference manual (chapter 20 SCI, 18 PIT, 6 INT, 1 device overview) and the MC9S12G reference manual (chapter 20 SCI, 23 TIM, 6 INT, 1 device overview);
- * no vendor source. What it models and what it does not: tests/ports/s12-sci/README.md.
+ * Written from the MC9S12XE reference manual (chapter 20 SCI, 18 PIT, 6 INT, 1 device overview) and the MC9S12G reference manual (chapter 20 SCI, 23 TIM, 6 INT, 1 device overview).
+ * What it models and what it does not: tests/ports/s12-sci/README.md.
  *
  * Checks that run all the time (a violation prints a line and stops the run with status 3):
  *   ownership  - the engine never writes a field the CPU side owns and the CPU side never writes one the engine owns (linp_shared.h tags), compared at every entry and exit of the engine;
@@ -66,6 +66,10 @@ typedef struct
     unsigned long n_tx;
     unsigned long n_rx;
     unsigned long n_lost;          /* bytes lost to overrun */
+    unsigned long n_brk13;         /* break characters sent, by length (BRK13 and SCICR1.M: 10, 11, 13 or 14 bit times, RM 20.3.2.7) */
+    unsigned long n_brk14;
+    unsigned long n_brk_other;
+    unsigned long n_tx9;           /* bytes sent with SCICR1.M set: a 9-bit frame, one bit longer than LIN's */
 } sci_t;
 
 static sci_t scis[NSCI];
@@ -244,6 +248,7 @@ unsigned linp_host_fhl(void)
 
 /* ---- the engine: one entry at a time, only with the I bit set, ownership compared at the boundaries --------------------------------- */
 /* ---- ownership check -------------------------------------------------------------------------------------------------------------- */
+#if !LINP_DIRECT_CALL      /* the single-writer check of the ring build; a direct-call block has one writer (ports/common/engine/include/linp_inst_dc.h) */
 /* The block's owners (linp_shared.h), byte by byte so that the field order may change: the CPU side owns [cmd_head .. cmd_tail) and cmd[], the engine owns everything from
    cmd_tail on except cmd[]; [0 .. cmd_head) is initialised data that only setup_once writes, before any channel is routed. */
 static int in_cmd_ring(size_t off)
@@ -340,6 +345,8 @@ static void compare(unsigned char (*snap)[sizeof(linp_inst_t)], int cpu_region, 
 }
 
 
+#endif
+
 void linp_host_engine_enter(void)
 {
     if (sim.in_engine)
@@ -351,6 +358,7 @@ void linp_host_engine_enter(void)
         sim.unmasked_entries++;
         fail("the byte engine is entered with the I bit clear: only an interrupt or the command producer's critical section may enter it (DESIGN.md 4)");
     }
+#if !LINP_DIRECT_CALL
     if (sim.cfg.check_ownership)
     {
         if (sim.own_valid)
@@ -359,12 +367,14 @@ void linp_host_engine_enter(void)
         }
         snapshot(sim.own_cpu, 1);
     }
+#endif
     sim.in_engine = 1;
 }
 
 void linp_host_engine_leave(void)
 {
     sim.in_engine = 0;
+#if !LINP_DIRECT_CALL
     if (getenv("LINP_SIM_TRACE") != NULL)
     {
         unsigned q;
@@ -386,14 +396,17 @@ void linp_host_engine_leave(void)
         sim.own_valid = 1;
         sim.ownership_checks++;
     }
+#endif
 }
 
+#if !LINP_DIRECT_CALL
 void linp_host_engine_cmd(void)
 {
     linp_host_engine_enter();
     linp_engine_cmd();
     linp_host_engine_leave();
 }
+#endif
 
 /* ---- the interrupt module and the CPU ------------------------------------------------------------------------------------------------- */
 static int sci_line(const sci_t *s)
@@ -1265,13 +1278,17 @@ static void sci_tx_byte(sci_t *s, linp_u8 v)
         printf("[%llu ns] sci%u tx byte %02X (cr2 %02X berr_block %d)\n", (unsigned long long)now, s->sci, v, s->cr2, s->berr_block);
     }
     vb_time_t t0 = (s->tx_end > now) ? s->tx_end : now;
-    vb_time_t t1 = t0 + 10ULL * bit_ns();
+    vb_time_t t1 = t0 + (((s->cr1 & LINP_CR1_M) != 0U) ? 11ULL : 10ULL) * bit_ns();      /* a 9-bit frame (M) is one bit longer */
 
     if (((s->cr2 & LINP_CR2_TE) == 0U) || s->berr_block)
     {
         return;                                              /* transmitter off, or held by an uncleared bit error: the byte is discarded */
     }
     s->n_tx++;
+    if ((s->cr1 & LINP_CR1_M) != 0U)
+    {
+        s->n_tx9++;
+    }
     s->tx_end = t1;
     s->sr1 = (linp_u8)(s->sr1 & ~LINP_SR1_TC);
     if (!baud_ok(s))
@@ -1405,8 +1422,23 @@ void linp_host_wr8(linp_u16 base, linp_u8 off, linp_u8 v)
             {
                 if (s->sbk_active && ((v & LINP_CR2_TE) != 0U))
                 {
-                    /* SBK toggled: one break character of 13 bit times (BRK13) then the idle bit */
-                    s->tx_end = s->sbk_t0 + (unsigned long long)vb_ext_break_bits() * bit_ns() + bit_ns();
+                    /* SBK toggled: one break character of 10 or 13 bit times (BRK13), one more with the 9-bit frame (M), then the idle bit. The bus delivers a break of
+                       its own length (vb_set_break_bits, VB_BREAK_BITS): the SCI's own length is counted here, and the tests compare the two */
+                    unsigned own = (((s->sr2 & LINP_SR2_BRK13) != 0U) ? 13U : 10U) + (((s->cr1 & LINP_CR1_M) != 0U) ? 1U : 0U);
+
+                    if (own == 13U)
+                    {
+                        s->n_brk13++;
+                    }
+                    else if (own == 14U)
+                    {
+                        s->n_brk14++;
+                    }
+                    else
+                    {
+                        s->n_brk_other++;
+                    }
+                    s->tx_end = s->sbk_t0 + (unsigned long long)own * bit_ns() + bit_ns();
                     s->sr1 = (linp_u8)(s->sr1 & ~LINP_SR1_TC);
                     if (!baud_ok(s) || (((s->sr2 & LINP_SR2_BRK13) == 0U)))
                     {
@@ -1482,10 +1514,12 @@ void linp_host_note_event(unsigned sci, unsigned ev)
     vb_ext_note_event(sci, (lin_event_id_t)ev);
 }
 
+#if !LINP_DIRECT_CALL
 static unsigned long u32v(const linp_u32 *c)
 {
     return ((unsigned long)c->hi << 16) | (unsigned long)c->lo;
 }
+#endif
 
 /* LINP_SIM_DUMP=1: counters, modes and both trace rings of every SCI at exit (the first thing to read when a scenario fails) */
 static void sim_dump(void)
@@ -1501,6 +1535,7 @@ static void sim_dump(void)
     {
         linp_inst_t *p = inst_of(s);
 
+#if !LINP_DIRECT_CALL
         if ((p != NULL) && scis[s].used)
         {
             printf("SCI%u mode %u ep %u fseq %u rx_cnt %u | brk %lu fe %u ovr %u nf %u csum %u rdbk %u berr %u hdr %u shrt %u wake %u rx_ok %lu tx_ok %lu evdrop %u stale %u dec_n %lu thr_max %u orphan %u\n",
@@ -1509,6 +1544,12 @@ static void sim_dump(void)
                    (unsigned)p->cnt.wake, u32v(&p->cnt.rx_ok), u32v(&p->cnt.tx_ok), (unsigned)p->cnt.evdrop, (unsigned)p->cnt.stale, u32v(&p->cnt.dec_n),
                    (unsigned)p->cnt.thr_max, (unsigned)p->cnt.orphan);
         }
+#else
+        if ((p != NULL) && scis[s].used)
+        {
+            printf("SCI%u mode %u rx_cnt %u\n", s, (unsigned)p->mode, (unsigned)p->rx_cnt);
+        }
+#endif
     }
     for (s = 0U; s < NSCI; s++)
     {
@@ -1527,7 +1568,7 @@ static void sim_dump(void)
             printf("\n");
         }
     }
-#if LINP_TRACE_DEPTH > 0U
+#if (LINP_TRACE_DEPTH > 0U) && !LINP_DIRECT_CALL
     printf("engine trace (oldest first; kind: 1 break 2 sync 3 pid 4 rxdone 5 txdone 6 err 7 mode 8 cmd 9 wake 13 berr):\n");
     for (i = 0U; i < LINP_TRACE_DEPTH; i++)
     {
@@ -1572,8 +1613,10 @@ static void sim_reset_hook(void)
     sim.busy_level = LINP_RTI_IRQ_LEVEL;
     cfg_defaults();
     env_overrides();
+#if !LINP_DIRECT_CALL
     memset(&linp_glob, 0, sizeof(linp_glob));
     linp_cpu_host_reset();
+#endif
 }
 
 /* The bench's 500 us timer calls lin_lld_timeout_service itself unless an external node's tick hook is installed: here the tick is the models' own (the PIT or the TIM, an interrupt, linp_cpu_tick),
@@ -1590,12 +1633,33 @@ void sim_install(void)
     sim_reset_hook();
 }
 
+/* LINP_SIM_BREAK_REPORT set: at exit, what each SCI in use sent in the last run (the break option, LINP_BREAK_BITS: the tests check every break's length and that no byte
+   went out as a 9-bit frame) */
+static void sim_break_report(void)
+{
+    unsigned i;
+
+    if (getenv("LINP_SIM_BREAK_REPORT") == NULL)
+    {
+        return;
+    }
+    for (i = 0U; i < NSCI; i++)
+    {
+        if (scis[i].used)
+        {
+            printf("sim sci %u: breaks 13 %lu 14 %lu other %lu, 9-bit bytes %lu, cr1 %02X\n", i, scis[i].n_brk13, scis[i].n_brk14, scis[i].n_brk_other, scis[i].n_tx9,
+                   (unsigned)scis[i].cr1);
+        }
+    }
+}
+
 /* the bench programs know nothing about the models: they are hooked in before main() */
 static void sim_auto_install(void) __attribute__((constructor));
 static void sim_auto_install(void)
 {
     sim_install();
     atexit(sim_dump);
+    atexit(sim_break_report);
 }
 
 void sim_set_testpoint(void (*fn)(unsigned n))
@@ -1743,6 +1807,11 @@ unsigned long sim_sci_regs(unsigned sci, unsigned which)
         case SIM_REG_ASR1: return s->asr1;
         case SIM_REG_ACR1: return s->acr1;
         case SIM_REG_ACR2: return s->acr2;
+        case SIM_REG_CR1: return s->cr1;
+        case SIM_REG_BRK13: return s->n_brk13;
+        case SIM_REG_BRK14: return s->n_brk14;
+        case SIM_REG_BRK_OTHER: return s->n_brk_other;
+        case SIM_REG_TX9: return s->n_tx9;
         default: return 0UL;
     }
 }
@@ -1754,6 +1823,14 @@ void sim_cpu_write_xg_field_for_test(unsigned sci)
     if (p != NULL)
     {
         p->activity = (linp_u8)(p->activity + 7U);        /* a field the engine owns */
+    }
+}
+
+void sim_sci_cr1_set_for_test(unsigned sci, unsigned bits)
+{
+    if (sci < NSCI)
+    {
+        scis[sci].cr1 = (linp_u8)(scis[sci].cr1 | bits);
     }
 }
 

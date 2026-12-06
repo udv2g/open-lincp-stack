@@ -1,0 +1,11 @@
+linp_hal_irq_save:
+   0:	mrs	r0, PRIMASK
+   4:	cpsid	i
+   6:	and.w	r0, r0, #1
+   a:	bx	lr
+
+linp_hal_irq_restore:
+   0:	cbnz	r0, 4 <linp_hal_irq_restore+0x4>
+   2:	cpsie	i
+   4:	bx	lr
+   6:	nop

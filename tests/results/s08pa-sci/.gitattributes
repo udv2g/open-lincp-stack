@@ -1,0 +1,3 @@
+# the map excerpt is kept byte for byte (CRLF, as the toolchain writes it): its sha256 is in the record's SHA256SUMS; an S-record file would be kept the same way
+*.s19 -text
+vectors.txt -text

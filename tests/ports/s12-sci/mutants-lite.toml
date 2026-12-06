@@ -1,0 +1,691 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The mutation catalogue of the S12 SCI port's lite build (ports/s12-sci/lite/, ports/s12-sci/LITE.md), run by tests/ports/s12-sci/sci_lite_mutants.py against
+# the build's host suite (tests/ports/s12-sci/sci_lite_tests.py) and the shared lite adapter's rules test (tests/ports/common/lite_two.py LiteTwoInterfacesRules).
+#
+# Families:
+#   seam      the state the two interfaces share in the shared lite adapter (its binding table, its one tick, its event routing) and the tick timer: the eleven
+#             mutants of the build's review (tests/review/s12-sci-lite/seam_mutants.py), unchanged
+#   port      hand-placed one-place edits of the lite build's own sources: the tick timer's set-up and acknowledge, the tick routine, the adapter's rate check
+#   break14   hand-placed one-place edits of the S12SCIV5 sequences of the 14-bit break (ports/common/hal/linp_sci_v5.h, LINP_BREAK_BITS 14), judged in a
+#             14-bit build against the Break14 classes (the runner's docstring); the thirteen hand mutants of tests/review/s12-sci-break14/ (K01 to K13), unchanged
+#   operator  operator mutants (== !=, < <=, > >=, && ||, binary + -) drawn once from the operator sites of the lines the default host build (SCI0 and SCI1)
+#             compiles, in the build's five sources and its copy of the shared adapter, with random.Random(seed).sample (see [draw]); recorded here and never
+#             re-drawn. Sites on the adapter's compile-time checks do not build (DISCARDED), as drawn.
+# Each mutant names the run expected to catch it (`catch`); the control is every run of both tiers on an unmutated copy, which must pass. `triage` is filled
+# for each survivor after the run: equivalent, model cannot show, or gap. A mutant whose first form drew a warning unrelated to what it changes (and so was
+# discarded) is written in a form that builds and does the same; its first form stays beside the edit as `as_drawn` (operators) or `as_written`.
+
+[draw]
+seed  = 20261202
+n     = 30
+sites = 97
+files = ["linp_hal_s12l.c", "linp_isr_s12l.c", "linp_engine_s12l.c", "linp_data_s12l.c", "linp_adapt_lite.c"]
+
+
+[[mutant]]
+id = "C01"
+family = "seam"
+what = "timeout_before_activity: the core's timeout service runs before the interfaces' activity events in the tick (lite-core section 5 orders them); written in a form that builds (the call below the declarations): the form first written discards for a warning only"
+catch = "LiteTwoCommandersOnThePort or ...TimTick (tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "    l_u8 i;\n    linp_inst_t *p;\n\n    for (i = 0U; i < LINP_LITE_NIFC; i++)\n    {\n        p = linp_lite_p_of(i);"
+new = "    l_u8 i;\n    linp_inst_t *p;\n\n    lite_timeout_tick();\n    for (i = 0U; i < LINP_LITE_NIFC; i++)\n    {\n        p = linp_lite_p_of(i);"
+as_written = "void linp_adapt_lite_tick(void)\n{\n    l_u8 i;\n    lite_timeout_tick();\n"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "            linp_lite_tick_ifc(i, p);\n        }\n    }\n    lite_timeout_tick();"
+new = "            linp_lite_tick_ifc(i, p);\n        }\n    }"
+as_written = "            linp_lite_tick_ifc(i, p);\n        }\n    }\n"
+
+[[mutant]]
+id = "C02"
+family = "seam"
+what = "ifc1_tick_missing: the tick serves interface 0's activity only (interface 1 never gets its activity event)"
+catch = "LiteTwoCommandersOnThePort or ...TimTick (tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "    for (i = 0U; i < LINP_LITE_NIFC; i++)\n    {\n        p = linp_lite_p_of(i);"
+new = "    for (i = 0U; i < 1U; i++)\n    {\n        p = linp_lite_p_of(i);"
+
+[[mutant]]
+id = "C03"
+family = "seam"
+what = "events_under_ifc0: every engine event goes up under interface 0 (interface 1's events reach interface 0)"
+catch = "LiteTwoCommandersOnThePort or ...TimTick (tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "    lite_event(ifc, ev, id, n, data);"
+new = "    lite_event(0U, ev, id, n, data);"
+
+[[mutant]]
+id = "C04"
+family = "seam"
+what = "ifc_of_first_only: a block bound to interface 1 is never found (events of interface 1 dropped)"
+catch = "LiteTwoCommandersOnThePort or ...TimTick (tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "    for (i = 0U; i < LINP_LITE_NIFC; i++)\n    {\n        if (linp_lite_bound[i]"
+new = "    for (i = 0U; i < 1U; i++)\n    {\n        if (linp_lite_bound[i]"
+
+[[mutant]]
+id = "C05"
+family = "seam"
+what = "ops_to_other_ifc: an operation goes to the other interface's block"
+catch = "LiteTwoCommandersOnThePort or ...TimTick (tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "    return linp_lite_blk((linp_u8)(linp_lite_bound[ifc] - 1U));"
+new = "    return linp_lite_blk((linp_u8)(linp_lite_bound[1U - ifc] - 1U));"
+
+[[mutant]]
+id = "C06"
+family = "seam"
+what = "second_bind_allowed: an SCI already bound to the other interface is not refused at init"
+catch = "rules (the shared adapter's rules test, tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "        (linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)) || "
+new = "        "
+
+[[mutant]]
+id = "C07"
+family = "seam"
+what = "rebind_to_another_sci: an interface already bound to one SCI is not refused an init that names another (LITE.md section 3 says it is)"
+catch = "rules (the shared adapter's rules test, tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = " ||\n        (linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)) || ((linp_lite_bound[ifc] != 0U) && (linp_lite_bound[ifc] != (linp_u8)(hw + 1U))))"
+new = " ||\n        (linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)))"
+
+[[mutant]]
+id = "C08"
+family = "seam"
+what = "deinit_keeps_binding: a deinit leaves the interface bound (its SCI stays refused to the other interface)"
+catch = "rules (the shared adapter's rules test, tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "    linp_engine_op(p, LINP_OP_DEINIT, 0U, 0U, 0);\n    linp_lite_bound[ifc] = 0U;\n"
+new = "    linp_engine_op(p, LINP_OP_DEINIT, 0U, 0U, 0);\n"
+
+[[mutant]]
+id = "C09"
+family = "seam"
+what = "tick_start_ram_flag: the tick is started once, by a RAM flag (the form the TIM-tick class is said to kill)"
+catch = "the TimTick classes (tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite_s12l.c"
+old = "#define LINP_LITE_TICK_START() linp_hal_tick_start(0U)"
+new = "#define LINP_LITE_TICK_START() do { static linp_u8 st_; if (st_ == 0U) { st_ = 1U; linp_hal_tick_start(0U); } } while (0)"
+
+[[mutant]]
+id = "C10"
+family = "seam"
+what = "tick_restarted_at_each_init: every accepted init restarts the tick (its phase moves at the second interface's init)"
+catch = "the TimTick classes (tier 1)"
+triage = "first run: SURVIVED, gap: no scenario inits the second interface while the tick runs and then checks the tick's period or phase; the host could (a run that inits interface 1 mid-schedule and checks that the 500 us period holds). added for it: LiteTickTimerUnit; the re-run (same seed, same mutants) is not published (sci_lite_mutants.py repeats it)"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+old = "    if ((LINP_S12L_RD8(TIE) & LINP_S12L_TICK_MASK) != 0U)\n    {\n        return;\n    }\n"
+new = ""
+
+[[mutant]]
+id = "C11"
+family = "seam"
+what = "tick_no_catch_up: a late tick interrupt does not move the compare on by whole periods"
+catch = "the TimTick classes (tier 1)"
+triage = "first run: SURVIVED, gap: no scenario holds the tick interrupt off for a whole period (the latencies run are 0 to 100 us, under the 500 us tick), so the catch-up loop never runs; the host could, with a hold-off longer than a period, as the open-core build's hold-off scenario does. added for it: LiteTickTimerUnit; the re-run (same seed, same mutants) is not published (sci_lite_mutants.py repeats it)"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+old = "for (n = 0U; (n < 5U)"
+new = "for (n = 5U; (n < 5U)"
+
+[[mutant]]
+id = "H01"
+family = "port"
+what = "the tick channel is not set to output compare (TIOS): the tick never fires"
+catch = "the TimTick classes (tier 1)"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+old = "    LINP_S12L_SET8(TIOS, LINP_S12L_TICK_MASK);                   /* output compare */\n"
+new = ""
+
+[[mutant]]
+id = "H02"
+family = "port"
+what = "the tick's compare drives its pin (OCPD not set)"
+catch = "the TimTick classes, if the model checks OCPD (tier 1)"
+triage = "first run: SURVIVED, model cannot show: the register model stores OCPD (sim.c, offset 0x6C) but has no TIM pin, so a compare that drives its pin changes nothing it can see; a part or a model of the pin would. added for it: LiteTickTimerUnit; the re-run (same seed, same mutants) is not published (sci_lite_mutants.py repeats it)"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+old = "    LINP_S12L_SET8(OCPD, LINP_S12L_TICK_MASK);                   /* the compare does not drive the pin */\n"
+new = ""
+
+[[mutant]]
+id = "H03"
+family = "port"
+what = "the tick's flag is cleared by a read-modify-write (it clears every other pending TIM flag)"
+catch = "the TimTick classes, if the model has another pending channel (tier 1)"
+triage = "first run: SURVIVED, gap: the model sets only the tick channel's flag, so a read-modify-write clear that also clears another channel's pending flag is not seen; the open-core build's suite has the_tick_timer_leaves_the_applications_bits_alone, the lite suite has no such check. added for it: LiteTickTimerUnit; the re-run (same seed, same mutants) is not published (sci_lite_mutants.py repeats it)"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+old = "    LINP_S12L_WR8(TFLG1, LINP_S12L_TICK_MASK);\n    for (n"
+new = "    LINP_S12L_SET8(TFLG1, LINP_S12L_TICK_MASK);\n    for (n"
+
+[[mutant]]
+id = "H04"
+family = "port"
+what = "the tick's period is doubled at each acknowledge (a 1 ms tick)"
+catch = "the TimTick classes (tier 1)"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+old = "    tc = (linp_u16)(LINP_S12L_RD16(LINP_S12L_TC) + LINP_TCNT_PER_TICK);"
+new = "    tc = (linp_u16)(LINP_S12L_RD16(LINP_S12L_TC) + (2U * LINP_TCNT_PER_TICK));"
+
+[[mutant]]
+id = "H05"
+family = "port"
+what = "the tick routine does not acknowledge the timer"
+catch = "the TimTick classes (tier 1)"
+[[mutant.edit]]
+file = "linp_isr_s12l.c"
+old = "    linp_hal_tick_ack();\n    linp_adapt_lite_tick();\n"
+new = "    linp_adapt_lite_tick();\n"
+
+[[mutant]]
+id = "H06"
+family = "port"
+what = "the tick routine does not call the adapter's tick (no activity events, no timeout service)"
+catch = "the TimTick classes (tier 1)"
+[[mutant.edit]]
+file = "linp_isr_s12l.c"
+old = "    linp_hal_tick_ack();\n    linp_adapt_lite_tick();\n"
+new = "    linp_hal_tick_ack();\n"
+
+[[mutant]]
+id = "H07"
+family = "port"
+what = "the adapter accepts any rate at init (19200 bit/s only, contract S6); written in a form that builds (the unused parameter voided): the form first written discards for a warning only"
+catch = "LiteFailedInitOnThePort or rules (tier 1)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "(p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||\n"
+new = "(p == (linp_inst_t *)0) || ((void)baud, 0) ||\n"
+as_written = "(p == (linp_inst_t *)0) ||\n"
+
+# the draw (sci_lite_mutants.py draw --seed 20261202 --n 30), as printed
+
+[[mutant]]
+id = "R01"
+family = "operator"
+what = "linp_hal_s12l.c:86 `+` -> `-` (site 1 of 97)"
+catch = "any run of tier 1 or 2"
+triage = "first run: SURVIVED, gap: the first compare lands 2.23 ms after the init instead of 0.5 ms (TCNT - 12000 wraps to 53536 counts ahead); later ticks are right, and no scenario times the first tick after an init. added for it: LiteTickTimerUnit; the re-run (same seed, same mutants) is not published (sci_lite_mutants.py repeats it)"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+line = 86
+old = "    LINP_S12L_WR16(LINP_S12L_TC, (linp_u16)(LINP_S12L_RD16(TCNT) + LINP_TCNT_PER_TICK));"
+new = "    LINP_S12L_WR16(LINP_S12L_TC, (linp_u16)(LINP_S12L_RD16(TCNT) - LINP_TCNT_PER_TICK));"
+
+[[mutant]]
+id = "R02"
+family = "operator"
+what = "linp_hal_s12l.c:99 `&&` -> `||` (site 4 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_hal_s12l.c"
+line = 99
+old = "    for (n = 0U; (n < 5U) && ((linp_u16)(tc - LINP_S12L_RD16(TCNT)) >= 0x8000U); n++)   /* the new compare is behind the counter: the interrupt ran more than a period late */"
+new = "    for (n = 0U; (n < 5U) || ((linp_u16)(tc - LINP_S12L_RD16(TCNT)) >= 0x8000U); n++)   /* the new compare is behind the counter: the interrupt ran more than a period late */"
+
+[[mutant]]
+id = "R03"
+family = "operator"
+what = "linp_adapt_lite.c:53 `==` -> `!=` (site 8 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 53
+old = "typedef char linp_lite_chk_id[(LINP_NO_ID == LITE_ID_NONE) ? 1 : -1];"
+new = "typedef char linp_lite_chk_id[(LINP_NO_ID != LITE_ID_NONE) ? 1 : -1];"
+
+[[mutant]]
+id = "R04"
+family = "operator"
+what = "linp_adapt_lite.c:54 `==` -> `!=` (site 9 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 54
+old = "typedef char linp_lite_chk_ev1[(LITE_EV_WAKEUP == LINP_EV_WAKEUP) ? 1 : -1];"
+new = "typedef char linp_lite_chk_ev1[(LITE_EV_WAKEUP != LINP_EV_WAKEUP) ? 1 : -1];"
+
+[[mutant]]
+id = "R05"
+family = "operator"
+what = "linp_adapt_lite.c:61 `==` -> `!=` (site 16 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 61
+old = "typedef char linp_lite_chk_ev8[(LITE_EV_READBACK_ERROR == LINP_EV_READBACK_ERROR) ? 1 : -1];"
+new = "typedef char linp_lite_chk_ev8[(LITE_EV_READBACK_ERROR != LINP_EV_READBACK_ERROR) ? 1 : -1];"
+
+[[mutant]]
+id = "R06"
+family = "operator"
+what = "linp_adapt_lite.c:64 `==` -> `!=` (site 19 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 64
+old = "typedef char linp_lite_chk_ev11[(LITE_EV_RX_COMPLETED == LINP_EV_RX_COMPLETED) ? 1 : -1];"
+new = "typedef char linp_lite_chk_ev11[(LITE_EV_RX_COMPLETED != LINP_EV_RX_COMPLETED) ? 1 : -1];"
+
+[[mutant]]
+id = "R07"
+family = "operator"
+what = "linp_adapt_lite.c:66 `==` -> `!=` (site 21 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 66
+old = "typedef char linp_lite_chk_ev13[(LITE_EV_SHORT_RESPONSE == LINP_EV_SHORT_RESPONSE) ? 1 : -1];"
+new = "typedef char linp_lite_chk_ev13[(LITE_EV_SHORT_RESPONSE != LINP_EV_SHORT_RESPONSE) ? 1 : -1];"
+
+[[mutant]]
+id = "R08"
+family = "operator"
+what = "linp_adapt_lite.c:134 `>=` -> `>` (site 28 of 97)"
+catch = "any run of tier 1 or 2"
+triage = "first run: SURVIVED, gap: an operation on interface 2 then reads linp_lite_bound[2], outside the two-entry table; the lite core never passes 2, and the rules test checks interface 2 only at init (lite_port_init(2U, ...)), not at the other operations. added for it: the rules test (built with the sanitizers); the re-run (same seed, same mutants) is not published (sci_lite_mutants.py repeats it)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 134
+old = "    if ((ifc >= LINP_LITE_NIFC) || (linp_lite_bound[ifc] == 0U))"
+new = "    if ((ifc > LINP_LITE_NIFC) || (linp_lite_bound[ifc] == 0U))"
+
+[[mutant]]
+id = "R09"
+family = "operator"
+what = "linp_adapt_lite.c:134 `==` -> `!=` (site 30 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 134
+old = "    if ((ifc >= LINP_LITE_NIFC) || (linp_lite_bound[ifc] == 0U))"
+new = "    if ((ifc >= LINP_LITE_NIFC) || (linp_lite_bound[ifc] != 0U))"
+
+[[mutant]]
+id = "R10"
+family = "operator"
+what = "linp_adapt_lite.c:162 `==` -> `!=` (site 37 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 162
+old = "    if ((p == (linp_inst_t *)0) || (p->mode == LINP_M_OFF))"
+new = "    if ((p == (linp_inst_t *)0) || (p->mode != LINP_M_OFF))"
+
+[[mutant]]
+id = "R11"
+family = "operator"
+what = "linp_adapt_lite.c:183 `>=` -> `>` (site 38 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 183
+old = "    if ((ifc >= LINP_LITE_NIFC) || (p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+new = "    if ((ifc > LINP_LITE_NIFC) || (p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+
+[[mutant]]
+id = "R12"
+family = "operator"
+what = "linp_adapt_lite.c:183 `||` -> `&&` (site 39 of 97); written in a form that builds (parenthesised as C binds it): the form drawn discards for a warning only"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 183
+old = "    if ((ifc >= LINP_LITE_NIFC) || (p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+new = "    if (((ifc >= LINP_LITE_NIFC) && (p == (linp_inst_t *)0)) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+as_drawn = "    if ((ifc >= LINP_LITE_NIFC) && (p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+
+[[mutant]]
+id = "R13"
+family = "operator"
+what = "linp_adapt_lite.c:183 `!=` -> `==` (site 42 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 183
+old = "    if ((ifc >= LINP_LITE_NIFC) || (p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+new = "    if ((ifc >= LINP_LITE_NIFC) || (p == (linp_inst_t *)0) || (baud == (l_u16)LINP_LITE_BAUD) ||"
+
+[[mutant]]
+id = "R14"
+family = "operator"
+what = "linp_adapt_lite.c:184 `||` -> `&&` (site 47 of 97); written in a form that builds (parenthesised as C binds it): the form drawn discards for a warning only"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 184
+old = "        (linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)) || ((linp_lite_bound[ifc] != 0U) && (linp_lite_bound[ifc] != (linp_u8)(hw + 1U))))"
+new = "        ((linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)) && ((linp_lite_bound[ifc] != 0U) && (linp_lite_bound[ifc] != (linp_u8)(hw + 1U)))))"
+as_drawn = "        (linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)) && ((linp_lite_bound[ifc] != 0U) && (linp_lite_bound[ifc] != (linp_u8)(hw + 1U))))"
+
+[[mutant]]
+id = "R15"
+family = "operator"
+what = "linp_adapt_lite.c:196 `!=` -> `==` (site 52 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 196
+old = "    if ((role != LITE_ROLE_RESPONDER) && ((LINP_ROLE_SET != LINP_ROLES_BOTH) || (role != LITE_ROLE_COMMANDER) || !LINP_LITE_COMMANDER_OK))"
+new = "    if ((role == LITE_ROLE_RESPONDER) && ((LINP_ROLE_SET != LINP_ROLES_BOTH) || (role != LITE_ROLE_COMMANDER) || !LINP_LITE_COMMANDER_OK))"
+
+[[mutant]]
+id = "R16"
+family = "operator"
+what = "linp_adapt_lite.c:196 `!=` -> `==` (site 54 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 196
+old = "    if ((role != LITE_ROLE_RESPONDER) && ((LINP_ROLE_SET != LINP_ROLES_BOTH) || (role != LITE_ROLE_COMMANDER) || !LINP_LITE_COMMANDER_OK))"
+new = "    if ((role != LITE_ROLE_RESPONDER) && ((LINP_ROLE_SET == LINP_ROLES_BOTH) || (role != LITE_ROLE_COMMANDER) || !LINP_LITE_COMMANDER_OK))"
+
+[[mutant]]
+id = "R17"
+family = "operator"
+what = "linp_adapt_lite.c:196 `!=` -> `==` (site 56 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 196
+old = "    if ((role != LITE_ROLE_RESPONDER) && ((LINP_ROLE_SET != LINP_ROLES_BOTH) || (role != LITE_ROLE_COMMANDER) || !LINP_LITE_COMMANDER_OK))"
+new = "    if ((role != LITE_ROLE_RESPONDER) && ((LINP_ROLE_SET != LINP_ROLES_BOTH) || (role == LITE_ROLE_COMMANDER) || !LINP_LITE_COMMANDER_OK))"
+
+[[mutant]]
+id = "R18"
+family = "operator"
+what = "linp_adapt_lite.c:228 `==` -> `!=` (site 60 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 228
+old = "    if (p == (linp_inst_t *)0)"
+new = "    if (p != (linp_inst_t *)0)"
+
+[[mutant]]
+id = "R19"
+family = "operator"
+what = "linp_adapt_lite.c:266 `<` -> `<=` (site 63 of 97)"
+catch = "any run of tier 1 or 2"
+triage = "first run: SURVIVED, gap: a send of one byte is refused; no frame the port's commander publishes on the bench LDF is one byte long (SpareA, the only one, is another node's), so no scenario sends one. added for it: the rules test; the re-run (same seed, same mutants) is not published (sci_lite_mutants.py repeats it)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 266
+old = "    if ((n < 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U))"
+new = "    if ((n <= 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U))"
+
+[[mutant]]
+id = "R20"
+family = "operator"
+what = "linp_adapt_lite.c:266 `||` -> `&&` (site 64 of 97); written in a form that builds (the always-false test written out: (n < 1U) && (n > 8U) is never true, so the length check is gone): the form drawn discards for a warning only"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 266
+old = "    if ((n < 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U))"
+new = "    if (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U)"
+as_drawn = "    if ((n < 1U) && (n > 8U) || (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U))"
+
+[[mutant]]
+id = "R21"
+family = "operator"
+what = "linp_adapt_lite.c:271 `==` -> `!=` (site 68 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 271
+old = "    return (LINP_LITE_PI(ifc)->mode == LINP_M_TX) ? 0U : 1U;"
+new = "    return (LINP_LITE_PI(ifc)->mode != LINP_M_TX) ? 0U : 1U;"
+
+[[mutant]]
+id = "R22"
+family = "operator"
+what = "linp_adapt_lite.c:279 `<` -> `<=` (site 69 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 279
+old = "    if ((n < 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_RECV, 0U, n, 0) != 0U))"
+new = "    if ((n <= 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_RECV, 0U, n, 0) != 0U))"
+
+[[mutant]]
+id = "R23"
+family = "operator"
+what = "linp_adapt_lite.c:279 `>` -> `>=` (site 71 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 279
+old = "    if ((n < 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_RECV, 0U, n, 0) != 0U))"
+new = "    if ((n < 1U) || (n >= 8U) || (linp_lite_op(ifc, LINP_OP_RECV, 0U, n, 0) != 0U))"
+
+[[mutant]]
+id = "R24"
+family = "operator"
+what = "linp_adapt_lite.c:297 `!=` -> `==` (site 78 of 97)"
+catch = "any run of tier 1 or 2"
+triage = "expected in tier 1: the shared adapter's rules test (tests/ports/common/c/lite/lite_two_rules.c) checks that a successful lite_port_ignore returns 0; no published run records the outcome. It was triaged equivalent for every caller before that check: the lite core discards the value (the (void) call in ignore_frame, lite/src/lite_core.c)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 297
+old = "    return ((LINP_LITE_PI(ifc)->mode == LINP_M_IDLE) && (LINP_LITE_PI(ifc)->ign != 0U)) ? 0U : 1U;"
+new = "    return ((LINP_LITE_PI(ifc)->mode == LINP_M_IDLE) && (LINP_LITE_PI(ifc)->ign == 0U)) ? 0U : 1U;"
+
+[[mutant]]
+id = "R25"
+family = "operator"
+what = "linp_adapt_lite.c:384 (linp_dc_deliver) `==` -> `!=` (site 81 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 384
+old = "    if ((ev == LINP_EV_BREAK_OK) || (ev == LINP_EV_SYNC_OK) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+new = "    if ((ev != LINP_EV_BREAK_OK) || (ev == LINP_EV_SYNC_OK) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+
+[[mutant]]
+id = "R26"
+family = "operator"
+what = "linp_adapt_lite.c:384 (linp_dc_deliver) `||` -> `&&` (site 82 of 97); written in a form that builds (parenthesised as C binds it): the form drawn discards for a warning only"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 384
+old = "    if ((ev == LINP_EV_BREAK_OK) || (ev == LINP_EV_SYNC_OK) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+new = "    if (((ev == LINP_EV_BREAK_OK) && (ev == LINP_EV_SYNC_OK)) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+as_drawn = "    if ((ev == LINP_EV_BREAK_OK) && (ev == LINP_EV_SYNC_OK) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+
+[[mutant]]
+id = "R27"
+family = "operator"
+what = "linp_adapt_lite.c:384 (linp_dc_deliver) `||` -> `&&` (site 84 of 97); written in a form that builds (parenthesised as C binds it): the form drawn discards for a warning only"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 384
+old = "    if ((ev == LINP_EV_BREAK_OK) || (ev == LINP_EV_SYNC_OK) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+new = "    if ((ev == LINP_EV_BREAK_OK) || ((ev == LINP_EV_SYNC_OK) && (ev == LINP_EV_PID_ERROR)) || (ev == LINP_EV_WAKEUP))"
+as_drawn = "    if ((ev == LINP_EV_BREAK_OK) || (ev == LINP_EV_SYNC_OK) && (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+
+[[mutant]]
+id = "R28"
+family = "operator"
+what = "linp_adapt_lite.c:413 (linp_lite_tick_ifc) `!=` -> `==` (site 90 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 413
+old = "    if ((seen != 0U) && (p->mode != LINP_M_SLEEP) && (p->mode != LINP_M_OFF))"
+new = "    if ((seen == 0U) && (p->mode != LINP_M_SLEEP) && (p->mode != LINP_M_OFF))"
+
+[[mutant]]
+id = "R29"
+family = "operator"
+what = "linp_adapt_lite.c:413 (linp_lite_tick_ifc) `&&` -> `||` (site 93 of 97); written in a form that builds (parenthesised as C binds it): the form drawn discards for a warning only"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 413
+old = "    if ((seen != 0U) && (p->mode != LINP_M_SLEEP) && (p->mode != LINP_M_OFF))"
+new = "    if (((seen != 0U) && (p->mode != LINP_M_SLEEP)) || (p->mode != LINP_M_OFF))"
+as_drawn = "    if ((seen != 0U) && (p->mode != LINP_M_SLEEP) || (p->mode != LINP_M_OFF))"
+
+[[mutant]]
+id = "R30"
+family = "operator"
+what = "linp_adapt_lite.c:413 (linp_lite_tick_ifc) `!=` -> `==` (site 94 of 97)"
+catch = "any run of tier 1 or 2"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 413
+old = "    if ((seen != 0U) && (p->mode != LINP_M_SLEEP) && (p->mode != LINP_M_OFF))"
+new = "    if ((seen != 0U) && (p->mode != LINP_M_SLEEP) && (p->mode == LINP_M_OFF))"
+
+# the 14-bit break's sequences (family break14): the hand mutants K01 to K13 of tests/review/s12-sci-break14/, as B01 to B13
+
+[[mutant]]
+id = "B01"
+family = "break14"
+what = "break: the AMAP = 0 write left out (the SCICR1 write reaches SCIACR2) (review K01)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_SR2, LINP_SR2_BRK13);                             /* AMAP = 0: SCICR1 visible */                  \\\n"
+new = ""
+
+[[mutant]]
+id = "B02"
+family = "break14"
+what = "break: M set with & instead of | (review K02)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) | LINP_CR1_M));       /* 9-bit frame: the break character is 14 bit times */ \\\n"
+new = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) & LINP_CR1_M));       /* 9-bit frame: the break character is 14 bit times */ \\\n"
+
+[[mutant]]
+id = "B03"
+family = "break14"
+what = "break: AMAP not set again after M (review K03)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP | LINP_SR2_BRK13));  /* alternate registers again */                 \\\n"
+new = ""
+
+[[mutant]]
+id = "B04"
+family = "break14"
+what = "break: AMAP set again without BRK13 (an 11-bit break) (review K04)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP | LINP_SR2_BRK13));  /* alternate registers again */                 \\\n"
+new = "    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP));  /* alternate registers again */                 \\\n"
+
+[[mutant]]
+id = "B05"
+family = "break14"
+what = "break: SCICR1 written whole with M (its other bits not kept) (review K05)"
+catch = "the Break14 classes (tier 1): the application's SCICR1.LOOPS lost"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) | LINP_CR1_M));       /* 9-bit frame: the break character is 14 bit times */ \\\n"
+new = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)LINP_CR1_M);       /* 9-bit frame: the break character is 14 bit times */ \\\n"
+
+[[mutant]]
+id = "B06"
+family = "break14"
+what = "put: the AMAP = 0 write left out (review K06)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_SR2, LINP_SR2_BRK13);                                                                      \\\n"
+new = ""
+
+[[mutant]]
+id = "B07"
+family = "break14"
+what = "put: M not cleared (review K07)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) & (0xFFU ^ LINP_CR1_M)));                           \\\n"
+new = ""
+
+[[mutant]]
+id = "B08"
+family = "break14"
+what = "put: SCICR1 & M instead of & ~M (review K08)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) & (0xFFU ^ LINP_CR1_M)));                           \\\n"
+new = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) & LINP_CR1_M));                           \\\n"
+
+[[mutant]]
+id = "B09"
+family = "break14"
+what = "put: AMAP not set again (review K09)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP | LINP_SR2_BRK13));                                           \\\n"
+new = ""
+
+[[mutant]]
+id = "B10"
+family = "break14"
+what = "put: AMAP set again without BRK13 (review K10)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+triage = "equivalent: BRK13 sizes only a break the SCI sends, and every break sequence writes SCISR2 with BRK13 again (AMAP = 0 with BRK13, then AMAP = 1 with BRK13) before it toggles SBK, so a byte that leaves AMAP set without BRK13 changes no break; the break-14 review judged its K10 the same (tests/review/s12-sci-break14/)"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP | LINP_SR2_BRK13));                                           \\\n"
+new = "    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP));                                           \\\n"
+
+[[mutant]]
+id = "B11"
+family = "break14"
+what = "put: SCICR1 written 0 (its other bits not kept) (review K11)"
+catch = "the Break14 classes (tier 1): the application's SCICR1.LOOPS lost"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) & (0xFFU ^ LINP_CR1_M)));                           \\\n"
+new = "    LINP_WR(p, LINP_SCI_CR1, 0U);                           \\\n"
+
+[[mutant]]
+id = "B12"
+family = "break14"
+what = "put: the byte written before M is cleared (review K12)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "    LINP_WR(p, LINP_SCI_SR2, LINP_SR2_BRK13);                                                                      \\\n    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) & (0xFFU ^ LINP_CR1_M)));                           \\\n    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP | LINP_SR2_BRK13));                                           \\\n    LINP_WR(p, LINP_SCI_DRL, (b))\n"
+new = "    LINP_WR(p, LINP_SCI_DRL, (b)); \\\n    LINP_WR(p, LINP_SCI_SR2, LINP_SR2_BRK13);                                                                      \\\n    LINP_WR(p, LINP_SCI_CR1, (linp_u8)(LINP_RD(p, LINP_SCI_CR1) & (0xFFU ^ LINP_CR1_M)));                           \\\n    LINP_WR(p, LINP_SCI_SR2, (linp_u8)(LINP_SR2_AMAP | LINP_SR2_BRK13))\n"
+
+[[mutant]]
+id = "B13"
+family = "break14"
+what = "selector: 14 never selects the 14-bit sequences (review K13)"
+catch = "the Break14 classes (tier 1): breaks of 14 bits, no 9-bit byte, the scenarios"
+[[mutant.edit]]
+file = "linp_sci_v5.h"
+old = "#if LINP_BREAK_BITS == 14\n"
+new = "#if LINP_BREAK_BITS == 15\n"

@@ -48,7 +48,7 @@ Facts found by building the byte engine for the XGATE coprocessor (S12X) with it
 
 * **Structure layout differs.** The XGATE compiler pads a structure to an even size and aligns a 16-bit member to an even offset; the HC12 compiler packs. The same structure was 290 bytes
   in one object and 282 in the other (a 13-byte entry), and the linker complained about it. Give every shared structure an even size and its 16-bit members even offsets, and make a
-  difference a **compile error** on each compiler (a size check, `LINP_CHECK_SIZE` in `ports/s12x-xgate/include/linp_shared.h`). Keep the RAM regions of the linker file aligned to 2
+  difference a **compile error** on each compiler (a size check, `LINP_CHECK_SIZE` in `ports/common/engine/include/linp_shared.h`). Keep the RAM regions of the linker file aligned to 2
   (`ALIGN 2[1:1]`), or the shared blocks can land on odd addresses.
 * **A load or store reaches 0 to 31 bytes from its pointer in one instruction**; further out costs an extra add. Put the hot fields of a structure in its first 26 bytes and the rings last
   (this took 216 bytes of code out of the engine).

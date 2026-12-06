@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
  *
- * linp_hal_s12sci.c - the register code of the CPU-engine S12 port that is neither the SCI (ports/s12x-xgate/include/linp_sci_v5.h) nor a plain access: the 500 us tick timer,
+ * linp_hal_s12sci.c - the register code of the CPU-engine S12 port that is neither the SCI (ports/common/hal/linp_sci_v5.h) nor a plain access: the 500 us tick timer,
  * the CPU interrupt level of the LIN vectors, and the doorbell. One function set per part, chosen by LINP_PART_*; the constants (addresses, vectors) are the part table
  * (include/linp_part_*.h). The host tests do not compile this file: tests/ports/s12-sci/sim/ provides the same functions as models.
  *
@@ -15,7 +15,7 @@
 #include "linp_hal.h"
 
 #if !defined(LINP_HAL_IS_S12SCI)
-#error "include path order: ports/s12-sci/include must come before ports/s12x-xgate/include (its linp_hal.h is the XGATE port's)"
+#error "include path order: ports/s12-sci/include must come first (the linp_hal.h found is another port's, the XGATE port's)"
 #endif
 
 /* Register access of the part's interrupt module and timers: plain volatile accesses on the part; on the host the same words go through the register bus model of tests/ports/s12-sci/sim/,

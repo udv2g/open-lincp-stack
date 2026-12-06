@@ -1,0 +1,6 @@
+image image.abs, map image.map, manifest ports/s12-sci/lite/MANIFEST.toml
+Vsci0    0xFFD6  image 0xC1A1  LINP_isr_sci0  map 0xC1A1  MATCH
+Vsci1    0xFFD4  image 0xC1A8  LINP_isr_sci1  map 0xC1A8  MATCH
+Vsci2    0xFFC2  image none    LINP_isr_sci2  map none    NOT LINKED (the build does not enable it)
+Vtimch0  0xFFEE  image 0xC1AF  LINP_isr_tick  map 0xC1AF  MATCH
+4 vector(s), 0 mismatch(es), 0 routine(s) not in [[isr]]

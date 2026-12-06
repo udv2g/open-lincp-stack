@@ -1,0 +1,29 @@
+test_a_garbage_collected_link_keeps_the_routines_the_vector_table_names (fc_port_target.FcTargetBuild.test_a_garbage_collected_link_keeps_the_routines_the_vector_table_names)
+--gc-sections drops what nothing refers to, and the port's routines are referred to by the vector table only: they stay ... ok
+test_a_structure_the_engine_and_the_cpu_side_share_has_on_the_target_the_size_it_had_in_the_host_tests (fc_port_target.FcTargetBuild.test_a_structure_the_engine_and_the_cpu_side_share_has_on_the_target_the_size_it_had_in_the_host_tests)
+the host proof ran with this layout or it did not prove the target's: sizeof of the shared block (300 bytes a slot), the shared globals (104) and the port's own diagnostics (12), compiled for the Arm and ... ok
+test_every_source_builds_and_links_with_no_message_in_every_configuration (fc_port_target.FcTargetBuild.test_every_source_builds_and_links_with_no_message_in_every_configuration)
+no message from a port file (-Werror under the strictest flags the repository uses), none from the core, none from a generated file, none from the linker; the port's own files also as strict C90 ... ok
+test_nothing_in_the_port_or_the_shared_sources_uses_the_fpu (fc_port_target.FcTargetBuild.test_nothing_in_the_port_or_the_shared_sources_uses_the_fpu)
+the engine and the HAL are integer code: no floating-point instruction in an interrupt context (a hard-float build with the FPU on would otherwise save and restore its registers at the interrupt) ... ok
+test_the_build_repeats_to_the_byte (fc_port_target.FcTargetBuild.test_the_build_repeats_to_the_byte)
+two builds in two directories give the same image: nothing of the build's place, date or time is in it (build id off, paths mapped) ... ok
+test_the_critical_section_is_two_instructions_and_nothing_else_touches_the_cpu_state (fc_port_target.FcTargetBuild.test_the_critical_section_is_two_instructions_and_nothing_else_touches_the_cpu_state)
+the HAL's inline assembly became `mrs rN, PRIMASK; cpsid i` and `cpsie i` (if the interrupts were enabled), as written: in `linp_hal_irq_save` and `linp_hal_irq_restore` and nowhere else; no ... ok
+test_the_images_fit_with_room_and_the_port_owns_little_ram (fc_port_target.FcTargetBuild.test_the_images_fit_with_room_and_the_port_owns_little_ram)
+flash 246 KB and SRAM 112 KB of an LPC5536; the full link (nothing garbage-collected, every function of the core and the port) is under a tenth of each ... ok
+test_the_port_asks_of_the_rest_of_the_program_only_the_core_the_board_hook_and_its_own_routines (fc_port_target.FcTargetBuild.test_the_port_asks_of_the_rest_of_the_program_only_the_core_the_board_hook_and_its_own_routines)
+the undefined symbols of each port object: the engine and the CPU side of the shared sources, the core's and the generated names, the board hook; no library routine except what the shared CPU ... ok
+test_the_stack_of_the_interrupt_contexts_is_small_and_static (fc_port_target.FcTargetBuild.test_the_stack_of_the_interrupt_contexts_is_small_and_static)
+-fstack-usage and -fcallgraph-info: every frame is static (no alloca, no variable-length array); the deepest chain from each interrupt routine over the resolved calls, plus the core's callback chain ... ok
+test_the_vector_table_names_each_routine_at_the_manuals_vector (fc_port_target.FcTargetBuild.test_the_vector_table_names_each_routine_at_the_manuals_vector)
+read from the image: word 0 is the initial stack pointer, word 1 the reset handler, each slot's routine is at its Flexcomm's vector (16 + 14 + module) and the tick's at its CTIMER's ... ok
+test_what_the_image_takes_from_the_c_library_is_what_the_shared_cpu_side_and_the_fixture_ask (fc_port_target.FcTargetBuild.test_what_the_image_takes_from_the_c_library_is_what_the_shared_cpu_side_and_the_fixture_ask) ... ok
+test_each_change_is_refused_or_found (fc_port_target.FcTargetMutations.test_each_change_is_refused_or_found) ... ok
+test_the_control_passes_every_check (fc_port_target.FcTargetMutations.test_the_control_passes_every_check) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 42.735s
+
+OK
+  stack: tick 352, Flexcomm 160, the core's callback chain 272 bytes

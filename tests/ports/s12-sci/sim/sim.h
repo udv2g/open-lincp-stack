@@ -27,6 +27,11 @@ typedef struct
 #define SIM_REG_ASR1 4U
 #define SIM_REG_ACR1 5U
 #define SIM_REG_ACR2 6U
+#define SIM_REG_CR1 7U
+#define SIM_REG_BRK13 8U          /* counts: break characters the SCI sent of 13 bit times, of 14, of another length; bytes sent as 9-bit frames (SCICR1.M) */
+#define SIM_REG_BRK14 9U
+#define SIM_REG_BRK_OTHER 10U
+#define SIM_REG_TX9 11U
 
 /* Call once at the start of main(): hooks the models into the bus (vb_reset() then resets them too). Environment: LINP_SIM_XG_LAT_NS, LINP_SIM_CPU_LAT_NS. */
 void sim_install(void);
@@ -53,6 +58,7 @@ unsigned long sim_sci_lost_bytes(unsigned sci);
 unsigned long sim_cpu_register_accesses(unsigned sci);     /* SCI register accesses made outside the engine (must be zero) */
 unsigned long sim_sci_regs(unsigned sci, unsigned which);
 void sim_force_sci_flags(unsigned sci, unsigned asr1_set);
+void sim_sci_cr1_set_for_test(unsigned sci, unsigned bits); /* SCICR1 |= bits, as an application's write after init (the model does not run loop mode) */
 unsigned long sim_engine_entries_unmasked(void);          /* times the engine was entered with the I bit clear (must be zero: nothing else may enter it) */
 unsigned long sim_tick_hw_merges(void);                  /* tick timer time-outs that merged into a flag already set (the hardware lost one) */
 unsigned long sim_tick_timer_hz(void);                   /* the counter's real rate */

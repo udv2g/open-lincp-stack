@@ -24,7 +24,7 @@ import c2common as C                      # noqa: E402
 import fuzzdriver as D                    # noqa: E402
 
 BUS = os.path.join(C.FIXTURES, "bus.ldf")
-FWLDF = os.path.join(C.APP_DIR, "J3068-2-osb-LI0.ldf")
+FWLDF = C.APP_LDF
 
 FULL = '''[core]
 kind = "open"

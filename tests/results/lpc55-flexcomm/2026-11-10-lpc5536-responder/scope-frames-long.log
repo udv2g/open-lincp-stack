@@ -1,0 +1,10 @@
+PID 0x03: 97 frames, 0 bad
+PID 0x06: 97 frames, 0 bad
+PID 0x08: 98 frames, 0 bad
+PID 0x42: 98 frames, 1 bad
+     ('lpc55-long2', np.float64(1993.237), ['0x42', '0x2', '0x93', '0x30', '0xff', '0xff', '0x30', '0xff', '0xff'], 'expected c7', 'last byte min 0.6 V')
+PID 0x47: 99 frames, 0 bad
+PID 0x49: 99 frames, 0 bad
+PID 0x4C: 98 frames, 0 bad
+PID 0x85: 97 frames, 0 bad
+PID 0x8B: 98 frames, 0 bad

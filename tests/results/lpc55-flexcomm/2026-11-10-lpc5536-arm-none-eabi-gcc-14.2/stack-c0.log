@@ -1,0 +1,46 @@
+static stack frames of the default image, largest first (function, bytes, kind, file):
+lin_lld_timeout_service	72	static	lin.c.su
+l_sch_tick	64	static	lin_common_api.c.su
+lin_pid_resp_callback_handler	56	static	lin_common_proto.c.su
+drain	56	static	linp_cpu_flexcomm.c.su
+lin_cfg_sig_wr	48	static	lin_cfg.c.su
+lin_process_uncd_frame	48	static	lin_common_proto.c.su
+cmd_post	48	static	linp_cpu_flexcomm.c.su
+CallbackHandler	40	static	lin.c.su
+lin_lld_init	40	static	lin.c.su
+linp_cpu_tick	40	static	linp_cpu_flexcomm.c.su
+LIN_DRV_Init	40	static	linp_cpu_flexcomm.c.su
+linp_fc_rd8	40	static	linp_hal_flexcomm.c.c90.su
+linp_hal_irq_route_sci	40	static	linp_hal_flexcomm.c.c90.su
+linp_fc_rd8	40	static	linp_hal_flexcomm.c.su
+linp_hal_irq_route_sci	40	static	linp_hal_flexcomm.c.su
+linp_fc_init	36	static	linp_hal_flexcomm.c.c90.su
+linp_fc_init	36	static	linp_hal_flexcomm.c.su
+lin_cfg_sig_rd	32	static	lin_cfg.c.su
+LIN_DRV_Deinit	32	static	linp_cpu_flexcomm.c.su
+LIN_DRV_TimeoutService	32	static	linp_cpu_flexcomm.c.su
+LIN_DRV_MasterSendHeader	32	static	linp_cpu_flexcomm.c.su
+LIN_DRV_AbortTransferData	32	static	linp_cpu_flexcomm.c.su
+linp_engine_sci	32	static	linp_engine_flexcomm.c.su
+linp_hal_echo_tick	32	static	linp_hal_flexcomm.c.c90.su
+linp_hal_echo_tick	32	static	linp_hal_flexcomm.c.su
+lin_lld_rx_response	24	static	lin.c.su
+lin_cfg_wr_LI0_CmdByte	24	static	lin_cfg.c.su
+lin_cfg_wr_LI0_RespFlag	24	static	lin_cfg.c.su
+lin_cfg_wr_LI0_RespMirror	24	static	lin_cfg.c.su
+lin_cfg_wr_LI1_CmdByte	24	static	lin_cfg.c.su
+lin_cfg_wr_LI1_RespFlag	24	static	lin_cfg.c.su
+lin_cfg_wr_LI1_RespMirror	24	static	lin_cfg.c.su
+trace_cpu	24	static	linp_cpu_flexcomm.c.su
+LIN_DRV_EnableIRQ	24	static	linp_cpu_flexcomm.c.su
+LIN_DRV_SendFrameData	24	static	linp_cpu_flexcomm.c.su
+LIN_DRV_ReceiveFrameData	24	static	linp_cpu_flexcomm.c.su
+LIN_DRV_GoToSleepMode	24	static	linp_cpu_flexcomm.c.su
+LIN_DRV_GotoIdleState	24	static	linp_cpu_flexcomm.c.su
+LIN_DRV_SendWakeupSignal	24	static	linp_cpu_flexcomm.c.su
+LINP_DiagGet	24	static	linp_cpu_flexcomm.c.su
+
+deepest chains over the resolved calls:
+LINP_isr_tick: 352 bytes
+LINP_isr_fc0: 160 bytes
+CallbackHandler: 272 bytes

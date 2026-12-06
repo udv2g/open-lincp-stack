@@ -1,0 +1,37 @@
+test_a_build_without_the_bus_clock_stops (sci_lite_tests.LiteBusClockNamed.test_a_build_without_the_bus_clock_stops) ... ok
+test_a_bus_clock_without_a_whole_tick_count_stops (sci_lite_tests.LiteBusClockNamed.test_a_bus_clock_without_a_whole_tick_count_stops) ... ok
+test_control_a_build_with_the_bus_clock_has_its_value (sci_lite_tests.LiteBusClockNamed.test_control_a_build_with_the_bus_clock_has_its_value) ... ok
+test_the_clock_rules_pass_without_a_warning (sci_lite_tests.LiteBusClockNamed.test_the_clock_rules_pass_without_a_warning) ... ok
+test_the_ticks_count_follows_the_bus_clock (sci_lite_tests.LiteBusClockNamed.test_the_ticks_count_follows_the_bus_clock)
+the tick's TCNT counts per 500 us are the bus clock / 2000 (TCNT at the bus clock), unless the build names them: a 16 MHz build keeps no 24 MHz tick ... ok
+test_scenarios (sci_lite_tests.LiteCommanderOnThePort.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteCommanderOnThePort.test_sweeps) ... ok
+test_scenarios (sci_lite_tests.LiteCommanderOnThePortBreak14.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteCommanderOnThePortBreak14.test_sweeps) ... ok
+test_scenarios (sci_lite_tests.LiteCommanderOnThePortSanitized.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteCommanderOnThePortSanitized.test_sweeps) ... skipped 'no sweeps for this bench'
+test_scenarios (sci_lite_tests.LiteCommanderOnThePortTimTick.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteCommanderOnThePortTimTick.test_sweeps) ... ok
+test_failed_init_safe (sci_lite_tests.LiteFailedInitOnThePort.test_failed_init_safe) ... ok
+test_a_disabled_sci_is_not_named (sci_lite_tests.LiteTargetBases.test_a_disabled_sci_is_not_named)
+the macro names the SCInBDH of the enabled SCIs only (a disabled SCI's register in the code shows in the link map: the G96 bench image's SCI0 + SCI2 ... ok
+test_each_sci_gets_its_own_base (sci_lite_tests.LiteTargetBases.test_each_sci_gets_its_own_base) ... ok
+test_tick_timer (sci_lite_tests.LiteTickTimerUnit.test_tick_timer) ... ok
+test_scenarios (sci_lite_tests.LiteTwoCommandersOnThePort.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteTwoCommandersOnThePort.test_sweeps) ... skipped 'no sweeps for this bench'
+test_scenarios (sci_lite_tests.LiteTwoCommandersOnThePortBreak14.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteTwoCommandersOnThePortBreak14.test_sweeps) ... skipped 'no sweeps for this bench'
+test_scenarios (sci_lite_tests.LiteTwoCommandersOnThePortBreak14TimTick.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteTwoCommandersOnThePortBreak14TimTick.test_sweeps) ... skipped 'no sweeps for this bench'
+test_scenarios (sci_lite_tests.LiteTwoCommandersOnThePortSanitized.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteTwoCommandersOnThePortSanitized.test_sweeps) ... skipped 'no sweeps for this bench'
+test_scenarios (sci_lite_tests.LiteTwoCommandersOnThePortTimTick.test_scenarios) ... ok
+test_sweeps (sci_lite_tests.LiteTwoCommandersOnThePortTimTick.test_sweeps) ... skipped 'no sweeps for this bench'
+test_the_13_bit_build_has_no_such_window (sci_lite_tests.LiteWakePulseMaskedBreak14.test_the_13_bit_build_has_no_such_window) ... ok
+test_the_pulse_is_masked_in_a_14_bit_build (sci_lite_tests.LiteWakePulseMaskedBreak14.test_the_pulse_is_masked_in_a_14_bit_build) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 221.008s
+
+OK (skipped=6)
+exit 0

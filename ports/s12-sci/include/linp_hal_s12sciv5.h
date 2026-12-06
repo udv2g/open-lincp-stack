@@ -3,7 +3,7 @@
  * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
  *
  * linp_hal_s12sciv5.h - the hardware layer for an S12SCIV5 byte engine that runs from CPU interrupts: the SCI register model (the offsets and flags below, the same numbers as the XGATE port's
- * linp_hal.h; the three register sequences are ports/s12x-xgate/include/linp_sci_v5.h), the part table (linp_part_xet256.h, linp_part_g96.h), and the macros the shared sources use, defined in terms of
+ * linp_hal.h; the three register sequences are ports/common/hal/linp_sci_v5.h), the part table (linp_part_xet256.h, linp_part_g96.h), and the macros the shared sources use, defined in terms of
  *   - register access (a part-independent byte access at base + offset),
  *   - six functions of src/linp_hal_s12sci.c (the tick timer, the interrupt module, the time stamp is a volatile read),
  *   - the CPU's interrupt mask for the critical section.
@@ -26,6 +26,8 @@
 #define LINP_SCI_DRH 0x06U
 #define LINP_SCI_DRL 0x07U
 
+/* SCICR1 (Table 20-4): M, the 9-bit frame (used for the 14-bit break only, linp_sci_v5.h) */
+#define LINP_CR1_M 0x10U
 /* SCICR2 (Table 20-10) */
 #define LINP_CR2_TIE 0x80U
 #define LINP_CR2_TCIE 0x40U

@@ -1,0 +1,679 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The S08PA SCI port's mutants (run_mutants.py beside this file says how they are run and judged). Each mutant is one line of one file of today's
+# tree: `line` must read `old`, and becomes `new`. `caught_by` names the runs that catch it; `control` names the unmutated copy that must pass the
+# same runs. Family C is the catalogue, written by hand on behaviours of the port and of the shared sources as the port builds them; family R is drawn from
+# the seed below by `run_mutants.py draw`. A survivor gets a `triage` line here (why it lives: equivalent, or a gap with what would catch it); it is never
+# removed or redrawn. Each entry of a family C `caught_by` is `port case NAME`, a case of c/port_tests.c that fails on the mutant in at least one tier-1
+# build; a survivor's `caught_by` is empty and its triage says what would catch it. `run_mutants.py named` checks both (S08paMutantCatalogue in
+# s08_port_tests.py runs it): every port case the catalogue names exists, and every case named as catching a mutant fails on it.
+
+[meta]
+port = "s08pa-sci"
+seed = 20261202
+seeded_count = 30
+floor = 0.85
+runner = "tests/ports/s08pa-sci/run_mutants.py"
+tier1 = "every case of c/port_tests.c at 8 MHz on SCI1, 20 MHz on SCI0, 8 MHz with LINP_COUNTERS 1 and 16.5888 MHz on SCI1"
+tier2 = "the lite bench class LiteResponderOnTheS08pa.test_scenarios of s08_port_tests.py, on a copy of the tree"
+
+[[control]]
+id = "control"
+what = "no edit: the copy as it is, through tier 1 and tier 2; every run must pass"
+
+# ---- family C: the catalogue, anchored to the hardware layer and to the shared lines the port builds ----
+[[mutant]]
+id = "C-01"
+family = "C"
+origin = "RV-S08-09; engine: the stray break flag in the frame window"
+what = "a break flag in the frame window is taken again (the stray-flag clear removed)"
+file = "ports/common/engine/src/linp_engine.c"
+line = 987
+old = "                continue;                /* the frame window: a stray flag (the RM may set it at 10 bit times with LBKDE 0, also for a 0x00 data byte) is only cleared */"
+new = "                (void)0;                /* the frame window: a stray flag (the RM may set it at 10 bit times with LBKDE 0, also for a 0x00 data byte) is only cleared */"
+caught_by = ["port case stray_flag_in_window"]
+control = "control"
+
+[[mutant]]
+id = "C-02"
+family = "C"
+origin = "RV-S08-11 (the fix)"
+what = "the RS restart's mark outlives RS (not cleared on leaving RS)"
+file = "ports/common/engine/src/linp_engine.c"
+line = 218
+old = "            p->ign = 0U;                 /* the RS restart's mark (on_break) ends with RS, whatever ends it */"
+new = "            ;                 /* the RS restart's mark (on_break) ends with RS, whatever ends it */"
+caught_by = ["port case wake_pulse_meets_pulse_restart"]
+control = "control"
+
+[[mutant]]
+id = "C-03"
+family = "C"
+origin = "RV-S08-10 (the fix)"
+what = "the wake-up op runs unmasked"
+file = "ports/common/engine/src/linp_adapt_lite.c"
+line = 336
+old = "#if LINP_LITE_WAKE_MASKED"
+new = "#if 0"
+# re-anchored 2026-12-04: the masked branch's test became LINP_LITE_WAKE_MASKED (1 where LINP_SCI_TX_DONE is defined, as here); the mutant is the same
+caught_by = ["port case wake_pulse_tick_inside_the_op"]
+control = "control"
+
+[[mutant]]
+id = "C-04"
+family = "C"
+origin = "RV-S08-11; engine: the RS restart on 0x00 with FE"
+what = "RS entered from a flag in WK does not restart on 0x00 with FE"
+file = "ports/common/engine/src/linp_engine.c"
+line = 557
+old = "        if ((b == 0x00U) && (m == LINP_M_RS) && (p->ign == 2U))"
+new = "        if (0)"
+caught_by = ["port case wake_pulse_meets_pulse_restart"]
+control = "control"
+
+[[mutant]]
+id = "C-05"
+family = "C"
+origin = "engine: a break flag in sleep"
+what = "a break flag in sleep is only cleared"
+file = "ports/common/engine/src/linp_engine.c"
+line = 985
+old = "            if ((p->mode != LINP_M_IDLE) && (p->mode != LINP_M_WK) && (p->mode != LINP_M_SLEEP))"
+new = "            if ((p->mode != LINP_M_IDLE) && (p->mode != LINP_M_WK))"
+caught_by = []
+control = "control"
+triage = "gap, not closed: the port case sleep_and_wake_threshold was written (a break in sleep under S08M_OPT_LBKDIF_WITHOUT_LBKDE) and passes with this mutant too: on the model the receiver ends the break's 0x00 with FE at about 9.5 bit times and the node wakes on it, before the 10-bit flag, so the flag never arrives in sleep. Whether it can on a part (where the flag and the character's end are a reading, A3) is open; no case here reaches the clause"
+
+[[mutant]]
+id = "C-06"
+family = "C"
+origin = "engine: the RS restart's condition"
+what = "every RS restarts on 0x00 with FE"
+file = "ports/common/engine/src/linp_engine.c"
+line = 557
+old = "        if ((b == 0x00U) && (m == LINP_M_RS) && (p->ign == 2U))"
+new = "        if ((b == 0x00U) && (m == LINP_M_RS))"
+caught_by = ["port case break_where_sync_is_due"]
+control = "control"
+triage = "was a gap; closed by the port case break_where_sync_is_due (it fails with this mutant, the restart taking the header; it passes on the control, a framing error)"
+
+[[mutant]]
+id = "C-07"
+family = "C"
+origin = "engine: the break detector in WK"
+what = "the detector is off in WK"
+file = "ports/common/engine/src/linp_engine.c"
+line = 223
+old = "        if ((m == LINP_M_IDLE) || (m == LINP_M_WK))"
+new = "        if (m == LINP_M_IDLE)"
+caught_by = ["port case wake_pulse_out"]
+control = "control"
+
+[[mutant]]
+id = "C-08"
+family = "C"
+origin = "adapter: WK ends on TC in the tick"
+what = "WK never ends on TC in the tick"
+file = "ports/common/engine/src/linp_adapt_lite.c"
+line = 447
+old = "    if ((p->mode == LINP_M_WK) && (LINP_SCI_TX_DONE(p) != 0U))"
+new = "    if (0)"
+caught_by = ["port case wake_pulse_out"]
+control = "control"
+
+[[mutant]]
+id = "C-09"
+family = "C"
+origin = "adapter: WK ends only on TC"
+what = "WK ends at the first tick, TC or not"
+file = "ports/common/engine/src/linp_adapt_lite.c"
+line = 447
+old = "    if ((p->mode == LINP_M_WK) && (LINP_SCI_TX_DONE(p) != 0U))"
+new = "    if (p->mode == LINP_M_WK)"
+caught_by = ["port case wake_pulse_tick_inside_the_op"]
+control = "control"
+
+[[mutant]]
+id = "C-10"
+family = "C"
+origin = "HAL: the acknowledge keeps LBKDE in WK"
+what = "an acknowledge in WK writes LBKDE 0"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 208
+old = "#define LINP_S08_S2_CTL(p) (LINP_S08_S2_BRK13 | ((((p)->mode == LINP_M_IDLE) || ((p)->mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_S08_S2_CTL(p) (LINP_S08_S2_BRK13 | ((((p)->mode == LINP_M_IDLE)) ? LINP_S08_S2_LBKDE : 0U) | LINP_S08_S2_KEEP(p))"
+caught_by = []
+control = "control"
+triage = "equivalent in this build, by reading: the only acknowledges in WK are of LBKDIF and RXEDGIF in the receive routine, and on_break's set_mode(RS) writes SCIx_S2 again in the same pass (the frame window, LBKDE 0 either way)"
+
+[[mutant]]
+id = "C-11"
+family = "C"
+origin = "HAL: the tick's edge take keeps LBKDE in WK"
+what = "the tick's edge take in WK writes LBKDE 0"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 75
+old = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | (((mode == LINP_M_IDLE) || (mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) |"
+new = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | (((mode == LINP_M_IDLE)) ? LINP_S08_S2_LBKDE : 0U) |"
+caught_by = ["port case wake_pulse_meets_break_d0", "port case wake_pulse_meets_break_d4", "port case wake_pulse_meets_break_d8_5"]
+control = "control"
+
+[[mutant]]
+id = "C-12"
+family = "C"
+origin = "HAL: RM 15.4.2 (A5)"
+what = "a byte is written without the SCIx_S1 read first"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 251
+old = "    (void)LINP_S08_RD(LINP_S08_R_S1);                                                                                               \\"
+new = "    (void)0;                                                                                                                        \\"
+caught_by = ["port case wake_pulse_meets_pulse_restart"]
+control = "control"
+
+[[mutant]]
+id = "C-13"
+family = "C"
+origin = "HAL: contract H7"
+what = "an SCIx_S2 write drops RXINV (the inverting path)"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 207
+old = "#define LINP_S08_S2_KEEP(p) ((unsigned)LINP_RD(p, LINP_S08_S2) & LINP_S08_S2_RXINV)"
+new = "#define LINP_S08_S2_KEEP(p) ((void)(p), 0U)"
+caught_by = ["port case board_inversion_kept"]
+control = "control"
+
+[[mutant]]
+id = "C-14"
+family = "C"
+origin = "HAL: init keeps TXINV"
+what = "init clears TXINV"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 226
+old = "    LINP_WR(p, LINP_S08_C3, (unsigned)LINP_RD(p, LINP_S08_C3) & LINP_S08_C3_TXINV);                                                \\"
+new = "    LINP_WR(p, LINP_S08_C3, 0U);                                                \\"
+caught_by = ["port case board_inversion_kept"]
+control = "control"
+
+[[mutant]]
+id = "C-15"
+family = "C"
+origin = "HAL: the break flag's interrupt"
+what = "init leaves LBKDIE off"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 223
+old = "    LINP_WR(p, LINP_S08_BDH, LINP_S08_BDH_LBKDIE | ((unsigned)(sbr_hi) & LINP_S08_BDH_SBR));                                       \\"
+new = "    LINP_WR(p, LINP_S08_BDH, ((unsigned)(sbr_hi) & LINP_S08_BDH_SBR));                                       \\"
+caught_by = ["port case init_registers", "port case header_and_window"]
+control = "control"
+
+[[mutant]]
+id = "C-16"
+family = "C"
+origin = "HAL: the receive interrupt"
+what = "init leaves RIE off"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 230
+old = "    LINP_WR(p, LINP_S08_C2, LINP_S08_C2_TE | LINP_S08_C2_RE | LINP_S08_C2_RIE);                                                    \\"
+new = "    LINP_WR(p, LINP_S08_C2, LINP_S08_C2_TE | LINP_S08_C2_RE);                                                    \\"
+caught_by = ["port case init_registers", "port case receive_frame"]
+control = "control"
+
+[[mutant]]
+id = "C-17"
+family = "C"
+origin = "HAL: the clock gates (contract, clock)"
+what = "init does not refuse a gated MTIM0"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 82
+old = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C1) & LINP_S08_SCG_C1_MTIM0) == 0U)"
+new = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C1) & LINP_S08_SCG_C1_MTIM0) == 0xFFU)"
+caught_by = ["port case init_refusals"]
+control = "control"
+
+[[mutant]]
+id = "C-18"
+family = "C"
+origin = "HAL: MTIM0's two-step clear (RM 13.6.1)"
+what = "the tick's acknowledge skips the read of MTIM0_SC"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 62
+old = "    (void)LINP_S08_RD(LINP_S08_R_MTIM_SC);                               /* with TOF set: the first step of the clear */"
+new = "    ;                               /* with TOF set: the first step of the clear */"
+caught_by = ["port case tick"]
+control = "control"
+
+[[mutant]]
+id = "C-19"
+family = "C"
+origin = "HAL: the tick's prescaler"
+what = "MTIM0's prescaler one step slower"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 55
+old = "    LINP_S08_WR(LINP_S08_R_MTIM_CLK, LINP_S08_PS);                       /* CLKS 00: the bus clock */"
+new = "    LINP_S08_WR(LINP_S08_R_MTIM_CLK, LINP_S08_PS + 1U);                       /* CLKS 00: the bus clock */"
+caught_by = ["port case tick", "port case init_registers"]
+control = "control"
+
+[[mutant]]
+id = "C-20"
+family = "C"
+origin = "HAL: the tick started"
+what = "MTIM0 started with TOIE off"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 57
+old = "    LINP_S08_WR(LINP_S08_R_MTIM_SC, LINP_S08_MTIM_SC_TOIE);              /* counting; TOF is 0 here, as the RM asks before TOIE is set */"
+new = "    LINP_S08_WR(LINP_S08_R_MTIM_SC, 0U);              /* counting; TOF is 0 here, as the RM asks before TOIE is set */"
+caught_by = ["port case tick", "port case activity_in_idle"]
+control = "control"
+
+[[mutant]]
+id = "C-21"
+family = "C"
+origin = "ISR: contract L3"
+what = "MTIM0's routine does not acknowledge"
+file = "ports/s08pa-sci/src/linp_isr_s08pa.c"
+line = 58
+old = "    linp_hal_tick_ack();"
+new = "    ;"
+caught_by = ["port case tick"]
+control = "control"
+
+[[mutant]]
+id = "C-22"
+family = "C"
+origin = "ISR"
+what = "the SCI1 routine does not run the engine"
+file = "ports/s08pa-sci/src/linp_isr_s08pa.c"
+line = 44
+old = "    linp_engine_sci(&linp_sci1);"
+new = "    ;"
+caught_by = ["port case receive_frame"]
+control = "control"
+
+[[mutant]]
+id = "C-23"
+family = "C"
+origin = "HAL: the RxD edge poll (LP-11.9)"
+what = "the edge poll takes an edge that is not there"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 71
+old = "    if ((s2 & LINP_S08_S2_RXEDGIF) == 0U)"
+new = "    if ((s2 & LINP_S08_S2_RXEDGIF) == 0xFFU)"
+caught_by = ["port case activity_in_idle"]
+control = "control"
+
+[[mutant]]
+id = "C-24"
+family = "C"
+origin = "HAL: the frame window"
+what = "the frame window's write leaves LBKDIF set"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 247
+old = "#define LINP_SCI_SEQ_FRAME_WINDOW(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_BRK13 | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_SCI_SEQ_FRAME_WINDOW(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_BRK13 | LINP_S08_S2_KEEP(p))"
+caught_by = []
+control = "control"
+triage = "equivalent in this build, by reading: the frame window is entered only from on_break, after the receive routine has already acknowledged LBKDIF in the same pass, so the write's own LBKDIF clear finds the flag clear"
+
+[[mutant]]
+id = "C-25"
+family = "C"
+origin = "HAL: BRK13 in the detector's write"
+what = "the break-detect write drops BRK13"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 246
+old = "#define LINP_SCI_SEQ_BREAK_DETECT(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_BRK13 | LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_SCI_SEQ_BREAK_DETECT(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p))"
+caught_by = ["port case init_registers"]
+control = "control"
+
+[[mutant]]
+id = "C-26"
+family = "C"
+origin = "HAL: deinit"
+what = "deinit leaves the receiver on"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 237
+old = "    LINP_WR(p, LINP_S08_C2, 0U);                                                                                                   \\"
+new = "    LINP_WR(p, LINP_S08_C2, LINP_S08_C2_RE);                                                                                                   \\"
+caught_by = ["port case touches_only_its_registers", "port case deinit_leaves_the_sci_quiet"]
+control = "control"
+
+# ---- family R: seeded operator mutants (written by `run_mutants.py draw`; do not edit by hand) ----
+# population: 180 operator sites in ports/s08pa-sci/include/linp_hal.h, ports/s08pa-sci/src/linp_hal_s08pa.c, ports/s08pa-sci/src/linp_isr_s08pa.c; 81 compiled by the host builds; 72 of those build under the strict flags; 30 drawn
+
+[[mutant]]
+id = "R-01"
+family = "R"
+what = "operator 0U -> 1U"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 38
+old = "#define LINP_S08_BDH 0U"
+new = "#define LINP_S08_BDH 1U"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-02"
+family = "R"
+what = "operator 1U -> 0U"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 39
+old = "#define LINP_S08_BDL 1U"
+new = "#define LINP_S08_BDL 0U"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-03"
+family = "R"
+what = "operator + -> -"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 82
+old = "#define LINP_S08_R_BDH (LINP_S08_SCI_BASE + LINP_S08_BDH)"
+new = "#define LINP_S08_R_BDH (LINP_S08_SCI_BASE - LINP_S08_BDH)"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+triage = "equivalent: LINP_S08_BDH is offset 0, so the base minus it is the base plus it"
+
+[[mutant]]
+id = "R-04"
+family = "R"
+what = "operator + -> -"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 87
+old = "#define LINP_S08_R_S2 (LINP_S08_SCI_BASE + LINP_S08_S2)"
+new = "#define LINP_S08_R_S2 (LINP_S08_SCI_BASE - LINP_S08_S2)"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-05"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 208
+old = "#define LINP_S08_S2_CTL(p) (LINP_S08_S2_BRK13 | ((((p)->mode == LINP_M_IDLE) || ((p)->mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_S08_S2_CTL(p) (LINP_S08_S2_BRK13 & ((((p)->mode == LINP_M_IDLE) || ((p)->mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) | LINP_S08_S2_KEEP(p))"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+triage = "equivalent in this build, by reading: the acknowledge's value loses BRK13 and LBKDE, but every acknowledge (LBKDIF or RXEDGIF in the receive routine) is followed in the same pass by a set_mode write of SCIx_S2 in idle and WK (on_break), and in the frame modes LBKDE is 0 and BRK13 only shapes a transmitted break, which a responder never sends"
+
+[[mutant]]
+id = "R-06"
+family = "R"
+what = "operator == -> !="
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 208
+old = "#define LINP_S08_S2_CTL(p) (LINP_S08_S2_BRK13 | ((((p)->mode == LINP_M_IDLE) || ((p)->mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_S08_S2_CTL(p) (LINP_S08_S2_BRK13 | ((((p)->mode == LINP_M_IDLE) || ((p)->mode != LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) | LINP_S08_S2_KEEP(p))"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-07"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 209
+old = "#define LINP_SCI_ACK(p, flag) LINP_WR(p, LINP_S08_S2, (unsigned)(flag) | LINP_S08_S2_CTL(p))"
+new = "#define LINP_SCI_ACK(p, flag) LINP_WR(p, LINP_S08_S2, (unsigned)(flag) & LINP_S08_S2_CTL(p))"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-08"
+family = "R"
+what = "operator 0U -> 1U"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 222
+old = "    LINP_WR(p, LINP_S08_C2, 0U);                                                                                                   \\"
+new = "    LINP_WR(p, LINP_S08_C2, 1U);                                                                                                   \\"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-09"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 223
+old = "    LINP_WR(p, LINP_S08_BDH, LINP_S08_BDH_LBKDIE | ((unsigned)(sbr_hi) & LINP_S08_BDH_SBR));                                       \\"
+new = "    LINP_WR(p, LINP_S08_BDH, LINP_S08_BDH_LBKDIE & ((unsigned)(sbr_hi) & LINP_S08_BDH_SBR));                                       \\"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-10"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 227
+old = "    LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p)); \\"
+new = "    LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF & LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p)); \\"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+triage = "was a gap; closed by the port case init_clears_stale_flags (it fails with this mutant and passes on the control)"
+
+[[mutant]]
+id = "R-11"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 227
+old = "    LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p)); \\"
+new = "    LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 & LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p)); \\"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+triage = "equivalent in this build, by reading: init's write loses BRK13 and LBKDE (BRK13 & LBKDE is 0), but the interface's first set_mode (OFF to IDLE) writes the break-detect sequence with both right after; the port case init_registers passes"
+
+[[mutant]]
+id = "R-12"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 230
+old = "    LINP_WR(p, LINP_S08_C2, LINP_S08_C2_TE | LINP_S08_C2_RE | LINP_S08_C2_RIE);                                                    \\"
+new = "    LINP_WR(p, LINP_S08_C2, LINP_S08_C2_TE & LINP_S08_C2_RE | LINP_S08_C2_RIE);                                                    \\"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-13"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 230
+old = "    LINP_WR(p, LINP_S08_C2, LINP_S08_C2_TE | LINP_S08_C2_RE | LINP_S08_C2_RIE);                                                    \\"
+new = "    LINP_WR(p, LINP_S08_C2, LINP_S08_C2_TE | LINP_S08_C2_RE & LINP_S08_C2_RIE);                                                    \\"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-14"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 239
+old = "    LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | LINP_S08_S2_KEEP(p));                   \\"
+new = "    LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_RXEDGIF & LINP_S08_S2_BRK13 | LINP_S08_S2_KEEP(p));                   \\"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+triage = "was a gap; closed by the port case deinit_leaves_the_sci_quiet (it fails with this mutant and passes on the control)"
+
+[[mutant]]
+id = "R-15"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 246
+old = "#define LINP_SCI_SEQ_BREAK_DETECT(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_BRK13 | LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_SCI_SEQ_BREAK_DETECT(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_BRK13 & LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p))"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-16"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 246
+old = "#define LINP_SCI_SEQ_BREAK_DETECT(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_BRK13 | LINP_S08_S2_LBKDE | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_SCI_SEQ_BREAK_DETECT(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_BRK13 | LINP_S08_S2_LBKDE & LINP_S08_S2_KEEP(p))"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-17"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 247
+old = "#define LINP_SCI_SEQ_FRAME_WINDOW(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_BRK13 | LINP_S08_S2_KEEP(p))"
+new = "#define LINP_SCI_SEQ_FRAME_WINDOW(p) LINP_WR(p, LINP_S08_S2, LINP_S08_S2_LBKDIF | LINP_S08_S2_BRK13 & LINP_S08_S2_KEEP(p))"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-18"
+family = "R"
+what = "operator & -> |"
+file = "ports/s08pa-sci/include/linp_hal.h"
+line = 256
+old = "#define LINP_SCI_TX_DONE(p) (LINP_RD(p, LINP_S08_S1) & LINP_S08_S1_TC)   /* the wake-up pulse is out (WK ends in the tick, contract H15) */"
+new = "#define LINP_SCI_TX_DONE(p) (LINP_RD(p, LINP_S08_S1) | LINP_S08_S1_TC)   /* the wake-up pulse is out (WK ends in the tick, contract H15) */"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-19"
+family = "R"
+what = "operator << -> >>"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 41
+old = "#define LINP_S08_MOD_PLUS1 ((LINP_S08_TICK_CYC + (1UL << LINP_S08_PS) / 2UL) >> LINP_S08_PS)"
+new = "#define LINP_S08_MOD_PLUS1 ((LINP_S08_TICK_CYC + (1UL >> LINP_S08_PS) / 2UL) >> LINP_S08_PS)"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-20"
+family = "R"
+what = "operator == -> !="
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 71
+old = "    if ((s2 & LINP_S08_S2_RXEDGIF) == 0U)"
+new = "    if ((s2 & LINP_S08_S2_RXEDGIF) != 0U)"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-21"
+family = "R"
+what = "operator 0U -> 1U"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 73
+old = "        return 0U;"
+new = "        return 1U;"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-22"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 75
+old = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | (((mode == LINP_M_IDLE) || (mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) |"
+new = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF & LINP_S08_S2_BRK13 | (((mode == LINP_M_IDLE) || (mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) |"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-23"
+family = "R"
+what = "operator | -> &"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 75
+old = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | (((mode == LINP_M_IDLE) || (mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) |"
+new = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 & (((mode == LINP_M_IDLE) || (mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) |"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-24"
+family = "R"
+what = "operator == -> !="
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 75
+old = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | (((mode == LINP_M_IDLE) || (mode == LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) |"
+new = "    LINP_S08_WR(LINP_S08_R_S2, LINP_S08_S2_RXEDGIF | LINP_S08_S2_BRK13 | (((mode == LINP_M_IDLE) || (mode != LINP_M_WK)) ? LINP_S08_S2_LBKDE : 0U) |"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-25"
+family = "R"
+what = "operator & -> |"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 76
+old = "                                                  (s2 & LINP_S08_S2_RXINV));"
+new = "                                                  (s2 | LINP_S08_S2_RXINV));"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-26"
+family = "R"
+what = "operator 0U -> 1U"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 82
+old = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C1) & LINP_S08_SCG_C1_MTIM0) == 0U)"
+new = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C1) & LINP_S08_SCG_C1_MTIM0) == 1U)"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-27"
+family = "R"
+what = "operator & -> |"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 82
+old = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C1) & LINP_S08_SCG_C1_MTIM0) == 0U)"
+new = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C1) | LINP_S08_SCG_C1_MTIM0) == 0U)"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-28"
+family = "R"
+what = "operator 1U -> 0U"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 84
+old = "        return 1U;                                                       /* MTIM0's clock is gated off: the application's choice, never undone here */"
+new = "        return 0U;                                                       /* MTIM0's clock is gated off: the application's choice, never undone here */"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-29"
+family = "R"
+what = "operator 0U -> 1U"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 86
+old = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C3) & LINP_S08_SCG_C3_SCI) == 0U)"
+new = "    if (((unsigned)LINP_S08_RD(LINP_S08_R_SCG_C3) & LINP_S08_SCG_C3_SCI) == 1U)"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"
+
+[[mutant]]
+id = "R-30"
+family = "R"
+what = "operator 0U -> 1U"
+file = "ports/s08pa-sci/src/linp_hal_s08pa.c"
+line = 90
+old = "    return 0U;"
+new = "    return 1U;"
+caught_by = "tier 1 (any port case, four builds), else tier 2 (the lite bench class)"
+control = "control"

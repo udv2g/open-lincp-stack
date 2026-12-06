@@ -6,7 +6,7 @@
 How to build this port into an application for an S12(X) part that runs the byte engine from CPU interrupts: an MC9S12XET256 with the XGATE out of the loop, or an MC9S12G96
 (no XGATE at all). The design is in [`DESIGN.md`](DESIGN.md), which also compares the SCI block versions of the part families; the facts about the parts are in
 [`../../docs/platforms/s12-s12x.md`](../../docs/platforms/s12-s12x.md); the general route for any MCU is [`../../docs/PORTING.md`](../../docs/PORTING.md). The engine, the CPU side and the seam are the
-XGATE port's own sources ([`../s12x-xgate/INTEGRATION.md`](../s12x-xgate/INTEGRATION.md)); read that guide's sections 2, 4 and 6 first.
+shared sources of [`../common/`](../common/) that the XGATE port compiles too ([`../s12x-xgate/INTEGRATION.md`](../s12x-xgate/INTEGRATION.md)); read that guide's sections 2, 4 and 6 first.
 
 **Status.** Built and host-simulated; **not run on a part**. The host tests (`tests/ports/s12-sci/`) run every scenario of the bench against register-level models of the S12SCIV5, the interrupt
 module, the PIT and the TIM of **both parts**. The port, the shared sources and the generated configuration build and link for both parts with the HC12 compiler of the CodeWarrior for S12(X) 5.2 tool
@@ -19,26 +19,28 @@ Tags: **[HOST]** shown by the host models (they are not the part), **[BUILD]** f
 ```
 ports/s12-sci/include/      linp_s12sci_config.h  linp_hal.h  linp_hal_s12sciv5.h  linp_part_xet256.h  linp_part_g96.h
 ports/s12-sci/src/          linp_hal_s12sci.c  linp_isr_s12sci.c  linp_engine_s12sci.c  linp_cpu_s12sci.c  linp_seam_s12sci.c
-ports/s12x-xgate/include/   linp_config.h  linp_shared.h  linp_sci_v5.h  linp_proto.h  linp_engine.h  linp_diag.h   (shared; its linp_hal.h is NOT used)
-ports/s12x-xgate/src/       linp_engine.c  linp_cpu.c  linp_seam.c  linp_data.c                                    (shared)
+ports/common/engine/include/  linp_config.h  linp_shared.h  linp_proto.h  linp_engine.h  linp_diag.h          (shared)
+ports/common/hal/             linp_sci_v5.h                                                            (shared with the XGATE port)
+ports/common/engine/src/      linp_engine.c  linp_cpu.c  linp_seam.c  linp_data.c                      (shared)
 ```
 
 * `linp_engine_s12sci.c`, `linp_cpu_s12sci.c`, `linp_seam_s12sci.c`: one-line wrappers that include `linp_s12sci_config.h` and then the shared source (the engine; the 17 `LIN_DRV_*` calls, the hand-off, the tick and the
   diagnostics; the three seam functions and the shared blocks). They compile for the HC12 compiler, not the XGATE compiler: **there is no XGATE side**.
 * `linp_isr_s12sci.c`: the interrupt routines `LINP_isr_sci0/1/2`, `LINP_isr_tick` and, in a raised build, `LINP_isr_doorbell`.
 * `linp_hal_s12sci.c`: the tick timer, the interrupt module's configuration and the doorbell, one function set per part (`LINP_PART_*`).
-* **Include path: `ports/s12-sci/include` BEFORE `ports/s12x-xgate/include`**, and `ports/s12x-xgate/src` for the wrappers. The two directories each have a `linp_hal.h`; the wrappers refuse the wrong order (`#error`).
+* **Include path, in this order: `ports/s12-sci/include`, `ports/common/engine/include`, `ports/common/hal`, and `ports/common/engine/src` for the wrappers.** No other port's directory is on it:
+  `ports/s12x-xgate/include` has a `linp_hal.h` of its own, and the wrappers refuse a build that finds it first (`#error`).
 
 ## 2. Building with it
 
 The core (every patch of `patches/`), the generated configuration and the include directories are as in [`../s12x-xgate/INTEGRATION.md`](../s12x-xgate/INTEGRATION.md) section 2 items 1 to 3: the same files and the
 same options (`-CpuHCS12XE -Mb -MapFLASH -D__MAP_FLASH__ -DS12X -D__FAR_DATA -Dinline=` for the XET256; your project's own for the G96). Then:
 
-1. **The port's files, all HC12**: the five of `src/` of this port plus `linp_engine.c`, `linp_cpu.c`, `linp_seam.c`, `linp_data.c` of `ports/s12x-xgate/src` (the wrappers include them). **No `.cxgate` file.**
+1. **The port's files, all HC12**: the five of `src/` of this port plus `linp_engine.c`, `linp_cpu.c`, `linp_seam.c`, `linp_data.c` of `ports/common/engine/src` (the wrappers include them). **No `.cxgate` file.**
    If your project still names a previous LIN stack's XGATE engine, its vector-table entries are simply not routed; a project without that code needs nothing.
 2. **Per-build definitions** (`-D` in the compiler options. The macros of `linp_config.h` can also be defined in a header that comes first, but `LINP_PART_*`, `LINP_SCI_VERSION` and the levels belong to
    `linp_s12sci_config.h`, which gives them `#ifndef` defaults: define them before it, never after, or the compiler reports a redefinition. `ports/s12-sci/include/linp_s12sci_config.h` lists them,
-   `ports/s12x-xgate/include/linp_config.h` has the rest):
+   `ports/common/engine/include/linp_config.h` has the rest):
 
    | macro | value | meaning |
    |---|---|---|

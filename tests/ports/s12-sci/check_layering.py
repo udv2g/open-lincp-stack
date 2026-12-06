@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
-"""Static checks of the layering of the CPU-engine S12 port (ports/s12-sci/): the byte engine and the CPU side (ports/s12x-xgate/src, shared by both ports) know no part and no
+"""Static checks of the layering of the CPU-engine S12 port (ports/s12-sci/): the byte engine and the CPU side (ports/common/engine/src, shared by the ports) know no part and no
 register address; the interrupt routines touch no register and no shared field; the part's register code (ports/s12-sci/src/linp_hal_s12sci.c) reaches registers only through
 its accessor macros, and a flag that clears by writing 1 is never written with a bit operation; the part tables are complete.
 
@@ -18,7 +18,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-SHARED = os.path.join(ROOT, "ports", "s12x-xgate")
+SHARED = os.path.join(ROOT, "ports", "common", "engine")
 PORT = os.path.join(ROOT, "ports", "s12-sci")
 
 

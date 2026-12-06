@@ -18,7 +18,7 @@ from support import compilers, run  # noqa: E402
 
 ROOT = support.ROOT
 PORT = os.path.join(ROOT, "ports", "s12-sci")
-SHARED = os.path.join(ROOT, "ports", "s12x-xgate")
+SHARED = os.path.join(ROOT, "ports", "common", "engine")
 
 
 class Layering(unittest.TestCase):
@@ -62,7 +62,7 @@ class SciRegisterModel(unittest.TestCase):
     def test_the_xgate_port_and_this_one_define_the_same_sci_v5_numbers(self):
         """the S12SCIV5 offsets and bits are defined in each port's HAL (the XGATE port's linp_hal.h keeps its own text, which a mutation harness patches): one table of numbers, two copies, and
         this test is what keeps them one"""
-        a = self.constants(os.path.join(SHARED, "include", "linp_hal.h"))
+        a = self.constants(os.path.join(ROOT, "ports", "s12x-xgate", "include", "linp_hal.h"))
         b = self.constants(os.path.join(PORT, "include", "linp_hal_s12sciv5.h"))
         self.assertGreater(len(a), 30)
         self.assertEqual(a, b)
@@ -94,7 +94,7 @@ class ConfigurationErrors(unittest.TestCase):
             src = os.path.join(d, "t.c")
             with open(src, "w") as fh:
                 fh.write('#include "linp_s12sci_config.h"\n#include "linp_config.h"\n#include "linp_hal.h"\nint main(void){return 0;}\n')
-            cmd = [cc, "-fsyntax-only", "-std=c99", "-Wall", "-Wextra", "-I" + os.path.join(PORT, "include"), "-I" + os.path.join(SHARED, "include")] + ["-D" + x for x in defines] + [src]
+            cmd = [cc, "-fsyntax-only", "-std=c99", "-Wall", "-Wextra", "-I" + os.path.join(PORT, "include"), "-I" + os.path.join(SHARED, "include"), "-I" + os.path.join(ROOT, "ports", "common", "hal")] + ["-D" + x for x in defines] + [src]
             r = run(cmd)
         if expect_error is None:
             self.assertEqual(r.returncode, 0, r.stderr)

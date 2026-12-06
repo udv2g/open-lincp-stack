@@ -1,0 +1,5 @@
+Vsci1rxd  0xFFC8  manifest LINP_isr_sci1    map 0xD80F LINP_isr_sci1      image 0xD80F  ok
+Vsci0rxd  LINP_isr_sci0   not this build's SCI: not checked
+Vmtim0    0xFFD8  manifest LINP_isr_mtim0   map 0xD818 LINP_isr_mtim0     image 0xD818  ok
+reset     0xFFFE  entry point 0xC07B  image 0xC07B  ok
+vectors: all agree

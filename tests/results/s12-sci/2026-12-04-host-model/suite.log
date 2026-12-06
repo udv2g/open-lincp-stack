@@ -1,0 +1,312 @@
+test_a_bus_clock_above_the_parts_limit_does_not (sci_port_checks.ConfigurationErrors.test_a_bus_clock_above_the_parts_limit_does_not) ... ok
+test_a_level_outside_1_to_7_or_below_the_rtis_does_not (sci_port_checks.ConfigurationErrors.test_a_level_outside_1_to_7_or_below_the_rtis_does_not) ... ok
+test_an_unknown_sci_version_does_not (sci_port_checks.ConfigurationErrors.test_an_unknown_sci_version_does_not)
+the HAL is chosen by the SCI block version (DESIGN.md 1.4): a version without a HAL file is refused ... ok
+test_no_part_or_two_parts_do_not (sci_port_checks.ConfigurationErrors.test_no_part_or_two_parts_do_not) ... ok
+test_the_g96_cannot_be_raised (sci_port_checks.ConfigurationErrors.test_the_g96_cannot_be_raised)
+S12SINTV1 has no priority levels (RM 6.1): the build refuses a level above the RTI's rather than pretend ... ok
+test_the_two_parts_compile (sci_port_checks.ConfigurationErrors.test_the_two_parts_compile) ... ok
+test_a_flag_written_with_a_bit_operation_is_found (sci_port_checks.Layering.test_a_flag_written_with_a_bit_operation_is_found) ... ok
+test_a_part_name_or_an_address_in_the_engine_is_found (sci_port_checks.Layering.test_a_part_name_or_an_address_in_the_engine_is_found) ... ok
+test_an_interrupt_routine_that_touches_a_field_is_found (sci_port_checks.Layering.test_an_interrupt_routine_that_touches_a_field_is_found) ... ok
+test_the_sources_keep_their_layers (sci_port_checks.Layering.test_the_sources_keep_their_layers) ... ok
+test_the_engine_is_still_in_the_xgate_subset (sci_port_checks.Lints.test_the_engine_is_still_in_the_xgate_subset)
+the engine is shared with the XGATE port: a change made for the CPU build must not leave the subset ... ok
+test_the_single_writer_rule_holds_for_the_shared_sources (sci_port_checks.Lints.test_the_single_writer_rule_holds_for_the_shared_sources)
+every shared field has one writer; the CPU-engine port runs the same CPU side and engine, and its command producer's critical section now holds the engine's command entry: ... ok
+test_a_clock_that_misses_by_more_than_a_percent_and_a_half_is_refused_for_both (sci_port_own.SciBaudDivisor.test_a_clock_that_misses_by_more_than_a_percent_and_a_half_is_refused_for_both) ... ok
+test_a_clock_that_misses_by_more_than_half_a_percent_is_refused_for_a_commander_only (sci_port_own.SciBaudDivisor.test_a_clock_that_misses_by_more_than_half_a_percent_is_refused_for_a_commander_only) ... ok
+test_the_bus_clock_of_each_board (sci_port_own.SciBaudDivisor.test_the_bus_clock_of_each_board) ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchDualCommanderG96.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchDualCommanderG96.test_flag_implies_data) ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchDualCommanderG96.test_responder_idle_sleep_window) ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualCommanderG96.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualCommanderG96.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchDualCommanderG96.test_sch_start_latency) ... skipped 'not in this bench'
+test_timeout_phase_sweep (sci_port_tests.SciBenchDualCommanderG96.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... skipped 'not in this bench'
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchDualCommanderG96.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... skipped 'not in this bench'
+test_wake_pulse_thresholds (sci_port_tests.SciBenchDualCommanderG96.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualCommanderG96Break14.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualCommanderG96Break14.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_flag_implies_data) ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_responder_idle_sleep_window) ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_sch_start_latency) ... skipped 'not in this bench'
+test_timeout_phase_sweep (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... skipped 'not in this bench'
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... skipped 'not in this bench'
+test_wake_pulse_thresholds (sci_port_tests.SciBenchDualCommanderG96SmallRings.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... skipped 'not in this bench'
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchDualCommanderXet256.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchDualCommanderXet256.test_flag_implies_data) ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchDualCommanderXet256.test_responder_idle_sleep_window) ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualCommanderXet256.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualCommanderXet256.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchDualCommanderXet256.test_sch_start_latency) ... skipped 'not in this bench'
+test_timeout_phase_sweep (sci_port_tests.SciBenchDualCommanderXet256.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... skipped 'not in this bench'
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchDualCommanderXet256.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... skipped 'not in this bench'
+test_wake_pulse_thresholds (sci_port_tests.SciBenchDualCommanderXet256.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualCommanderXet256Raised.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualCommanderXet256Raised.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_flag_implies_data) ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_responder_idle_sleep_window) ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_sch_start_latency) ... skipped 'not in this bench'
+test_timeout_phase_sweep (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... skipped 'not in this bench'
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... skipped 'not in this bench'
+test_wake_pulse_thresholds (sci_port_tests.SciBenchDualCommanderXet256Sanitized.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualResponderG96.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualResponderG96.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchDualResponderXet256.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchDualResponderXet256.test_flag_implies_data) ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchDualResponderXet256.test_responder_idle_sleep_window) ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualResponderXet256.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualResponderXet256.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchDualResponderXet256.test_sch_start_latency) ... skipped 'not in this bench'
+test_timeout_phase_sweep (sci_port_tests.SciBenchDualResponderXet256.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... skipped 'not in this bench'
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchDualResponderXet256.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... skipped 'not in this bench'
+test_wake_pulse_thresholds (sci_port_tests.SciBenchDualResponderXet256.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... skipped 'not in this bench'
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_flag_implies_data) ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_responder_idle_sleep_window) ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_sch_start_latency) ... skipped 'not in this bench'
+test_timeout_phase_sweep (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... skipped 'not in this bench'
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... skipped 'not in this bench'
+test_wake_pulse_thresholds (sci_port_tests.SciBenchDualResponderXet256Sanitized.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchIdle4000Xet256.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchIdle4000Xet256.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... skipped 'sweeps only'
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchIdle4000Xet256.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... skipped 'sweeps only'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchIdle9999Xet256.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchIdle9999Xet256.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... skipped 'sweeps only'
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchIdle9999Xet256.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... skipped 'sweeps only'
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchLastXet256.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchLastXet256.test_flag_implies_data) ... skipped 'not in this bench'
+test_responder_idle_sleep_window (sci_port_tests.SciBenchLastXet256.test_responder_idle_sleep_window) ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchLastXet256.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchLastXet256.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchLastXet256.test_sch_start_latency) ... skipped 'not in this bench'
+test_timeout_phase_sweep (sci_port_tests.SciBenchLastXet256.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... skipped 'not in this bench'
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchLastXet256.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... skipped 'not in this bench'
+test_wake_pulse_thresholds (sci_port_tests.SciBenchLastXet256.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... skipped 'not in this bench'
+test_scenarios (sci_port_tests.SciBenchNoEngineTraceG96.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchNoEngineTraceG96.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_scenarios (sci_port_tests.SciBenchNoEngineTraceXet256.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchNoEngineTraceXet256.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchPair.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPair.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPair.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPair.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPair.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPair.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPair.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchPair.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPair.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchPairG96.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPairG96.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPairG96.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPairG96.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairG96.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPairG96.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPairG96.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchPairG96.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPairG96.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchPairG96Break14.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPairG96Break14.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPairG96Break14.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPairG96Break14.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairG96Break14.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPairG96Break14.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPairG96Break14.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchPairG96Break14.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPairG96Break14.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchPairG96Sanitized.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPairG96Sanitized.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPairG96Sanitized.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPairG96Sanitized.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairG96Sanitized.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPairG96Sanitized.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPairG96Sanitized.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchPairG96Sanitized.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPairG96Sanitized.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchPairG96SmallRings.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPairG96SmallRings.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPairG96SmallRings.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPairG96SmallRings.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairG96SmallRings.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPairG96SmallRings.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPairG96SmallRings.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchPairG96SmallRings.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPairG96SmallRings.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_scenarios (sci_port_tests.SciBenchPairG96SmallRingsNoTrace.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairG96SmallRingsNoTrace.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_scenarios (sci_port_tests.SciBenchPairSci01G96.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairSci01G96.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_scenarios (sci_port_tests.SciBenchPairSci01Xet256.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairSci01Xet256.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_scenarios (sci_port_tests.SciBenchPairXet256Break14.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairXet256Break14.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPairXet256LiveAsserts.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPairXet256LiveAsserts.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPairXet256LiveAsserts.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPairXet256LiveAsserts.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPairXet256LiveAsserts.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchPairXet256LiveAsserts.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPairXet256LiveAsserts.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchPairXet256Raised.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPairXet256Raised.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPairXet256Raised.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPairXet256Raised.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairXet256Raised.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPairXet256Raised.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPairXet256Raised.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPairXet256Raised.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_first_header_switch_value_is_checked (sci_port_tests.SciBenchPairXet256Sanitized.test_first_header_switch_value_is_checked) ... ok
+test_flag_implies_data (sci_port_tests.SciBenchPairXet256Sanitized.test_flag_implies_data) ... ok
+test_responder_idle_sleep_window (sci_port_tests.SciBenchPairXet256Sanitized.test_responder_idle_sleep_window) ... ok
+test_scenarios (sci_port_tests.SciBenchPairXet256Sanitized.test_scenarios)
+every scenario of the bench, both first-header settings, no latency: the port meets the bench's contract (docs/BENCH.md items 1 to 8) ... ok
+test_scenarios_with_realistic_latency (sci_port_tests.SciBenchPairXet256Sanitized.test_scenarios_with_realistic_latency)
+the same scenarios with every interrupt late by what an interrupt of the same level costs: only the scenarios that assert the bus model's exact times differ ... ok
+test_sch_start_latency (sci_port_tests.SciBenchPairXet256Sanitized.test_sch_start_latency) ... ok
+test_timeout_phase_sweep (sci_port_tests.SciBenchPairXet256Sanitized.test_timeout_phase_sweep)
+T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets ... ok
+test_timeout_phase_sweep_with_latency (sci_port_tests.SciBenchPairXet256Sanitized.test_timeout_phase_sweep_with_latency)
+the same sweep with realistic interrupt latencies: a late tick or SCI interrupt must not turn a nominal response into a timeout at any tick phase ... ok
+test_wake_pulse_thresholds (sci_port_tests.SciBenchPairXet256Sanitized.test_wake_pulse_thresholds)
+T:wake_pulse_thresholds on the port, the part the bench's model and a UART agree on: a pulse under 150 us does not wake a sleeping node and the bus works after it. ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenarios.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenarios.test_scenarios) ... ok
+test_wake_pulses_seen_by_a_uart (sci_port_own.SciOwnScenarios.test_wake_pulses_seen_by_a_uart)
+T:wake_pulse_thresholds for a UART-based port: 250 us to 5 ms wakes, under 150 us does not, the node is idle again and frames flow after any pulse ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenariosG96.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenariosG96.test_scenarios) ... ok
+test_wake_pulses_seen_by_a_uart (sci_port_own.SciOwnScenariosG96.test_wake_pulses_seen_by_a_uart)
+T:wake_pulse_thresholds for a UART-based port: 250 us to 5 ms wakes, under 150 us does not, the node is idle again and frames flow after any pulse ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenariosG96Sanitized.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenariosG96Sanitized.test_scenarios) ... ok
+test_wake_pulses_seen_by_a_uart (sci_port_own.SciOwnScenariosG96Sanitized.test_wake_pulses_seen_by_a_uart)
+T:wake_pulse_thresholds for a UART-based port: 250 us to 5 ms wakes, under 150 us does not, the node is idle again and frames flow after any pulse ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenariosG96SmallRings.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenariosG96SmallRings.test_scenarios) ... ok
+test_wake_pulses_seen_by_a_uart (sci_port_own.SciOwnScenariosG96SmallRings.test_wake_pulses_seen_by_a_uart)
+T:wake_pulse_thresholds for a UART-based port: 250 us to 5 ms wakes, under 150 us does not, the node is idle again and frames flow after any pulse ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenariosRaised.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenariosRaised.test_scenarios) ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenariosSanitized.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenariosSanitized.test_scenarios) ... ok
+test_wake_pulses_seen_by_a_uart (sci_port_own.SciOwnScenariosSanitized.test_wake_pulses_seen_by_a_uart)
+T:wake_pulse_thresholds for a UART-based port: 250 us to 5 ms wakes, under 150 us does not, the node is idle again and frames flow after any pulse ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenariosSci01.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenariosSci01.test_scenarios) ... ok
+test_ownership_checker_trips (sci_port_own.SciOwnScenariosSci01G96.test_ownership_checker_trips)
+the models' dynamic single-writer check stops a run in which the CPU side writes a field of the engine (status 3) ... ok
+test_scenarios (sci_port_own.SciOwnScenariosSci01G96.test_scenarios) ... ok
+test_the_xgate_port_and_this_one_define_the_same_sci_v5_numbers (sci_port_checks.SciRegisterModel.test_the_xgate_port_and_this_one_define_the_same_sci_v5_numbers)
+the S12SCIV5 offsets and bits are defined in each port's HAL (the XGATE port's linp_hal.h keeps its own text, which a mutation harness patches): one table of numbers, two copies, and ... ok
+
+----------------------------------------------------------------------
+Ran 193 tests in 518.146s
+
+OK (skipped=46)
+exit 0

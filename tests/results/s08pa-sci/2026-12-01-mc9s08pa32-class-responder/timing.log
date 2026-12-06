@@ -1,0 +1,26 @@
+g1: CH1 1.6 V rise at -0.0001 s; first header 0.3153 s after it, last header 1.4112 s after it; first 0C OK frame 0.3506 s after it; 93 frames
+g2: CH1 1.6 V rise at -0.0001 s; first header 0.5179 s after it, last header 1.6138 s after it; first 0C OK frame 0.5532 s after it; 93 frames
+g3: CH1 1.6 V rise at -0.0001 s; first header 0.3089 s after it, last header 1.4047 s after it; first 0C OK frame 0.3441 s after it; 93 frames
+g4: CH1 1.6 V rise at -0.0001 s; first header 0.3088 s after it, last header 1.4047 s after it; first 0C OK frame 0.3441 s after it; 93 frames
+g5: CH1 1.6 V rise at -0.0001 s; first header 0.3110 s after it, last header 1.4069 s after it; first 0C OK frame 0.3463 s after it; 93 frames
+
+M4 response space, in the commander's bit times (end of the PID's stop bit to the first response start bit):
+  ID 00: n=120, median 6.003, min 5.992, max 7.009 bit (312.2 us median)
+  ID 0B: n=115, median 6.000, min 5.992, max 7.005 bit (312.0 us median)
+  ID 0C: n=115, median 7.265, min -0.007, max 8.902 bit (377.8 us median)
+M4 inter-byte spaces inside the response, in the commander's bit times (start-to-start minus 10 bits at the responder's own byte-0 rate):
+  ID 0C: n=616, median 2.001, min 1.972, max 3.029 bit
+Responder bit rate from byte 0's own same-polarity edge pairs (direct, per frame):
+  ID 0C: n=77, median 19217.6 baud, min 19188.9, max 19260.4
+Byte start-to-start inside the response, us:
+  ID 0C: n=616, median 624.40, min 623.20, max 676.80 us
+Whole frame, break start to the checksum's stop-bit end, in the commander's bit times (8-byte frame nominal 124, LIN max 1.4 x = 173.6):
+  ID 0C: n=77, median 147.75, min 146.98, max 149.00 bit
+M3 cross-check, 0C response start-to-start rate (bytes 0..8): n=77, median 16015.3 baud, min 15846.6, max 16021.8
+
+non-OK frames other than NORESP: 5
+   (1, 1.4110893519999919, 0, 'CHCKsum', 'FF 81 00 00 02 FC 03 FF')
+   (2, 1.6137134283076873, 0, 'CHCKsum', 'FF 81 00 00 02 FC 03')
+   (3, 1.4046000806666608, 0, 'CHCKsum', 'FF 81 00 00 02 FC 03 FF')
+   (4, 1.4046010473333275, 0, 'CHCKsum', 'FF 81 00 00 02 FC 03 FF')
+   (5, 1.4067991157647017, 0, 'CHCKsum', 'FF 81 00 00 02 FC 03')

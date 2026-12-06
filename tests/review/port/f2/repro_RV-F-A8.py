@@ -31,7 +31,7 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             obj = os.path.join(d, "engine.o")
             flags = ["-std=c90", "-pedantic-errors", "-Wall", "-Wextra", "-Wconversion", "-Werror", "-Wno-int-to-pointer-cast", "-Wno-unknown-pragmas", "-O1", "-DLINP_TARGET_S12X=1", "-D" + macro]
-            r = subprocess.run([ccs[0]] + flags + ["-I", portlib.port_file("include"), "-c", portlib.port_file("src", "linp_engine.c"), "-o", obj], capture_output=True, text=True)
+            r = subprocess.run([ccs[0]] + flags + ["-I", portlib.port_file("include"), "-I", portlib.COMMON_INC, "-I", portlib.COMMON_HAL, "-c", portlib.port_file("src", "linp_engine.c"), "-o", obj], capture_output=True, text=True)
             print("%-22s engine compiles (strict C90, S12X layer): %s" % (macro, "yes" if r.returncode == 0 else "no: " + r.stderr.strip().splitlines()[0][:100]))
             if r.returncode == 0:
                 accepted.append(macro)

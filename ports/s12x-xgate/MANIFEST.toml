@@ -10,22 +10,48 @@
 #            names  base names, copied unchanged
 #            what   one line for the vendored tree's provenance record
 # [external] quoted #include names that are not shipped on purpose, with the reason; each must be included only under an #if.
+# Schema 2 adds what tools/check_port.py checks and the vendoring ignores (docs/PORT-CONTRACT.md "The manifest"): core, cpu, part, toolchain, interrupt_model,
+# switches, [[toolchain_supplied]], [[resource]] (selected_by: the configuration macro and value that choose the instance; none for a fixed one), [[isr]], [board_hook].
 
-schema = 1
+schema = 2
 port   = "s12x-xgate"
 title  = "S12X/XGATE port: the byte engine on the XGATE of the MC9S12XE, the CPU side and the seam on the CPU"
+core            = "open"
+cpu             = "hcs12x"
+part            = "MC9S12XET256"
+toolchain       = "CodeWarrior for S12(X) 5.2: the HC12 compiler for the CPU side, the XGATE compiler for the engine"
+interrupt_model = "RAISED_DOORBELL"
+vector_list     = "ports/s12x-xgate/INTEGRATION.md"
 
 [[files]]
 from  = "ports/s12x-xgate/include"
 to    = "port/include"
-names = ["linp_config.h", "linp_diag.h", "linp_engine.h", "linp_hal.h", "linp_proto.h", "linp_sci_v5.h", "linp_shared.h"]
-what  = "headers of the port (the include path of the HC12 and the XGATE compiler)"
+names = ["linp_hal.h"]
+what  = "the port's hardware layer (the include path of the HC12 and the XGATE compiler)"
+
+[[files]]
+from  = "ports/common/engine/include"
+to    = "port/include"
+names = ["linp_config.h", "linp_diag.h", "linp_engine.h", "linp_inst_dc.h", "linp_proto.h", "linp_shared.h"]
+what  = "headers of the shared byte engine"
+
+[[files]]
+from  = "ports/common/hal"
+to    = "port/include"
+names = ["linp_sci_v5.h"]
+what  = "the S12SCIV5 register sequences"
 
 [[files]]
 from  = "ports/s12x-xgate/src"
 to    = "port/src"
-names = ["linp_cpu.c", "linp_data.c", "linp_engine.c", "linp_isr_s12x.c", "linp_seam.c", "linp_xgate_threads.c"]
-what  = "`linp_cpu.c linp_seam.c linp_data.c linp_isr_s12x.c` (HC12 compiler), `linp_engine.c linp_xgate_threads.c` (XGATE compiler)"
+names = ["linp_isr_s12x.c", "linp_xgate_threads.c"]
+what  = "`linp_isr_s12x.c` (HC12 compiler), `linp_xgate_threads.c` (XGATE compiler)"
+
+[[files]]
+from  = "ports/common/engine/src"
+to    = "port/src"
+names = ["linp_cpu.c", "linp_data.c", "linp_engine.c", "linp_seam.c"]
+what  = "the shared sources: `linp_cpu.c linp_seam.c linp_data.c` (HC12 compiler), `linp_engine.c` (XGATE compiler)"
 
 [[files]]
 from  = "ports/shims/hc12"
@@ -41,3 +67,75 @@ what  = "what the core's `lin_driver.h` takes from the SDK (our stand-in)"
 
 [external]
 "linp_host.h" = "the register-level models of tests/ports/s12x-xgate/sim/, included only under LINP_TARGET_HOST; never part of a firmware build"
+"derivative.h" = "the project's derivative header, which includes the toolchain's header of the part (used in place); a target build only: the port takes its register names from it"
+
+
+[switches]
+
+[[toolchain_supplied]]
+name = "mc9s12xet256.h"
+role = "derivative-header"
+use  = "in place"
+
+[[toolchain_supplied]]
+name = "mc9s12xet256.c"
+role = "device-source"
+use  = "in place"
+
+[[resource]]
+kind        = "uart"
+instance    = "SCI0"
+selected_by = "LINP_SCI0_ENABLED=1"
+what        = "a LIN interface; its block and XGATE channel exist only when enabled"
+
+[[resource]]
+kind        = "uart"
+instance    = "SCI1"
+selected_by = "LINP_SCI1_ENABLED=1"
+what        = "a LIN interface"
+
+[[resource]]
+kind        = "uart"
+instance    = "SCI2"
+selected_by = "LINP_SCI2_ENABLED=1"
+what        = "a LIN interface"
+
+[[resource]]
+kind     = "timer"
+instance = "PIT0"
+what     = "the 500 us tick, routed to the XGATE"
+
+[[resource]]
+kind     = "timer-channel"
+instance = "XGATE software trigger 0"
+what     = "the CPU's command doorbell to the engine"
+
+[[isr]]
+vector  = "LINP_CH_SCI0"
+routine = "LINP_isr_sci0"
+
+[[isr]]
+vector  = "LINP_CH_SCI1"
+routine = "LINP_isr_sci1"
+
+[[isr]]
+vector  = "LINP_CH_SCI2"
+routine = "LINP_isr_sci2"
+
+[[isr]]
+vector  = "LINP_CH_SWT0"
+routine = "LINP_isr_swt0"
+
+[[isr]]
+vector  = "LINP_CH_PIT0"
+routine = "LINP_isr_tick"
+
+# Contract version 1, "The start-up clock and trim": the build constant the baud divisor and the tick come from, its default when the application
+# does not define it ("none": the build stops), who owns the clock source and its trim, and where the port states its baud tolerance (LP-2.1) with
+# its clock source and temperature range ("not stated": a warning in version 1).
+[clock]
+constant  = "LINP_BUS_HZ"
+default   = "48000000UL"
+set_by    = "application"
+tolerance = "not stated"
+what      = "the bus clock the application sets up before l_ifc_init; the engine's default is 48 MHz"

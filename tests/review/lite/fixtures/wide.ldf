@@ -1,0 +1,469 @@
+/*
+ * SPDX-License-Identifier: BSD-3-Clause
+ * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+ *
+ * wide.ldf - test fixture written for this review: the shape the lite core's budgets
+ * assume (frames of 8 data bytes, 22 at the commander and 20 at the responder, a response_error carrier), so that the differential run covers flag planes of three bytes.
+ * Nodes and the carrier as in tests/fixtures/bus.ldf (Cmdr, Resp, Spare; RespError in byte 0 bit 1 of id 16).
+ */
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: Cmdr, 2 ms, 0.1 ms;
+  Slaves: Resp, Spare;
+}
+
+Signals {
+  W0_a: 1, 0, Cmdr, Resp;
+  W0_b: 7, 5, Cmdr, Resp;
+  W0_c: 16, 40, Cmdr, Resp;
+  W0_d: 12, 120, Cmdr, Resp;
+  W0_e: 4, 4, Cmdr, Resp;
+  W0_f: 8, 200, Cmdr, Resp;
+  W0_g: 16, 240, Cmdr, Resp;
+  W1_a: 1, 1, Cmdr, Resp;
+  W1_b: 7, 42, Cmdr, Resp;
+  W1_c: 16, 77, Cmdr, Resp;
+  W1_d: 12, 157, Cmdr, Resp;
+  W1_e: 4, 9, Cmdr, Resp;
+  W1_f: 8, 237, Cmdr, Resp;
+  W1_g: 16, 277, Cmdr, Resp;
+  W2_a: 1, 0, Cmdr, Resp;
+  W2_b: 7, 79, Cmdr, Resp;
+  W2_c: 16, 114, Cmdr, Resp;
+  W2_d: 12, 194, Cmdr, Resp;
+  W2_e: 4, 14, Cmdr, Resp;
+  W2_f: 8, 18, Cmdr, Resp;
+  W2_g: 16, 314, Cmdr, Resp;
+  W3_a: 1, 1, Cmdr, Resp;
+  W3_b: 7, 116, Cmdr, Resp;
+  W3_c: 16, 151, Cmdr, Resp;
+  W3_d: 12, 231, Cmdr, Resp;
+  W3_e: 4, 3, Cmdr, Resp;
+  W3_f: 8, 55, Cmdr, Resp;
+  W3_g: 16, 351, Cmdr, Resp;
+  W4_a: 1, 0, Cmdr, Resp;
+  W4_b: 7, 25, Cmdr, Resp;
+  W4_c: 16, 188, Cmdr, Resp;
+  W4_d: 12, 268, Cmdr, Resp;
+  W4_e: 4, 8, Cmdr, Resp;
+  W4_f: 8, 92, Cmdr, Resp;
+  W4_g: 16, 388, Cmdr, Resp;
+  W5_a: 1, 1, Cmdr, Resp;
+  W5_b: 7, 62, Cmdr, Resp;
+  W5_c: 16, 225, Cmdr, Resp;
+  W5_d: 12, 305, Cmdr, Resp;
+  W5_e: 4, 13, Cmdr, Resp;
+  W5_f: 8, 129, Cmdr, Resp;
+  W5_g: 16, 425, Cmdr, Resp;
+  W6_a: 1, 0, Cmdr, Resp;
+  W6_b: 7, 99, Cmdr, Resp;
+  W6_c: 16, 262, Cmdr, Resp;
+  W6_d: 12, 342, Cmdr, Resp;
+  W6_e: 4, 2, Cmdr, Resp;
+  W6_f: 8, 166, Cmdr, Resp;
+  W6_g: 16, 462, Cmdr, Resp;
+  W7_a: 1, 1, Cmdr, Resp;
+  W7_b: 7, 8, Cmdr, Resp;
+  W7_c: 16, 299, Cmdr, Resp;
+  W7_d: 12, 379, Cmdr, Resp;
+  W7_e: 4, 7, Cmdr, Resp;
+  W7_f: 8, 203, Cmdr, Resp;
+  W7_g: 16, 499, Cmdr, Resp;
+  W8_a: 1, 0, Cmdr, Resp;
+  W8_b: 7, 45, Cmdr, Resp;
+  W8_c: 16, 336, Cmdr, Resp;
+  W8_d: 12, 416, Cmdr, Resp;
+  W8_e: 4, 12, Cmdr, Resp;
+  W8_f: 8, 240, Cmdr, Resp;
+  W8_g: 16, 536, Cmdr, Resp;
+  W9_a: 1, 1, Cmdr, Resp;
+  W9_b: 7, 82, Cmdr, Resp;
+  W9_c: 16, 373, Cmdr, Resp;
+  W9_d: 12, 453, Cmdr, Resp;
+  W9_e: 4, 1, Cmdr, Resp;
+  W9_f: 8, 21, Cmdr, Resp;
+  W9_g: 16, 573, Cmdr, Resp;
+  W10_a: 1, 0, Cmdr, Resp;
+  W10_b: 7, 119, Cmdr, Resp;
+  W10_c: 16, 410, Cmdr, Resp;
+  W10_d: 12, 490, Cmdr, Resp;
+  W10_e: 4, 6, Cmdr, Resp;
+  W10_f: 8, 58, Cmdr, Resp;
+  W10_g: 16, 610, Cmdr, Resp;
+  W16_a: 1, 0, Resp, Cmdr;
+  RespError: 1, 0, Resp, Cmdr;
+  W16_b: 6, 5, Resp, Cmdr;
+  W16_c: 16, 632, Resp, Cmdr;
+  W16_d: 12, 712, Resp, Cmdr;
+  W16_e: 4, 4, Resp, Cmdr;
+  W16_f: 8, 24, Resp, Cmdr;
+  W16_g: 16, 832, Resp, Cmdr;
+  W17_a: 1, 1, Resp, Cmdr;
+  W17_b: 7, 122, Resp, Cmdr;
+  W17_c: 16, 669, Resp, Cmdr;
+  W17_d: 12, 749, Resp, Cmdr;
+  W17_e: 4, 9, Resp, Cmdr;
+  W17_f: 8, 61, Resp, Cmdr;
+  W17_g: 16, 869, Resp, Cmdr;
+  W18_a: 1, 0, Resp, Cmdr;
+  W18_b: 7, 31, Resp, Cmdr;
+  W18_c: 16, 706, Resp, Cmdr;
+  W18_d: 12, 786, Resp, Cmdr;
+  W18_e: 4, 14, Resp, Cmdr;
+  W18_f: 8, 98, Resp, Cmdr;
+  W18_g: 16, 906, Resp, Cmdr;
+  W19_a: 1, 1, Resp, Cmdr;
+  W19_b: 7, 68, Resp, Cmdr;
+  W19_c: 16, 743, Resp, Cmdr;
+  W19_d: 12, 823, Resp, Cmdr;
+  W19_e: 4, 3, Resp, Cmdr;
+  W19_f: 8, 135, Resp, Cmdr;
+  W19_g: 16, 943, Resp, Cmdr;
+  W20_a: 1, 0, Resp, Cmdr;
+  W20_b: 7, 105, Resp, Cmdr;
+  W20_c: 16, 780, Resp, Cmdr;
+  W20_d: 12, 860, Resp, Cmdr;
+  W20_e: 4, 8, Resp, Cmdr;
+  W20_f: 8, 172, Resp, Cmdr;
+  W20_g: 16, 980, Resp, Cmdr;
+  W21_a: 1, 1, Resp, Cmdr;
+  W21_b: 7, 14, Resp, Cmdr;
+  W21_c: 16, 817, Resp, Cmdr;
+  W21_d: 12, 897, Resp, Cmdr;
+  W21_e: 4, 13, Resp, Cmdr;
+  W21_f: 8, 209, Resp, Cmdr;
+  W21_g: 16, 1017, Resp, Cmdr;
+  W22_a: 1, 0, Resp, Cmdr;
+  W22_b: 7, 51, Resp, Cmdr;
+  W22_c: 16, 854, Resp, Cmdr;
+  W22_d: 12, 934, Resp, Cmdr;
+  W22_e: 4, 2, Resp, Cmdr;
+  W22_f: 8, 246, Resp, Cmdr;
+  W22_g: 16, 1054, Resp, Cmdr;
+  W23_a: 1, 1, Resp, Cmdr;
+  W23_b: 7, 88, Resp, Cmdr;
+  W23_c: 16, 891, Resp, Cmdr;
+  W23_d: 12, 971, Resp, Cmdr;
+  W23_e: 4, 7, Resp, Cmdr;
+  W23_f: 8, 27, Resp, Cmdr;
+  W23_g: 16, 1091, Resp, Cmdr;
+  W24_a: 1, 0, Resp, Cmdr;
+  W24_b: 7, 125, Resp, Cmdr;
+  W24_c: 16, 928, Resp, Cmdr;
+  W24_d: 12, 1008, Resp, Cmdr;
+  W24_e: 4, 12, Resp, Cmdr;
+  W24_f: 8, 64, Resp, Cmdr;
+  W24_g: 16, 1128, Resp, Cmdr;
+  W40_a: 1, 0, Spare, Cmdr;
+  W40_b: 7, 77, Spare, Cmdr;
+  W40_c: 16, 1520, Spare, Cmdr;
+  W40_d: 12, 1600, Spare, Cmdr;
+  W40_e: 4, 12, Spare, Cmdr;
+  W40_f: 8, 144, Spare, Cmdr;
+  W40_g: 16, 1720, Spare, Cmdr;
+  W41_a: 1, 1, Spare, Cmdr;
+  W41_b: 7, 114, Spare, Cmdr;
+  W41_c: 16, 1557, Spare, Cmdr;
+  W41_d: 12, 1637, Spare, Cmdr;
+  W41_e: 4, 1, Spare, Cmdr;
+  W41_f: 8, 181, Spare, Cmdr;
+  W41_g: 16, 1757, Spare, Cmdr;
+}
+
+Diagnostic_signals {
+  MasterReqB0: 8, 0;
+  MasterReqB1: 8, 0;
+  SlaveRespB0: 8, 0;
+  SlaveRespB1: 8, 0;
+}
+
+Frames {
+  F0: 0, Cmdr, 8 {
+    W0_a, 0;
+    W0_b, 1;
+    W0_c, 8;
+    W0_d, 24;
+    W0_e, 36;
+    W0_f, 40;
+    W0_g, 48;
+  }
+  F1: 1, Cmdr, 8 {
+    W1_a, 0;
+    W1_b, 1;
+    W1_c, 8;
+    W1_d, 24;
+    W1_e, 36;
+    W1_f, 40;
+    W1_g, 48;
+  }
+  F2: 2, Cmdr, 8 {
+    W2_a, 0;
+    W2_b, 1;
+    W2_c, 8;
+    W2_d, 24;
+    W2_e, 36;
+    W2_f, 40;
+    W2_g, 48;
+  }
+  F3: 3, Cmdr, 8 {
+    W3_a, 0;
+    W3_b, 1;
+    W3_c, 8;
+    W3_d, 24;
+    W3_e, 36;
+    W3_f, 40;
+    W3_g, 48;
+  }
+  F4: 4, Cmdr, 8 {
+    W4_a, 0;
+    W4_b, 1;
+    W4_c, 8;
+    W4_d, 24;
+    W4_e, 36;
+    W4_f, 40;
+    W4_g, 48;
+  }
+  F5: 5, Cmdr, 8 {
+    W5_a, 0;
+    W5_b, 1;
+    W5_c, 8;
+    W5_d, 24;
+    W5_e, 36;
+    W5_f, 40;
+    W5_g, 48;
+  }
+  F6: 6, Cmdr, 8 {
+    W6_a, 0;
+    W6_b, 1;
+    W6_c, 8;
+    W6_d, 24;
+    W6_e, 36;
+    W6_f, 40;
+    W6_g, 48;
+  }
+  F7: 7, Cmdr, 8 {
+    W7_a, 0;
+    W7_b, 1;
+    W7_c, 8;
+    W7_d, 24;
+    W7_e, 36;
+    W7_f, 40;
+    W7_g, 48;
+  }
+  F8: 8, Cmdr, 8 {
+    W8_a, 0;
+    W8_b, 1;
+    W8_c, 8;
+    W8_d, 24;
+    W8_e, 36;
+    W8_f, 40;
+    W8_g, 48;
+  }
+  F9: 9, Cmdr, 8 {
+    W9_a, 0;
+    W9_b, 1;
+    W9_c, 8;
+    W9_d, 24;
+    W9_e, 36;
+    W9_f, 40;
+    W9_g, 48;
+  }
+  F10: 10, Cmdr, 8 {
+    W10_a, 0;
+    W10_b, 1;
+    W10_c, 8;
+    W10_d, 24;
+    W10_e, 36;
+    W10_f, 40;
+    W10_g, 48;
+  }
+  F16: 16, Resp, 8 {
+    W16_a, 0;
+    RespError, 1;
+    W16_b, 2;
+    W16_c, 8;
+    W16_d, 24;
+    W16_e, 36;
+    W16_f, 40;
+    W16_g, 48;
+  }
+  F17: 17, Resp, 8 {
+    W17_a, 0;
+    W17_b, 1;
+    W17_c, 8;
+    W17_d, 24;
+    W17_e, 36;
+    W17_f, 40;
+    W17_g, 48;
+  }
+  F18: 18, Resp, 8 {
+    W18_a, 0;
+    W18_b, 1;
+    W18_c, 8;
+    W18_d, 24;
+    W18_e, 36;
+    W18_f, 40;
+    W18_g, 48;
+  }
+  F19: 19, Resp, 8 {
+    W19_a, 0;
+    W19_b, 1;
+    W19_c, 8;
+    W19_d, 24;
+    W19_e, 36;
+    W19_f, 40;
+    W19_g, 48;
+  }
+  F20: 20, Resp, 8 {
+    W20_a, 0;
+    W20_b, 1;
+    W20_c, 8;
+    W20_d, 24;
+    W20_e, 36;
+    W20_f, 40;
+    W20_g, 48;
+  }
+  F21: 21, Resp, 8 {
+    W21_a, 0;
+    W21_b, 1;
+    W21_c, 8;
+    W21_d, 24;
+    W21_e, 36;
+    W21_f, 40;
+    W21_g, 48;
+  }
+  F22: 22, Resp, 8 {
+    W22_a, 0;
+    W22_b, 1;
+    W22_c, 8;
+    W22_d, 24;
+    W22_e, 36;
+    W22_f, 40;
+    W22_g, 48;
+  }
+  F23: 23, Resp, 8 {
+    W23_a, 0;
+    W23_b, 1;
+    W23_c, 8;
+    W23_d, 24;
+    W23_e, 36;
+    W23_f, 40;
+    W23_g, 48;
+  }
+  F24: 24, Resp, 8 {
+    W24_a, 0;
+    W24_b, 1;
+    W24_c, 8;
+    W24_d, 24;
+    W24_e, 36;
+    W24_f, 40;
+    W24_g, 48;
+  }
+  F40: 40, Spare, 8 {
+    W40_a, 0;
+    W40_b, 1;
+    W40_c, 8;
+    W40_d, 24;
+    W40_e, 36;
+    W40_f, 40;
+    W40_g, 48;
+  }
+  F41: 41, Spare, 8 {
+    W41_a, 0;
+    W41_b, 1;
+    W41_c, 8;
+    W41_d, 24;
+    W41_e, 36;
+    W41_f, 40;
+    W41_g, 48;
+  }
+}
+
+Diagnostic_frames {
+  MasterReq: 0x3c {
+    MasterReqB0, 0;
+    MasterReqB1, 8;
+  }
+  SlaveResp: 0x3d {
+    SlaveRespB0, 0;
+    SlaveRespB1, 8;
+  }
+}
+
+Node_attributes {
+  Resp {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x01;
+    initial_NAD = 0x01;
+    product_id = 0x7FFF, 0x0003, 0;
+    response_error = RespError;
+    P2_min = 50 ms;
+    ST_min = 0 ms;
+    N_As_timeout = 1000 ms;
+    N_Cr_timeout = 1000 ms;
+    configurable_frames {
+      F0;
+      F1;
+      F2;
+      F3;
+      F4;
+      F5;
+      F6;
+      F7;
+      F8;
+      F9;
+      F10;
+      F16;
+      F17;
+      F18;
+      F19;
+      F20;
+      F21;
+      F22;
+      F23;
+      F24;
+    }
+  }
+  Spare {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x02;
+    product_id = 0x7FFF, 0x0004, 1;
+  }
+}
+
+Schedule_tables {
+  Normal {
+    F0 delay 10 ms;
+    F1 delay 10 ms;
+    F2 delay 10 ms;
+    F3 delay 10 ms;
+    F4 delay 10 ms;
+    F5 delay 10 ms;
+    F6 delay 10 ms;
+    F7 delay 10 ms;
+    F8 delay 10 ms;
+    F9 delay 10 ms;
+    F10 delay 10 ms;
+    F16 delay 10 ms;
+    F17 delay 10 ms;
+    F18 delay 10 ms;
+    F19 delay 10 ms;
+    F20 delay 10 ms;
+    F21 delay 10 ms;
+    F22 delay 10 ms;
+    F23 delay 10 ms;
+    F24 delay 10 ms;
+    F40 delay 10 ms;
+    F41 delay 10 ms;
+  }
+  Fast {
+    F0 delay 10 ms;
+    F16 delay 10 ms;
+    F1 delay 10 ms;
+    F17 delay 10 ms;
+  }
+}

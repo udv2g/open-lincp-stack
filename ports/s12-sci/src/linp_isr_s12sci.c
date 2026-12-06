@@ -22,7 +22,7 @@
 #include "linp_engine.h"
 
 #if !defined(LINP_HAL_IS_S12SCI)
-#error "include path order: ports/s12-sci/include must come before ports/s12x-xgate/include (its linp_hal.h is the XGATE port's)"
+#error "include path order: ports/s12-sci/include must come first (the linp_hal.h found is another port's, the XGATE port's)"
 #endif
 
 #if defined(LINP_TARGET_HOST)

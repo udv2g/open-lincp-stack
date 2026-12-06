@@ -9,7 +9,7 @@ import unittest
 import support
 from support import FIXTURES, TempDir, compilers, run, sanitizer_flags
 import lite_support
-from lite.adapt import adapt_pair, adapt_last
+from lite.adapt import adapt_pair, adapt_last, adapt_pair_two_carriers, carrier_scenarios, CARRIERS_LDF
 
 FIRST_HEADER_MODES = ("lost", "processed")
 
@@ -148,6 +148,23 @@ class LiteBenchPairIdle4000(LiteBenchPair):
 class LiteBenchPairIdle9999(LiteBenchPairIdle4000):
     toml = os.path.join(FIXTURES, "bench_pair_idle9999.toml")
     cflags = ["-DIDLE_MS=9999"]
+
+
+@unittest.skipUnless(compilers(), "no C compiler found")
+class LiteBenchPairTwoCarriers(LiteBenchPair):
+    """bench_pair.c on fixtures/bus2carriers.ldf, a responder with two response_error carriers (LP-7.2, RV-LC-32): only the scenario of
+    lite_carriers_scenarios.inc runs here (the pair's other scenarios expect the one-carrier frame layout of bus.ldf)"""
+    ldf = CARRIERS_LDF
+    adapt = staticmethod(adapt_pair_two_carriers)
+
+    def test_scenarios(self):
+        names = carrier_scenarios()
+        self.assertTrue(names)
+        for name in names:
+            self.sweep(name, [()], FIRST_HEADER_MODES)
+
+    test_driver_config_untouched = test_no_start_timeout_never_early = test_wake_pulse_thresholds = test_flag_implies_data = test_sch_start_latency = None
+    test_responder_idle_sleep_window = test_timeout_phase_sweep = test_idle_window_after_cut_frame = None
 
 
 @unittest.skipUnless(compilers(), "no C compiler found")

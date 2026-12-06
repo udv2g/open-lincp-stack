@@ -18,7 +18,9 @@ bodies.
 
 Rename `tport_`/`TPORT_` to your own prefix when you copy the directory, and keep a step's code compiling before you go to the next.
 
-1. **TODO 1**: `TPORT_INSTANCES` (every `hardware = N` of your configuration must be below it) and `TPORT_CLOCK_HZ`.
+1. **TODO 1**: `TPORT_INSTANCES` (every `hardware = N` of your configuration must be below it) and `TPORT_CLOCK_HZ`. The clock has no default: the application
+   defines it, and a build without it stops. Your manifest's `[clock]` table says so (`default = "none"`, `set_by = "application"`, and `tolerance` naming the
+   section where you state your baud tolerance with your clock source and temperature range; `docs/PORT-CONTRACT.md` section 12).
 2. **TODO 2**: the register map of your UART (offsets, status and control bits, each with its page in the reference manual) and the base addresses; define `TPORT_MMIO`.
 3. **TODO 3**: `TPORT_BAUD_DIVISOR` for 19200 baud (the profile has one bit rate) and its error, and `TPORT_UART_INIT`.
 4. **TODO 4**: send a break (13 to 26.6 bit times, then a delimiter) and a wake-up pulse (250 us to 5 ms). A UART with no break generator sends `0x00` at a lower baud rate; the header says how.

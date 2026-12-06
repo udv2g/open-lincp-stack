@@ -60,6 +60,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 TESTS = os.path.join(ROOT, "tests")
 PORTT = os.path.join(TESTS, "ports", "s12x-xgate")
 PORT = os.path.join(ROOT, "ports", "s12x-xgate")
+COMMON = os.path.join(ROOT, "ports", "common")          # the shared engine and the S12SCIV5 sequences, beside the port (ports/common/engine, ports/common/hal)
+
+
+def port_path(portdir, rel):
+    """`rel` as a mutant names it (src/<name> or include/<name> of the XGATE port's build) in a port directory with the shared engine beside it"""
+    own = os.path.join(portdir, rel)
+    if os.path.exists(own):
+        return own
+    sub, name = rel.split("/", 1)
+    common = os.path.join(os.path.dirname(portdir), "common")
+    for cand in [os.path.join(common, "engine", sub, name)] + ([os.path.join(common, "hal", name)] if sub == "include" else []):
+        if os.path.exists(cand):
+            return cand
+    return own
+
+
 for _p in (HERE, PORTT, TESTS, os.path.join(ROOT, "src")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
@@ -131,20 +147,24 @@ def apply_text(path, old, new, nth, must=True):
 
 
 def stage_port(spec, dest):
-    """A scratch copy of ports/s12x-xgate/ (include, src) with the mutation applied; returns (dir, line)."""
-    shutil.copytree(PORT, dest, ignore=shutil.ignore_patterns("__pycache__"))
+    """A scratch copy of ports/s12x-xgate/ (include, src) and of ports/common/ beside it, under dest/ports/, with the mutation applied; returns (port dir, line)."""
+    portdir = os.path.join(dest, "ports", "s12x-xgate")
+    shutil.copytree(PORT, portdir, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(COMMON, os.path.join(dest, "ports", "common"), ignore=shutil.ignore_patterns("__pycache__", "*.md"))
     line = None
     if spec is not None:
-        line = apply_text(os.path.join(dest, spec["target"]), spec["old"], spec["new"], spec["nth"])
-    return dest, line
+        line = apply_text(port_path(portdir, spec["target"]), spec["old"], spec["new"], spec["nth"])
+    return portdir, line
 
 
 def port_digest(portdir):
     out = {}
-    for sub in ("src", "include"):
-        for name in sorted(os.listdir(os.path.join(portdir, sub))):
-            with open(os.path.join(portdir, sub, name), "rb") as fh:
-                out[sub + "/" + name] = hashlib.sha1(fh.read()).hexdigest()
+    common = os.path.join(os.path.dirname(portdir), "common")
+    for key, d in (("src", os.path.join(portdir, "src")), ("include", os.path.join(portdir, "include")), ("src", os.path.join(common, "engine", "src")),
+                   ("include", os.path.join(common, "engine", "include")), ("include", os.path.join(common, "hal"))):
+        for name in sorted(os.listdir(d)):
+            with open(os.path.join(d, name), "rb") as fh:
+                out[key + "/" + name] = hashlib.sha1(fh.read()).hexdigest()
     return out
 
 
@@ -570,7 +590,7 @@ def strip_comments_mask(text):
 def random_sites():
     sites = []
     for rel in RANDOM_FILES:
-        text = read(os.path.join(PORT, rel))
+        text = read(port_path(PORT, rel))
         mask = strip_comments_mask(text)
         for old, new in OPS:
             for m in re.finditer(re.escape(old), text):
@@ -598,7 +618,7 @@ def random_mutants(n, seed):
     out = []
     for k, si in enumerate(sorted(picks)):
         rel, pos, old, new = sites[si]
-        text = read(os.path.join(PORT, rel))
+        text = read(port_path(PORT, rel))
         nth = text.count(old, 0, pos) + 1
         ls = text.rfind("\n", 0, pos) + 1
         le = text.find("\n", pos)
@@ -762,7 +782,7 @@ def cmd_check(args):
     for spec in catalogue(args):
         t = spec["target"]
         if t not in texts:
-            texts[t] = read(os.path.join(PORT, t))
+            texts[t] = read(port_path(PORT, t))
         n = texts[t].count(spec["old"])
         want = spec.get("count", 1)
         if n != want or spec["nth"] > n:

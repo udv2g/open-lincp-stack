@@ -15,6 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = support.ROOT
 BENCH = os.path.join(support.HERE, "bench")
 PORT = os.path.join(ROOT, "ports", "s12x-xgate")
+
+
+def common_dirs(port):
+    """the shared engine beside the port directory (ports/common): (engine/include, ports/common/hal, engine/src), in the order of the include path"""
+    common = os.path.join(os.path.dirname(port), "common")
+    return [os.path.join(common, "engine", "include"), os.path.join(common, "hal"), os.path.join(common, "engine", "src")]
 SIM = os.path.join(HERE, "sim")
 FIXTURES = support.FIXTURES
 
@@ -52,7 +58,8 @@ def build(cc, d, config_toml, bench_c, extra=(), patches=True, ldf=None, defines
         write(gen, "bench_layout.h", bench_scenario.bench_layout(fh.read()))
     exe = os.path.join(d, "portbench")
     base_flags = ["-std=c99", "-Wall", "-Wextra", "-O1", "-g", "-DLINP_TARGET_HOST=1", "-DLINP_TRACE_DEPTH=128U"] + (patch_macros() if patches else []) + list(extra) + ["-D%s" % x for x in defines]
-    incs = ["-I" + p for p in [gen, STUBS, BENCH, os.path.join(PORT, "include"), SIM] + includes]
+    shared = common_dirs(PORT)
+    incs = ["-I" + p for p in [gen, STUBS, BENCH, os.path.join(PORT, "include")] + shared + [SIM] + includes]
     objs = []
     bench_src = bench_c if os.path.isabs(bench_c) else os.path.join(BENCH, bench_c)
     plain = core_sources(core) + [os.path.join(gen, "lin_cfg.c"), bench_src]
@@ -68,8 +75,10 @@ def build(cc, d, config_toml, bench_c, extra=(), patches=True, ldf=None, defines
     pflags = (STRICT if strict else ["-std=c99", "-Wall", "-Wextra"]) + ["-O1", "-g", "-DLINP_TARGET_HOST=1", "-DLINP_TRACE_DEPTH=128U"] + list(extra) + ["-D%s" % x for x in port_defines]
     for name in PORT_SOURCES:
         src = os.path.join(PORT, "src", name)
+        if not os.path.exists(src):
+            src = os.path.join(shared[2], name)                                   # a shared source of ports/common/engine/src
         obj = os.path.join(d, "o_" + name + ".o")
-        compile_one(cc, src, obj, pflags + ["-D%s" % x for x in defines], incs, [PORT])
+        compile_one(cc, src, obj, pflags + ["-D%s" % x for x in defines], incs, [PORT, os.path.dirname(shared[1])])
         objs.append(obj)
     for src in [os.path.join(SIM, "sim.c")] + list(extra_sources):
         obj = os.path.join(d, "o_" + os.path.basename(src) + ".o")

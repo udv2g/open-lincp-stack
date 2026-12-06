@@ -866,6 +866,14 @@ void vb_reset(void)
     response_space_bits = VB_RESPONSE_SPACE_BITS;
     first_header_processed = 0;
     break_bits = 13U;
+    {
+        const char *bb = getenv("VB_BREAK_BITS");          /* the bus's break length for a whole run (a node that sends a longer break: the S12 SCI's 14-bit option) */
+
+        if ((bb != NULL) && (bb[0] != '\0'))
+        {
+            vb_set_break_bits((unsigned)strtoul(bb, NULL, 10));
+        }
+    }
     baud_adjust_events = 0;
     memset(fault_hits, 0, sizeof(fault_hits));
     {

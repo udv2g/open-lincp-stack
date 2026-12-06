@@ -37,6 +37,12 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 PORT = os.path.join(ROOT, "ports", "s12x-xgate")
+COMMON = os.path.join(ROOT, "ports", "common")      # the shared engine (engine/include, engine/src) and the S12SCIV5 sequences (hal), beside the port
+
+
+def common_of(port):
+    """the shared engine beside a port directory"""
+    return os.path.join(os.path.dirname(port), "common")
 
 FORBIDDEN_KEYWORDS = ("int", "long", "short", "char", "signed", "float", "double", "switch", "goto", "setjmp", "longjmp", "register", "union", "enum")
 TYPES = {"linp_u8", "linp_u16", "linp_u32", "linp_inst_t", "linp_cmd_t", "linp_evt_t", "linp_glob_t", "linp_trace_t", "linp_xgcnt_t", "void", "const", "volatile", "static", "unsigned",
@@ -76,7 +82,8 @@ def preprocess(path, port):
     cc = find_cc()
     if not cc:
         return None
-    cmd = [cc, "-E", "-DLINP_TARGET_S12X=1", "-I", os.path.join(port, "include"), "-I", os.path.dirname(os.path.abspath(path)), os.path.abspath(path)]
+    cmd = [cc, "-E", "-DLINP_TARGET_S12X=1", "-I", os.path.join(port, "include"), "-I", os.path.join(common_of(port), "engine", "include"), "-I", os.path.join(common_of(port), "hal"), "-I", os.path.dirname(os.path.abspath(path)),
+           "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "standin"), os.path.abspath(path)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         return None
@@ -100,7 +107,7 @@ def struct_fields(port):
     """field name -> (type, is_array) for the members of the port's structures that are themselves structures, from linp_shared.h"""
     out = {}
     try:
-        with open(os.path.join(port, "include", "linp_shared.h"), encoding="utf-8") as fh:
+        with open(os.path.join(common_of(port), "engine", "include", "linp_shared.h"), encoding="utf-8") as fh:
             text = strip(fh.read())
     except OSError:
         return out
@@ -400,8 +407,8 @@ def main(argv):
             maps.append(next(it))
         else:
             files.append(a)
-    proto = os.path.join(PORT, "include", "linp_proto.h")
-    files = files or [proto, os.path.join(PORT, "src", "linp_engine.c"), os.path.join(PORT, "src", "linp_xgate_threads.c")]
+    proto = os.path.join(COMMON, "engine", "include", "linp_proto.h")
+    files = files or [proto, os.path.join(COMMON, "engine", "src", "linp_engine.c"), os.path.join(PORT, "src", "linp_xgate_threads.c")]
     bad = 0
     pp, helper_funcs = check(proto)
     helper_defs = set(helper_funcs)

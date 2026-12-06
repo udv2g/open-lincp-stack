@@ -1,0 +1,12 @@
+check_port s08pa-sci: manifest    pass
+check_port s08pa-sci: layering    pass
+check_port s08pa-sci: irq-model   pass
+check_port s08pa-sci: board-hook  pass
+check_port s08pa-sci: counters    pass (presence mask 0x10000)
+check_port s08pa-sci: clock       pass
+check_port s08pa-sci: settings    pass
+check_port s08pa-sci: seam-link   pass
+check_port s08pa-sci: portspec    pass
+check_port s08pa-sci: 8-bit audit pass (totals: ARGS 12, L32 5, MULDIV 3, SHIFT 1)
+check_port s08pa-sci: suite       pass (Ran 145 tests in 272.323s OK)
+exit 0

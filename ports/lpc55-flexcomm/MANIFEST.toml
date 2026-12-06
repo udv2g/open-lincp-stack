@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# Export manifest of the LPC55 FLEXCOMM port: every file an integrator needs to build the port into an application tree, and nothing else.
+# The wrappers of src/ include the shared sources of ports/common/engine/src, so those are named here too; the XGATE port's linp_hal.h is not (this port's takes its name,
+# ports/lpc55-flexcomm/INTEGRATION.md section 1), and neither are its XGATE-only sources, nor ports/common/hal/linp_sci_v5.h (the S12 SCI's register sequences: this port's are in its hardware layer).
+# A vendoring script reads it and copies exactly these files, with the core, the stub and the generated configuration, into the application's tree. Its tests fail when a file of
+# ports/lpc55-flexcomm/include or src is missing here, when a listed file includes a header this manifest and the core do not provide, or when a listed name does not exist.
+# The format is described in ports/s12x-xgate/MANIFEST.toml. No compiler shims are listed: an Arm compiler ships <stdint.h>.
+# The board hook (linp_board.h) is declared here; its implementation is the application's, outside this tree (DESIGN.md section 6).
+# Schema 2 (docs/PORT-CONTRACT.md "The manifest"; the format is in ports/s12x-xgate/MANIFEST.toml). A target build includes the SDK's device header by name
+# (fsl_device_registers.h, which selects the part's header from the project's CPU macro), used where the SDK is installed (INTEGRATION.md section 2).
+
+schema = 2
+port   = "lpc55-flexcomm"
+title  = "LPC55 FLEXCOMM port: the byte engine from CPU interrupts over a virtual SCI view of the FLEXCOMM USART (LPC5536)"
+core            = "open"
+cpu             = "cortex-m33"
+part            = "LPC5536"
+toolchain       = "Arm GNU Toolchain (arm-none-eabi-gcc), with the MCUXpresso SDK's device header for the LPC553x family"
+interrupt_model = "ONE_LEVEL"
+vector_list     = "ports/lpc55-flexcomm/INTEGRATION.md"
+
+[[files]]
+from  = "ports/lpc55-flexcomm/include"
+to    = "port/include"
+names = ["linp_board.h", "linp_flexcomm_config.h", "linp_hal.h", "linp_hal_flexcomm.h", "linp_part_lpc5536.h", "linp_regs_lpc553x.h"]
+what  = "this port's headers; its `linp_hal.h` takes the name of the XGATE port's on purpose"
+
+[[files]]
+from  = "ports/common/engine/include"
+to    = "port/include"
+names = ["linp_config.h", "linp_diag.h", "linp_engine.h", "linp_inst_dc.h", "linp_proto.h", "linp_shared.h"]
+what  = "headers of the shared byte engine (the XGATE port's `linp_hal.h` and `ports/common/hal/linp_sci_v5.h` are not used)"
+
+[[files]]
+from  = "ports/lpc55-flexcomm/src"
+to    = "port/src"
+names = ["linp_cpu_flexcomm.c", "linp_engine_flexcomm.c", "linp_hal_flexcomm.c", "linp_isr_flexcomm.c", "linp_seam_flexcomm.c"]
+what  = "this port's sources: the register code, the interrupt routines and the three wrappers"
+
+[[files]]
+from  = "ports/common/engine/src"
+to    = "port/src"
+names = ["linp_cpu.c", "linp_data.c", "linp_engine.c", "linp_seam.c"]
+what  = "the shared engine, CPU side, seam and shared blocks that the wrappers include (compiled on the CPU here, no XGATE side)"
+
+[[files]]
+from  = "tests/stubs"
+to    = "stubs"
+names = ["fsl_common.h"]
+what  = "what the core's `lin_driver.h` takes from the SDK (our stand-in; a project that has NXP's SDK uses its own `fsl_common.h`)"
+
+[external]
+"linp_host.h" = "the register-level models of tests/ports/lpc55-flexcomm/sim/, included only under LINP_TARGET_HOST; never part of a firmware build"
+"fsl_device_registers.h" = "the SDK's device header of the project's part, used where the SDK is installed; a target build only: the port takes the module bases and interrupt numbers from it"
+
+[switches]
+
+[[toolchain_supplied]]
+name = "LPC55S36.h"
+role = "derivative-header"
+use  = "in place"
+
+[[resource]]
+kind        = "uart"
+instance    = "slot 0: the Flexcomm module LINP_SLOT0_FLEXCOMM"
+selected_by = "LINP_SCI0_ENABLED=1"
+what        = "a LIN interface on a Flexcomm USART; the application names the module"
+
+[[resource]]
+kind        = "uart"
+instance    = "slot 1: the Flexcomm module LINP_SLOT1_FLEXCOMM"
+selected_by = "LINP_SCI1_ENABLED=1"
+what        = "a LIN interface"
+
+[[resource]]
+kind        = "uart"
+instance    = "slot 2: the Flexcomm module LINP_SLOT2_FLEXCOMM"
+selected_by = "LINP_SCI2_ENABLED=1"
+what        = "a LIN interface"
+
+[[resource]]
+kind        = "timer"
+instance    = "CTIMER2"
+selected_by = "LINP_TICK_CTIMER=2"
+what        = "the 500 us tick and the break one-shots (LINP_TICK_CTIMER chooses another)"
+
+[[resource]]
+kind     = "clock-gate"
+instance = "SYSCON AHBCLKCTRL1 and 2"
+what     = "the clocks and resets of the modules the port uses"
+
+[[resource]]
+kind     = "pin-route"
+instance = "IOCON"
+what     = "set by the application's board hook (linp_board_lin_pins)"
+
+[[isr]]
+vector  = "FLEXCOMM<n>_IRQ of slot 0's module"
+routine = "LINP_isr_fc0"
+
+[[isr]]
+vector  = "FLEXCOMM<n>_IRQ of slot 1's module"
+routine = "LINP_isr_fc1"
+
+[[isr]]
+vector  = "FLEXCOMM<n>_IRQ of slot 2's module"
+routine = "LINP_isr_fc2"
+
+[[isr]]
+vector  = "CTIMER<m>_IRQ of the tick's CTIMER"
+routine = "LINP_isr_tick"
+
+[board_hook]
+linp_board_lin_pins = { required = true }
+linp_board_lin_phy  = { required = false }
+
+# Contract version 1, "The start-up clock and trim": the build constant the baud divisor and the tick come from, its default when the application
+# does not define it ("none": the build stops), who owns the clock source and its trim, and where the port states its baud tolerance (LP-2.1) with
+# its clock source and temperature range ("not stated": a warning in version 1).
+[clock]
+constant  = "LINP_FC_HZ"
+default   = "12000000UL"
+set_by    = "application"
+tolerance = "not stated"
+what      = "the Flexcomm function clock the port's divisor is computed from (LINP_BUS_HZ is defined from it); the port selects and divides the module's function clock (LINP_FC_CLKSEL, LINP_FC_CLKDIV, from the 12 MHz FRO by default) and never sets up or trims an oscillator, the PLL or the main clock"

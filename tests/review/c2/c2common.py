@@ -6,6 +6,7 @@ The command line under test is `python3 -m lingen --ldf F --config C --out DIR` 
 (`python3 -I -m lingen` ignores PYTHONPATH, so that exact line cannot find the package: see the C2 report).
 Everything here is standard library only.
 """
+import glob
 import hashlib
 import json
 import os
@@ -39,9 +40,18 @@ def patched_core():
         atexit.register(shutil.rmtree, d, True)
         _PATCHED.append(support.core_copy(d))
     return _PATCHED[0]
-# LINTOOLS_APP_DIR: optional directory of an application with real-world LDFs (J3068*.ldf) and generator configurations (lingen/*.toml). Without it the harnesses use the
+# LINTOOLS_APP_DIR: optional directory of an application with real-world LDFs (*.ldf) and generator configurations (lingen/*.toml). Without it the harnesses use the
 # repository's fixtures only (every use below checks that the file exists).
 APP_DIR = os.environ.get("LINTOOLS_APP_DIR") or os.path.join(tempfile.gettempdir(), "lintools-no-application-dir")
+
+
+def app_ldfs():
+    """The real-world LDFs of APP_DIR, sorted by name (an empty list when there are none)."""
+    return sorted(glob.glob(os.path.join(APP_DIR, "*.ldf")))
+
+
+# The LDF that the application's generator configurations (APP_DIR/lingen/*.toml) are paired with: the first LDF whose name ends in LI0.ldf; "" when there is none.
+APP_LDF = next((p for p in app_ldfs() if p.endswith("LI0.ldf")), "")
 OUT_FILES = ("lin_cfg.h", "lin_cfg.c", "lin_app_names.h", "frames.json")
 CATEGORIES = ("TRACEBACK", "TIMEOUT", "BAD_EXIT", "NO_LOCATION", "LINE_BEYOND_EOF", "WROTE_ON_ERROR", "NONDETERMINISTIC",
               "BAD_OUTPUT_TEXT", "COMPILE_ERROR", "MISSING_OUTPUT", "WRONG_FILE_NAME")

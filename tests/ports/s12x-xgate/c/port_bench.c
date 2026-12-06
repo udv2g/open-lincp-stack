@@ -1337,6 +1337,249 @@ static int hal_constants_match_the_manual(void)
     return 0;
 }
 
+
+/* ---- LP-11.10: an instance that is not initialised is left alone (T:port_uninitialised_instance_safe) ------------------------------------------------ */
+/* An SCI of the part that no interface of this configuration uses. */
+#define UNUSED_SCI ((HW0 != 0U && HW1 != 0U) ? 0U : ((HW0 != 1U && HW1 != 1U) ? 1U : 2U))
+
+/* Every LIN_DRV_* call, on `sci`, with the arguments an application would give. Each that can say no says no; none may change anything. */
+static void call_everything_on(unsigned sci)
+{
+    static const uint8_t data[2] = { 1U, 2U };
+    uint8_t rx[2];
+    uint8_t rem = 77U;
+
+    CHECK((unsigned long)LIN_DRV_MasterSendHeader(sci, 5U) != 0UL);
+    CHECK((unsigned long)LIN_DRV_SendFrameData(sci, data, 2U) != 0UL);
+    CHECK((unsigned long)LIN_DRV_ReceiveFrameData(sci, rx, 2U) != 0UL);
+    CHECK((unsigned long)LIN_DRV_AbortTransferData(sci) != 0UL);
+    CHECK((unsigned long)LIN_DRV_GetReceiveStatus(sci, &rem) != 0UL);
+    CHECK((unsigned long)LIN_DRV_GetTransmitStatus(sci, &rem) != 0UL);
+    CHECK((unsigned long)LIN_DRV_GoToSleepMode(sci) != 0UL);
+    CHECK((unsigned long)LIN_DRV_GotoIdleState(sci) != 0UL);
+    CHECK((unsigned long)LIN_DRV_SendWakeupSignal(sci) != 0UL);
+    CHECK((unsigned long)LIN_DRV_EnableIRQ(sci) != 0UL);
+    CHECK((unsigned long)LIN_DRV_DisableIRQ(sci) != 0UL);
+    CHECK(LIN_DRV_InstallCallback(sci, (lin_callback_t)0x1) == (lin_callback_t)0);          /* nothing is installed, nothing comes back */
+    CHECK(LIN_DRV_GetCurrentNodeState(sci) == LIN_NODE_STATE_UNINIT);
+    LIN_SetTimeoutCounter(sci, 5U);
+    LIN_DRV_TimeoutService(sci);
+    CHECK((unsigned long)LIN_DRV_Deinit(sci) != 0UL);
+    CHECK_EQ(rem, 77UL);                                                  /* and nothing was stored through the pointer */
+}
+
+/* the same bytes, before and after: the instance's block (rings, counters, state) is one thing, the registers another: the models stop the run if an SCI that was never bound is read or written */
+static void check_left_alone(unsigned sci, const linp_inst_t *before)
+{
+    CHECK(memcmp(before, blk(sci), sizeof(linp_inst_t)) == 0);
+    CHECK_EQ(sim_xgate_runs(chan_of(sci)), 0UL);                          /* its channel was never routed, no thread ran for it */
+    CHECK_EQ(sim_cpu_register_accesses(sci), 0UL);
+}
+
+static int port_uninitialised_instance_safe(void)
+{
+    /* LP-11.10 (revision 7): every LIN_DRV_* call on an instance whose LIN_DRV_Init failed or was never called MUST return an error and have no other effect: no hardware, no ring, no
+       counter. Three situations: (1) the port itself is cold, nothing initialised anywhere: the calls must not even start the PIT or route a channel; (2) one instance is not initialised
+       while the interfaces beside it run: they must not notice; (3) an Init that fails (a baud rate no divisor gives, an instance not on a bus) leaves no trace either, the one-time
+       setup (blocks cleared, the tick and trigger channels routed, the PIT started) included, and a later Init that is right works. */
+    static lin_state_t st;
+    lin_user_config_t cfg;
+    linp_inst_t before;
+    unsigned u = UNUSED_SCI;
+    unsigned long rx;
+
+    /* (1) a cold port */
+    vb_reset();
+    memcpy(&before, blk(u), sizeof(before));
+    call_everything_on(u);
+    call_everything_on(HW1);
+    vb_run_for_us(MS(20));
+    check_left_alone(u, &before);
+    CHECK_EQ(sim_xgate_runs(LINP_CH_PIT0) + sim_xgate_runs(LINP_CH_SWT0), 0UL);        /* no tick, no command thread: nothing was routed */
+    CHECK_EQ(diag((unsigned char)u).tick, 0UL);
+
+    /* (3) an Init that fails: a baud rate that no divisor gives; nothing of the port starts */
+    memset(&cfg, 0, sizeof(cfg));
+    cfg.baudRate = 1UL;
+    CHECK((unsigned long)LIN_DRV_Init(u, &cfg, &st) != 0UL);
+    cfg.baudRate = 0UL;
+    CHECK((unsigned long)LIN_DRV_Init(u, &cfg, &st) != 0UL);
+    CHECK((unsigned long)LIN_DRV_Init(u, (lin_user_config_t *)0, &st) != 0UL);
+    CHECK((unsigned long)LIN_DRV_Init(u, &cfg, (lin_state_t *)0) != 0UL);
+    CHECK((unsigned long)LIN_DRV_Init(7U, &cfg, &st) != 0UL);                            /* an instance the part does not have */
+    call_everything_on(u);
+    vb_run_for_us(MS(20));
+    check_left_alone(u, &before);
+    CHECK_EQ(sim_xgate_runs(LINP_CH_PIT0) + sim_xgate_runs(LINP_CH_SWT0), 0UL);        /* the failed Inits did not start the PIT or route the trigger */
+    CHECK_EQ(diag((unsigned char)u).tick, 0UL);
+
+    /* (2) one instance left uninitialised beside two that run */
+    setup();
+    start_normal();
+    vb_run_for_us(MS(40));
+    memcpy(&before, blk(u), sizeof(before));
+    rx = count_of(HW1, LIN_RX_COMPLETED);
+    call_everything_on(u);
+    vb_run_for_us(MS(300));                                                              /* CmdA, the one frame the responder receives, comes once in 62 ms */
+    check_left_alone(u, &before);
+    CHECK(count_of(HW1, LIN_RX_COMPLETED) > rx + 3UL);                                   /* the interfaces that run did not notice */
+    CHECK_EQ(diag(HW0).xg.fe + diag(HW0).xg.csum + diag(HW0).xg.rdbk + diag(HW1).xg.fe + diag(HW1).xg.csum + diag(HW1).xg.rdbk + diag(HW1).xg.stale, 0UL);
+    cfg.baudRate = 1UL;
+    CHECK((unsigned long)LIN_DRV_Init(u, &cfg, &st) != 0UL);                             /* a failed Init beside them: still nothing */
+    call_everything_on(u);
+    vb_run_for_us(MS(40));
+    check_left_alone(u, &before);
+    /* a Deinit of an instance that was initialised leaves it uninitialised for every call that follows */
+    CHECK_EQ((unsigned long)LIN_DRV_Deinit(HW1), 0UL);
+    call_everything_on(HW1);
+    return 0;
+}
+
+/* ---- LP-2.3: the commander's break in time (T:commander_break_length) --------------------------------------------------------------------------------- */
+static int commander_break_length(void)
+{
+    /* A commander's break should be 13 NOMINAL bit times or more (13 / 19200 = 677.08 us) and at most 26.6 (LP-2.3, revision 7: LIN 2.3.1.1, ISO 17987-3 5.2.2.3, ISO 17987-6
+       PT-CT 4). The XGATE build sends 13 of the SCI's OWN bit times (SCISR2.BRK13, SCICR2.SBK, RM 20.4.5.3), and its bit is 16 * SBR / f_bus long: at 48 MHz with
+       the divisor 156 that is 52.0 us against the nominal 52.083 us, so 676.0 us, 12.979 nominal bit times, 1.08 us (0.16 %) SHORT. The SHOULD cannot be met by sending more local bits
+       in this build: the shared S12SCIV5 sequences (ports/common/hal/linp_sci_v5.h) also have a 14-bit break (LINP_BREAK_BITS 14, the 9-bit frame around the break
+       character), but the XGATE build keeps the 13-bit one (it does not set 9-bit mode around the break), so the shortfall is recorded as a known deviation (INTEGRATION.md) and this scenario reports it and fails only if the break is outside what the divisor's own
+       tolerance (LP-2.1: 0.5 % for a commander) allows, or longer than the standard's bound. The time is derived from what the engine really programmed (the divisor and BRK13 read
+       back from the SCI model) and the bus clock the port was built for; the models' bus carries the nominal bit, so the wire's own figure is the bench's to measure with a scope. */
+    unsigned long long sbr;
+    unsigned long long local_ps;           /* one local bit in picoseconds */
+    unsigned long long brk_ns;
+    unsigned long long nominal_ns = 13ULL * 1000000000ULL / 19200ULL;
+    unsigned long long short_ns;
+    unsigned long hundredths;
+
+    setup();
+    vb_run_for_us(MS(2));
+    CHECK_EQ(sim_sci_regs(HW0, SIM_REG_SR2) & LINP_SR2_BRK13, (unsigned long)LINP_SR2_BRK13);     /* 13 bits, not the SCI's default of 10 */
+    sbr = sim_sci_regs(HW0, SIM_REG_SBR);
+    CHECK(sbr != 0ULL);
+    local_ps = (16ULL * sbr * 1000000000000ULL) / (unsigned long long)LINP_BUS_HZ;
+    brk_ns = (13ULL * local_ps) / 1000ULL;
+    short_ns = (brk_ns < nominal_ns) ? (nominal_ns - brk_ns) : 0ULL;
+    hundredths = (unsigned long)((brk_ns * 100ULL + 26041ULL) / (1000000000ULL / 19200ULL));                   /* rounded */
+    printf("  commander break: 13 local bits of %llu ps = %llu ns = %lu.%02lu nominal bit times (nominal 13 = %llu ns); shortfall %llu ns (%llu.%02llu %%)\n", local_ps, brk_ns,
+           hundredths / 100UL, hundredths % 100UL, nominal_ns, short_ns, ((short_ns * 10000ULL + nominal_ns / 2ULL) / nominal_ns) / 100ULL, ((short_ns * 10000ULL + nominal_ns / 2ULL) / nominal_ns) % 100ULL);
+    CHECK(brk_ns * 1000ULL >= nominal_ns * 995ULL);                      /* no shorter than the commander's divisor tolerance (0.5 %) allows */
+    CHECK(brk_ns <= (26ULL * 1000000000ULL / 19200ULL) + (6ULL * 1000000000ULL / 19200ULL) / 10ULL);   /* and no longer than 26.6 nominal bit times */
+    /* and what the engine sends goes out as a break the bus model recognises: the frames of a run start with one of the length the model carries */
+    start_normal();
+    vb_run_for_us(MS(30));
+    CHECK(vb_frame_count(0U) >= 2UL);
+    CHECK(count_of(HW1, LIN_RECV_BREAK_FIELD_OK) >= 2UL);
+    return 0;
+}
+
+/* ---- LP-8.3, LP-11.9: the idle window from the last transition of the bus (T:idle_window_from_transition) ------------------------------------------ */
+#ifndef IDLE_MS
+#define IDLE_MS 5000UL
+#endif
+
+static vb_time_t sleep_time_after(vb_time_t origin)
+{
+    while (vb_now_ns() < origin + 1000000ULL)                             /* the origin may still be ahead: the frame or the dominant level is scheduled, not yet over */
+    {
+        vb_run_for_us(50UL);
+    }
+    while (!asleep(LI1) && (vb_now_ns() - origin < 11000000000ULL))
+    {
+        vb_run_for_us(50UL);
+    }
+    return asleep(LI1) ? (vb_now_ns() - origin) : 0ULL;
+}
+
+#if defined(SIM_HAS_INJECT_DOMINANT)
+#define INJECT_DOMINANT(sci, after, len) sim_inject_dominant((sci), (after), (len))
+#else
+/* a model without a UART-only dominant level: the three kinds that hold the bus dominant (2, 4, 6) cannot be shown on it and say so */
+#define INJECT_DOMINANT(sci, after, len) (printf("  this model cannot hold a dominant level: kind not shown\n"), exit(0))
+#endif
+
+static int idle_window_from_transition(void)
+{
+    /* The standard measures the responder's idle window from the LAST TRANSITION of the bus signal and requires 4 s < t < 10 s from it (ISO 17987-6 PT-CT 64 and 65). The port
+       reports an event late (`L`, the tick the CPU leg gives the core and its latency, a UART byte's stop bit) and, for a dominant stretch, early (`E`, a break at 10 bit times, a pulse
+       at its start); the kinds of last event are those of the tests (LP-11.9): 0 a complete frame; 1 a wake-up pulse of 5 bit times, then recessive; 2 the same pulse, then the bus held
+       dominant for 10 s (the node sleeps 4 to 10 s after the START of the dominant level and wakes on a later pulse that follows 1 ms of recessive); 3 a break and sync field, then
+       recessive; 4 the same, then dominant; 5 a frame cut off after its third data byte, then recessive; 6 the same, then dominant; 7 a power-up, then a wake-up pulse after 100 ms.
+       Parameters: the kind, the phase of the 500 us tick in us. Built for the configured idle time in IDLE_MS (4000, 5000, 9999). */
+    static const l_u8 d3[3] = { 0x11U, 0x22U, 0x33U };
+    long kind = bench_arg(0, 0L);
+    unsigned long phase = (unsigned long)bench_arg(1, 0L);
+    vb_fault_t drop_pid = { 0, -1, 16, 1, 0U, 0xFFU, VB_FAULT_DROP, 0xFFFFFFFFU, 1 };      /* the PID byte of the header never arrives: break and sync, no more */
+    vb_fault_t drop_sum = { 0, -1, 1, 5, 0U, 0xFFU, VB_FAULT_DROP, 0xFFFFFFFFU, 1 };       /* the checksum of id 1 never arrives: three data bytes and no more */
+    vb_time_t origin = 0ULL;
+    vb_time_t t;
+    int dominant_from_origin = 0;
+    unsigned long n_ticks = ((unsigned long)IDLE_MS * 1000UL + TIME_OUT_UNIT_US - 1UL) / TIME_OUT_UNIT_US;
+
+    setup();
+    vb_set_timer_phase_ns((vb_time_t)phase * 1000ULL);
+    if (kind == 0L)
+    {
+        vb_script_frame(0U, 1000UL, 16U, NULL, 0U);                       /* the header of RespA: the node answers it, a complete frame */
+        vb_run_for_us(MS(15));
+        origin = vb_last_transition_ns(0U);
+    }
+    else if ((kind == 1L) || (kind == 2L))
+    {
+        vb_inject_pulse(0U, 1000UL, 260UL);                               /* 5 bit times */
+        vb_run_for_us(MS(3));
+        origin = vb_last_transition_ns(0U);
+        if (kind == 2L)
+        {
+            origin = vb_now_ns() + 1000000ULL;                            /* 1 ms of recessive, then the level goes dominant and stays: the last transition is its start */
+            INJECT_DOMINANT(HW1, 1000UL, 10000000UL);
+            dominant_from_origin = 1;
+        }
+    }
+    else if ((kind == 3L) || (kind == 4L))
+    {
+        CHECK(vb_add_fault(&drop_pid) >= 0);
+        vb_script_frame(0U, 1000UL, 16U, NULL, 0U);
+        origin = vb_last_transition_ns(0U) - 10ULL * VB_BIT_NS;           /* the model put the PID on the bus: the sync byte ended one byte time earlier */
+        dominant_from_origin = (kind == 4L);
+    }
+    else if ((kind == 5L) || (kind == 6L))
+    {
+        CHECK(vb_add_fault(&drop_sum) >= 0);
+        vb_script_frame(0U, 1000UL, 1U, d3, 3U);
+        origin = vb_last_transition_ns(0U) - 10ULL * VB_BIT_NS;           /* likewise the checksum */
+        dominant_from_origin = (kind == 6L);
+    }
+    else
+    {
+        vb_inject_pulse(0U, 100000UL, 400UL);                             /* the bus has been silent since power-up; the pulse comes after 100 ms */
+        vb_run_for_us(MS(102));
+        origin = vb_last_transition_ns(0U);
+    }
+    if (dominant_from_origin && (kind != 2L))
+    {
+        INJECT_DOMINANT(HW1, (unsigned long)((origin - vb_now_ns()) / 1000ULL), 10000000UL);
+    }
+    CHECK(origin > 0ULL);
+    t = sleep_time_after(origin);
+    printf("  idle_timeout_ms %lu (%lu ticks), timer phase %lu us, kind %ld: asleep %llu us after the last transition\n", (unsigned long)IDLE_MS, n_ticks, phase, kind,
+           (unsigned long long)(t / 1000ULL));
+    CHECK(asleep(LI1));
+    CHECK(t > 4000000000ULL);                                             /* strict at both ends (PT-CT 64) */
+    CHECK(t < 10000000000ULL);
+    if (kind == 2L)
+    {
+        /* the bus is released after 10 s of dominant; 1 ms later a wake-up pulse: the node that slept with the bus held dominant wakes on it */
+        vb_run_for_us(MS(10050) - (unsigned long)((vb_now_ns() - origin) / 1000ULL));
+        CHECK(asleep(LI1));
+        vb_inject_pulse(0U, 1000UL, 400UL);
+        vb_run_for_us(MS(5));
+        CHECK(!asleep(LI1));
+        CHECK(count_of(HW1, LIN_WAKEUP_SIGNAL) >= 1UL);
+    }
+    return 0;
+}
+
 static const scenario_t scenarios[] = {
     { "init_results", init_results, SC_ARGS },
     { "seam_vectors", seam_vectors, 0U },
@@ -1384,6 +1627,9 @@ static const scenario_t scenarios[] = {
     { "xgie_off_init_fails_safe", xgie_off_init_fails_safe, 0U },
     { "shared_blocks_at_odd_addresses_are_refused", shared_blocks_at_odd_addresses_are_refused, 0U },
     { "hal_constants_match_the_manual", hal_constants_match_the_manual, 0U },
+    { "port_uninitialised_instance_safe", port_uninitialised_instance_safe, 0U },
+    { "commander_break_length", commander_break_length, 0U },
+    { "idle_window_from_transition", idle_window_from_transition, SC_ARGS },
 };
 
 int main(int argc, char **argv)

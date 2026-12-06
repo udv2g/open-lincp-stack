@@ -3,8 +3,8 @@
 
 # lite/ - lin-cp-lite, the minimal LIN-CP core (track B)
 
-An independent implementation, written from `spec/lite-core.md`, `spec/lincp-profile.md`, `spec/interface-names.md`, `spec/model.md`, `spec/config.md` and the engine vocabulary of
-`ports/s12x-xgate/include/linp_shared.h`; it shares no source with the open core's protocol sources. `DESIGN.md` is the design, the declared differences from the open core and the
+Written from `spec/lite-core.md`, `spec/lincp-profile.md`, `spec/interface-names.md`, `spec/model.md`, `spec/config.md` and the engine vocabulary of
+`ports/common/engine/include/linp_shared.h`. `DESIGN.md` is the design, the declared differences from the open core and the
 measured budgets.
 
 | File | |
@@ -15,4 +15,5 @@ measured budgets.
 | `src/lite_core.c` | the core |
 
 The tables come from the generator (`core.kind = "lite"`, `docs/GENERATOR.md`). Host build (C90): `cc -std=c90 -pedantic -Wall -Wextra -Wconversion -Werror -Ilite/include -I<generated dir> -c lite/src/lite_core.c`.
+The lite core was reviewed in November 2026 (the lite core's review): its harness and kill scenarios are in `tests/review/lite/` and its reproducers are `tests/review/repro_RV-LC-*.py`.
 Tests: `tests/test_lite*.py`. A port adapter is a thin translation of the engines' `LINP_OP_*` / `LINP_EV_*` to the seam: `DESIGN.md` section 10 says what it must do.

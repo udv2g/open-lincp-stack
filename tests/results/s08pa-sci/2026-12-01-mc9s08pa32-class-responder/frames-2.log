@@ -1,0 +1,96 @@
+levels: dominant -11.36 V, recessive 9.44 V, dominant between -2.00 and 3.25 V (+-0.50 V hysteresis); bit time 48.40 us (20660 baud guess); 3664 edges in 4000.0 ms
+ 1    517.807 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19224 baud 
+ 2    529.247 ms  ID 01 PID C1  -                        chk -              NORESP    19228 baud 
+ 3    541.207 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19232 baud 
+ 4    553.115 ms  ID 0C PID 4C  0C 00 FD 5A A5 00 FF 3C  chk 6D enhanced    OK        19228 baud 
+ 5    565.023 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19231 baud 
+ 6    576.932 ms  ID 01 PID C1  -                        chk -              NORESP    19232 baud 
+ 7    588.840 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19232 baud 
+ 8    600.748 ms  ID 0C PID 4C  0C 01 FD 5A A5 00 FF 3C  chk 6C enhanced    OK        19235 baud 
+ 9    612.708 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19227 baud 
+10    624.720 ms  ID 01 PID C1  -                        chk -              NORESP    19227 baud 
+11    636.524 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19228 baud 
+12    648.432 ms  ID 0C PID 4C  0C 02 FD 5A A5 00 FF 3C  chk 6B enhanced    OK        19229 baud 
+13    660.340 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19236 baud 
+14    672.248 ms  ID 01 PID C1  -                        chk -              NORESP    19229 baud 
+15    684.208 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19226 baud 
+16    696.064 ms  ID 0C PID 4C  0C 03 FD 5A A5 00 FF 3C  chk 6A enhanced    OK        19233 baud 
+17    708.024 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19226 baud 
+18    719.932 ms  ID 01 PID C1  -                        chk -              NORESP    19229 baud 
+19    731.840 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19226 baud 
+20    743.749 ms  ID 0C PID 4C  0C 04 FD 5A A5 00 FF 3C  chk 69 enhanced    OK        19230 baud 
+21    755.709 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19229 baud 
+22    767.565 ms  ID 01 PID C1  -                        chk -              NORESP    19230 baud 
+23    779.525 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19225 baud 
+24    791.433 ms  ID 0C PID 4C  0C 05 FD 5A A5 00 FF 3C  chk 68 enhanced    OK        19232 baud 
+25    803.341 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19225 baud 
+26    815.249 ms  ID 01 PID C1  -                        chk -              NORESP    19232 baud 
+27    827.209 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19234 baud 
+28    839.065 ms  ID 0C PID 4C  0C 06 FD 5A A5 00 FF 3C  chk 67 enhanced    OK        19230 baud 
+29    851.025 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19230 baud 
+30    863.037 ms  ID 01 PID C1  -                        chk -              NORESP    19228 baud 
+31    874.841 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19228 baud 
+32    886.749 ms  ID 0C PID 4C  0C 07 FD 5A A5 00 FF 3C  chk 66 enhanced    OK        19226 baud 
+33    898.709 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19230 baud 
+34    910.565 ms  ID 01 PID C1  -                        chk -              NORESP    19231 baud 
+35    922.526 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19228 baud 
+36    934.434 ms  ID 0C PID 4C  0C 08 FD 5A A5 00 FF 3C  chk 65 enhanced    OK        19228 baud 
+37    946.342 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19235 baud 
+38    958.250 ms  ID 01 PID C1  -                        chk -              NORESP    19228 baud 
+39    970.210 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19230 baud 
+40    982.066 ms  ID 0C PID 4C  0C 09 FD 5A A5 00 FF 3C  chk 64 enhanced    OK        19229 baud 
+41    994.026 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19232 baud 
+42   1005.934 ms  ID 01 PID C1  -                        chk -              NORESP    19224 baud 
+43   1017.842 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19235 baud 
+44   1029.750 ms  ID 0C PID 4C  0C 0A FD 5A A5 00 FF 3C  chk 63 enhanced    OK        19226 baud 
+45   1041.710 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19231 baud 
+46   1053.566 ms  ID 01 PID C1  -                        chk -              NORESP    19231 baud 
+47   1065.526 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19233 baud 
+48   1077.434 ms  ID 0C PID 4C  0C 0B FD 5A A5 00 FF 3C  chk 62 enhanced    OK        19226 baud 
+49   1089.342 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19230 baud 
+50   1101.355 ms  ID 01 PID C1  -                        chk -              NORESP    19226 baud 
+51   1113.211 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19231 baud 
+52   1125.067 ms  ID 0C PID 4C  0C 0C FD 5A A5 00 FF 3C  chk 61 enhanced    OK        19241 baud 
+53   1137.027 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19229 baud 
+54   1148.935 ms  ID 01 PID C1  -                        chk -              NORESP    19234 baud 
+55   1160.843 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19228 baud 
+56   1172.751 ms  ID 0C PID 4C  0C 0D FD 5A A5 00 FF 3C  chk 60 enhanced    OK        19230 baud 
+57   1184.711 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19233 baud 
+58   1196.567 ms  ID 01 PID C1  -                        chk -              NORESP    19230 baud 
+59   1208.527 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19226 baud 
+60   1220.435 ms  ID 0C PID 4C  0C 0E FD 5A A5 00 FF 3C  chk 5F enhanced    OK        19226 baud 
+61   1232.343 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19225 baud 
+62   1244.251 ms  ID 01 PID C1  -                        chk -              NORESP    19233 baud 
+63   1256.211 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19235 baud 
+64   1268.067 ms  ID 0C PID 4C  0C 0F FD 5A A5 00 FF 3C  chk 5E enhanced    OK        19238 baud 
+65   1280.028 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19235 baud 
+66   1291.936 ms  ID 01 PID C1  -                        chk -              NORESP    19227 baud 
+67   1303.844 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19230 baud 
+68   1315.752 ms  ID 0C PID 4C  0C 10 FD 5A A5 00 FF 3C  chk 5D enhanced    OK        19233 baud 
+69   1327.712 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19233 baud 
+70   1339.672 ms  ID 01 PID C1  -                        chk -              NORESP    19225 baud 
+71   1351.528 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19230 baud 
+72   1363.436 ms  ID 0C PID 4C  0C 11 FD 5A A5 00 FF 3C  chk 5C enhanced    OK        19232 baud 
+73   1375.344 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19229 baud 
+74   1387.252 ms  ID 01 PID C1  -                        chk -              NORESP    19221 baud 
+75   1399.212 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19234 baud 
+76   1411.068 ms  ID 0C PID 4C  0C 12 FD 5A A5 00 FF 3C  chk 5B enhanced    OK        19226 baud 
+77   1423.028 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19228 baud 
+78   1434.936 ms  ID 01 PID C1  -                        chk -              NORESP    19237 baud 
+79   1446.845 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19228 baud 
+80   1458.753 ms  ID 0C PID 4C  0C 13 FD 5A A5 00 FF 3C  chk 5A enhanced    OK        19230 baud 
+81   1470.713 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19224 baud 
+82   1482.569 ms  ID 01 PID C1  -                        chk -              NORESP    19230 baud 
+83   1494.529 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19231 baud 
+84   1506.437 ms  ID 0C PID 4C  0C 14 FD 5A A5 00 FF 3C  chk 59 enhanced    OK        19223 baud 
+85   1518.345 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19228 baud 
+86   1530.253 ms  ID 01 PID C1  -                        chk -              NORESP    19234 baud 
+87   1542.213 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19228 baud 
+88   1554.069 ms  ID 0C PID 4C  0C 15 FD 5A A5 00 FF 3C  chk 58 enhanced    OK        19229 baud 
+89   1566.029 ms  ID 00 PID 80  FF 81 00 00 02 FC 03 FF  chk FB enhanced    OK        19228 baud 
+90   1578.041 ms  ID 01 PID C1  -                        chk -              NORESP    19231 baud 
+91   1589.845 ms  ID 0B PID 8B  FF 00 FF FF FF FF FF FF  chk 74 enhanced    OK        19228 baud 
+92   1601.753 ms  ID 0C PID 4C  0C 16 FD 5A A5 00 FF 3C  chk 57 enhanced    OK        19227 baud 
+93   1613.713 ms  ID 00 PID 80  FF 81 00 00 02 FC 03     chk FF none        CHCKsum   19230 baud 
+
+93 frames: CHCKsum 1, NORESP 23, OK 69

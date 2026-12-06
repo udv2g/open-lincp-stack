@@ -5,7 +5,9 @@
 
 This guide is for someone who has a UART-based LIN interface (or a LIN SoC) and wants to run this stack on it. It tells you what to
 write, what the core expects of it, how to build it and how to prove it works. The reference for each point is named, so you can read the
-source of truth: this page is the route through it.
+source of truth: this page is the route through it. The rules a port is held to, each with the check that enforces it, are in
+[`PORT-CONTRACT.md`](PORT-CONTRACT.md); a new port is written against the shared skeleton of [`../ports/common/`](../ports/common/) and checked with
+`python3 -I tools/check_port.py <port>`.
 
 ## 1. What a port is
 

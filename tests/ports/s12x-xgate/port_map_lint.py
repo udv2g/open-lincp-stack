@@ -30,7 +30,7 @@ BLOCKS = ("linp_glob", "linp_sci0", "linp_sci1", "linp_sci2")
 def expected_sizes(overrides=None):
     """sizes of the blocks from linp_shared.h and linp_config.h of this checkout (None when they cannot be derived); `overrides` = {"LINP_TRACE_DEPTH": 0, ...} for a build that sets them"""
     try:
-        with open(os.path.join(ROOT, "ports", "s12x-xgate", "include", "linp_config.h"), encoding="utf-8") as fh:
+        with open(os.path.join(ROOT, "ports", "common", "engine", "include", "linp_config.h"), encoding="utf-8") as fh:
             cfg = fh.read()
         cmd = int(re.search(r"#define LINP_CMD_DEPTH (\d+)U", cfg).group(1))
         evt = int(re.search(r"#define LINP_EVT_DEPTH (\d+)U", cfg).group(1))
@@ -38,7 +38,7 @@ def expected_sizes(overrides=None):
         cmd = int((overrides or {}).get("LINP_CMD_DEPTH", cmd))
         evt = int((overrides or {}).get("LINP_EVT_DEPTH", evt))
         trace = int((overrides or {}).get("LINP_TRACE_DEPTH", trace))
-        with open(os.path.join(ROOT, "ports", "s12x-xgate", "include", "linp_shared.h"), encoding="utf-8") as fh:
+        with open(os.path.join(ROOT, "ports", "common", "engine", "include", "linp_shared.h"), encoding="utf-8") as fh:
             shared = fh.read()
         inst_base = int(re.search(r"LINP_CHECK_SIZE\(inst, linp_inst_t, (\d+)U \+ 12U", shared).group(1))
         glob_base = int(re.search(r"LINP_CHECK_SIZE\(glob, linp_glob_t, (\d+)U \+ 6U", shared).group(1))

@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The port check's view of the S12 SCI port (tools/check_port.py, docs/PORT-CONTRACT.md section 11, "Running the port check"). The scenario lists are the suite's
+# (tests/ports/s12-sci/sci_port_tests.py); the check compares them.
+
+name = "s12-sci"
+core = "open"
+cpu = "hcs12x"
+suite = "test_port_s12_sci"
+suite_module = "sci_port_tests"
+model = "tests/ports/s12-sci/sim"
+defines = ["LINP_TARGET_HOST=1", "LINP_TRACE_DEPTH=128U", "LINP_PART_XET256=1", "LINP_BUS_HZ=48000000UL"]
+engine_unit = "linp_engine_s12sci.c"
+isr = "linp_isr_s12sci.c"
+asm_in = ["linp_hal_s12sciv5.h"]
+part_names = 'LINP_PART_|XET256|G96\b|S12G|S12XE\b'
+parts = ["MC9S12XET256", "MC9S12G96"]
+instances = ["SCI0", "SCI1", "SCI2"]
+board_hook = "none"
+latencies_us = [0, 25, 100]
+not_on_a_port = ["status_and_events_from_the_model", "rx_data_bytes_are_events"]
+
+[[interrupt_model]]
+build = "XET256, every LIN interrupt at the RTI's level"
+defines = []
+model = "ONE_LEVEL"
+
+[[interrupt_model]]
+build = "XET256, the SCI and tick interrupts raised above the RTI's level"
+defines = ["LINP_SCI_IRQ_LEVEL=2", "LINP_TICK_IRQ_LEVEL=2"]
+model = "RAISED_DOORBELL"
+
+[[interrupt_model]]
+build = "G96"
+defines = ["LINP_PART_G96=1", "LINP_BUS_HZ=24000000UL"]
+undefines = ["LINP_PART_XET256", "LINP_BUS_HZ"]
+model = "ONE_LEVEL"

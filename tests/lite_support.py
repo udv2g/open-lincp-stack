@@ -51,8 +51,11 @@ def lite_sources():
     return [os.path.join(LITE, "src", "lite_core.c")]
 
 
-def build_bench(cc, d, config_toml, bench_c, extra=(), ldf=None, adapt=None):
-    """Build one lite bench program in directory d; returns the executable. bench_c is a file of tests/bench; adapt: a function (bench_dir) -> source text."""
+def build_bench(cc, d, config_toml, bench_c, extra=(), ldf=None, adapt=None, driver=None):
+    """Build one lite bench program in directory d; returns the executable. bench_c is a file of tests/bench; adapt: a function (bench_dir) -> source text.
+    driver: None for the bench's seam driver model (tests/lite/lite_uart.c), or {"sources": [(path, flags), ...], "incs": [dir, ...]} that replaces it: a port's
+    engine, adapter, hardware layer and register model driving the same virtual bus through the external-node hook (tests/bench/vbus_ext.h). Each source is
+    compiled with its own flags (and `extra`); a warning in any of them fails the build."""
     gen = os.path.join(d, "gen")
     cfg = write(d, "lite.toml", lite_config(config_toml))
     generate_into(ldf or support.BUS_LDF, cfg, gen)
@@ -63,14 +66,15 @@ def build_bench(cc, d, config_toml, bench_c, extra=(), ldf=None, adapt=None):
         src_c = write(d, "bench_prog.c", adapt(BENCH))
     else:
         src_c = os.path.join(BENCH, bench_c)
-    incs = ["-I" + p for p in [os.path.join(LITE_TESTS, "compat"), os.path.join(LITE, "include"), gen, BENCH, LITE_TESTS]]
+    incs = ["-I" + p for p in [os.path.join(LITE_TESTS, "compat"), os.path.join(LITE, "include"), gen, BENCH, LITE_TESTS] + list((driver or {}).get("incs", ()))]
     flags = ["-std=c99", "-Wall", "-Wextra", "-O1", "-DVB_EXTERNAL_DRIVER"] + PATCH_MACROS + list(extra)
     strict = ["-std=c90", "-pedantic", "-Wall", "-Wextra", "-Wconversion", "-Werror", "-O1"] + list(extra)
     objs = []
+    model = [(os.path.join(LITE_TESTS, "lite_uart.c"), flags, True)] if driver is None else [(s, list(fl) + list(extra), True) for s, fl in driver["sources"]]
     jobs = [(s, strict, False) for s in lite_sources()] + [(os.path.join(gen, "lite_cfg.c"), strict, False)] + [
-        (os.path.join(BENCH, "vbus.c"), flags, True), (os.path.join(LITE_TESTS, "lite_uart.c"), flags, True), (src_c, flags, True)]
+        (os.path.join(BENCH, "vbus.c"), flags, True)] + model + [(src_c, flags, True)]
     for src, fl, ours_only_warn in jobs:
-        obj = os.path.join(d, os.path.basename(src) + ".o")
+        obj = os.path.join(d, "%02d_%s.o" % (len(objs), os.path.basename(src)))
         r = run([cc] + fl + incs + ["-c", src, "-o", obj])
         if r.returncode != 0:
             raise AssertionError("compile %s failed:\n%s" % (src, r.stderr[:4000]))

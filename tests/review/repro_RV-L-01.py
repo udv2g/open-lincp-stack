@@ -18,7 +18,7 @@ import lc
 t = lc.lite()
 s5 = lc.section(t, "## 5.", "## 6.")
 bench = lc.read("docs/BENCH.md")
-cpu = lc.read("ports/s12x-xgate/src/linp_cpu.c")
+cpu = lc.read("ports/common/engine/src/linp_cpu.c")
 print("open core contract (BENCH.md item 7: partial responses): %s; S12X CPU leg implements LIN_DRV_GetReceiveStatus from rx_cnt: %s"
       % ("LIN_DRV_GetReceiveStatus" in bench, "LIN_DRV_GetReceiveStatus" in cpu and "rx_cnt" in cpu))
 f = []

@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# Export manifest of the S12 SCI port's lite build (ports/s12-sci/LITE.md): every file an integrator needs to build the lite core's interfaces on the SCIs of
+# an MC9S12G96 into an application tree, and nothing else. The build uses the S12 SCI port's own hardware layer and part table (ports/s12-sci/include) unchanged;
+# its own linp_hal.h takes their place under the shared name, so the open-core build's linp_hal.h and configuration are not named here. The lite core (lite/) and
+# its generated configuration are the application's, as for every lite-core port. The format is described in ports/s12x-xgate/MANIFEST.toml.
+
+schema = 2
+port   = "s12-sci/lite"
+title  = "S12 SCI port, lite build: two lite-core commanders on the SCIs of an MC9S12G96, the shared engine in direct-call mode and its lite adapter for two interfaces, the tick from a TIM channel"
+core            = "lite"
+cpu             = "hcs12"
+part            = "MC9S12G96"
+toolchain       = "CodeWarrior for S12(X) 5.2: the HC12 compiler"
+interrupt_model = "ONE_LEVEL"
+
+[[files]]
+from  = "ports/s12-sci/lite/include"
+to    = "port/include"
+names = ["linp_hal.h", "linp_s12l_config.h"]
+what  = "the lite build's headers: its configuration and its hardware layer under the shared name"
+
+[[files]]
+from  = "ports/s12-sci/include"
+to    = "port/include"
+names = ["linp_hal_s12sciv5.h", "linp_part_g96.h"]
+what  = "the S12 SCI port's S12SCIV5 hardware layer and the G96's part table (the host model's addresses; a target build takes them from the derivative header)"
+
+[[files]]
+from  = "ports/common/engine/include"
+to    = "port/include"
+names = ["linp_config.h", "linp_engine.h", "linp_inst_dc.h", "linp_proto.h", "linp_shared.h"]
+what  = "headers of the shared byte engine"
+
+[[files]]
+from  = "ports/common/hal"
+to    = "port/include"
+names = ["linp_sci_v5.h"]
+what  = "the S12SCIV5 register sequences"
+
+[[files]]
+from  = "ports/s12-sci/lite/src"
+to    = "port/src"
+names = ["linp_adapt_lite_s12l.c", "linp_data_s12l.c", "linp_engine_s12l.c", "linp_hal_s12l.c", "linp_isr_s12l.c"]
+what  = "the lite build's sources: the wrappers of the engine, its blocks and the lite adapter, the tick and the interrupt routines"
+
+[[files]]
+from  = "ports/common/engine/src"
+to    = "port/src"
+names = ["linp_adapt_lite.c", "linp_data.c", "linp_engine.c"]
+what  = "the shared engine, the lite adapter and the engine's blocks that the wrappers include"
+
+[external]
+"linp_host.h" = "the register-level model of tests/ports/s12-sci/sim/, included only under LINP_TARGET_HOST; never part of a firmware build"
+"derivative.h" = "the project's derivative header, which includes the toolchain's header of the part (used in place); a target build only: the build takes its register names from it"
+"linp_part_xet256.h" = "the S12 SCI port's XET256 part table, which linp_hal_s12sciv5.h includes only when LINP_PART_XET256 is defined; this build defines LINP_PART_G96"
+
+[switches]
+LINP_DIRECT_CALL = "1: the lite core decides inside the event"
+LINP_ROLE_SET    = "LINP_ROLES_BOTH: commanders (the engine keeps both roles; this build's suite runs commanders only)"
+LINP_ONE_INSTANCE = "0: one block per enabled SCI"
+LINP_COUNTERS    = "1 by default (the common set); 0 none, 2 the full block"
+
+[[toolchain_supplied]]
+name = "mc9s12g96.h"
+role = "derivative-header"
+use  = "in place"
+
+[[toolchain_supplied]]
+name = "Start12.c"
+role = "start-up"
+use  = "in place"
+
+[[resource]]
+kind        = "uart"
+instance    = "SCI0"
+selected_by = "LINP_SCI0_ENABLED=1"
+what        = "a LIN interface (the first commander)"
+
+[[resource]]
+kind        = "uart"
+instance    = "SCI1"
+selected_by = "LINP_SCI1_ENABLED=1"
+what        = "a LIN interface (the second commander); LINP_SCI2_ENABLED puts one on SCI2 instead or as well"
+
+[[resource]]
+kind        = "timer-channel"
+instance    = "TIM channel 0"
+selected_by = "LINP_TICK_TIM_CH=0"
+what        = "the 500 us tick, an output compare with its pin disconnected, started at every accepted init unless it runs (TSCR1.TEN and the prescaler are the application's)"
+
+[[isr]]
+vector  = "Vsci0"
+routine = "LINP_isr_sci0"
+
+[[isr]]
+vector  = "Vsci1"
+routine = "LINP_isr_sci1"
+
+[[isr]]
+vector  = "Vsci2"
+routine = "LINP_isr_sci2"
+
+[[isr]]
+vector  = "Vtimch0"
+routine = "LINP_isr_tick"
+
+# Contract version 1, "The start-up clock and trim": the build constant the baud divisor and the tick come from, its default when the application
+# does not define it ("none": the build stops), who owns the clock source and its trim, and where the port states its baud tolerance (LP-2.1) with
+# its clock source and temperature range ("not stated": a warning in version 1).
+[clock]
+constant  = "LINP_BUS_HZ"
+default   = "none"
+set_by    = "application"
+tolerance = "LITE.md section 10"
+what      = "the bus clock the application sets up before the LIN interfaces' init; the build gives no default and stops with an #error that names it (24000000UL for a 24 MHz bus)"

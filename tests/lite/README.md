@@ -7,9 +7,9 @@ The lite core (`lite/`) is tested by (1) `core_unit.c`, a unit test against a mo
 
 ## Classification of the 73 scenario functions (`lite-core.md` section 8, RV-L-19)
 
-`bench_pair.c` 61, `bench_dualcmd.c` 4, `bench_dualresp.c` 7, `bench_last.c` 1. **Run unchanged:** 44 of the 61 of `bench_pair.c` and all 11 dual ones. **Adapted** (a text substitution of `adapt.py`, the check itself kept): 11 of `bench_pair.c` and the one of `bench_last.c`. **Replaced** by a lite equivalent (`lite_pair_scenarios.inc`): 6. **Excluded: none.** Two scenarios are new and have no open-core counterpart: `response_never_starts_goes_idle` (`T:response_never_starts_goes_idle`) and `no_start_timeout_never_early` (`T:no_start_timeout_never_early`; parameterised: tick phase and response space). The scenarios that are strict expected failures on the open core (response_error G-1, commander idle sleep G-9) are passing requirements on the lite core; the test fails if any scenario is still marked expected-failure.
+`bench_pair.c` 61, `bench_dualcmd.c` 4, `bench_dualresp.c` 7, `bench_last.c` 1. **Run unchanged:** 44 of the 61 of `bench_pair.c` and all 11 dual ones; unchanged means the text, and two of them (`timeout_phase`, `commander_timeout_is_not_activity`) check less on the lite core than on the open core (see the table). **Adapted** (a text substitution of `adapt.py`, the check itself kept): 11 of `bench_pair.c` and the one of `bench_last.c`. **Replaced** by a lite equivalent (`lite_pair_scenarios.inc`): 6. **Excluded: none.** Two scenarios are new and have no open-core counterpart: `response_never_starts_goes_idle` (`T:response_never_starts_goes_idle`) and `no_start_timeout_never_early` (`T:no_start_timeout_never_early`; parameterised: tick phase and response space). The scenarios that are strict expected failures on the open core (response_error G-1, commander idle sleep G-9) are passing requirements on the lite core; the test fails if any scenario is still marked expected-failure.
 
-RV-L-19 counted 17 functions of `bench_pair.c` that mention `g_lin_*`, `l_ifc_goto_sleep`, injected driver events or the driver's timeout events; this table is the list (6 replaced and 11 adapted in `bench_pair.c`). The scenarios that inject events (`injected_events`, `status_and_events_from_the_model`) and the ones that characterise the driver's timeout events (`no_response_characterization`, `lost_sync_byte_returns_to_idle`) run **unchanged** here because the event numbers of the seam are the engines' and the model's `vb_inject_event` calls `event()` directly, and the replaced `truncated_response` is the one that really reached into the open core's timeout counter. None is excluded, so no gap results.
+RV-L-19 counted 17 functions of `bench_pair.c` that mention `g_lin_*`, `l_ifc_goto_sleep`, injected driver events or the driver's timeout events; this table is the list (6 replaced and 11 adapted in `bench_pair.c`). The scenarios that inject events (`injected_events`, `status_and_events_from_the_model`) and the ones that characterise the driver's timeout events (`no_response_characterization`, `lost_sync_byte_returns_to_idle`) run **unchanged** here because the event numbers of the seam are the engines' and the model's `vb_inject_event` calls `event()` directly, and the replaced `truncated_response` is the one that really reached into the open core's timeout counter. None is excluded, but that does not mean the classification leaves no gap: the lite core's review found that `truncated_response` holds only in part (it measures from the PID with a 4-bit response space and bounds the error by the 10 ms slot only), that `timeout_phase` and `commander_timeout_is_not_activity` do not test on the lite core what they test on the open core, and, by mutating the core, 30 gaps of the bench in all. Its kill scenarios are now part of the bench (below).
 
 | Scenario | Class | Why |
 |---|---|---|
@@ -17,7 +17,7 @@ RV-L-19 counted 17 functions of `bench_pair.c` that mention `g_lin_*`, `l_ifc_go
 | `header_parity_error` | unchanged |  |
 | `checksum_error_rx` | unchanged |  |
 | `readback_error_tx` | adapted | the next RespA carries `response_error` (the open core never sets it), the one after it does not |
-| `truncated_response` | replaced | reaches into the open core's driver events and timeout counter: the lite version cuts the response on the bus and checks the core's `rx_count` timeout (LP-11.4 c) and `response_error` |
+| `truncated_response` | replaced | reaches into the open core's driver events and timeout counter: the lite version cuts the response on the bus and checks the core's `rx_count` timeout (LP-11.4 c) and `response_error`. It holds only in part: the start and the upper bound of the timeout are checked by `partial_timeout_from_response_start` and `partial_timeout_upper_bound` (RV-LC-14, RV-LC-13) |
 | `no_response_characterization` | unchanged |  |
 | `break_lost` | unchanged |  |
 | `sleep_and_wake` | unchanged |  |
@@ -33,7 +33,7 @@ RV-L-19 counted 17 functions of `bench_pair.c` that mention `g_lin_*`, `l_ifc_go
 | `id61_ignored` | unchanged |  |
 | `checksum_vectors` | adapted | the checksum helper is the model's (`lu_checksum`), not the open core's `LIN_MakeChecksumByte` |
 | `parity_vectors` | adapted | the parity helper is the model's (`lu_parity`) |
-| `timeout_phase` | unchanged | (flags: args) |
+| `timeout_phase` | unchanged (text only) | on the lite core `count_of(LIN_NO_EVENT)` is always 0 (the seam has no timeout event; `ACTIVITY` is counted apart), so its "no driver timeout event" check is vacuous; the received values and the status at every phase and space pair still hold (flags: args) |
 | `schedule_switch_at_slot_start` | unchanged |  |
 | `null_schedule` | unchanged |  |
 | `signal_write_in_progress` | replaced | the open core's staged write buffer (`g_buffer_backup_data`) does not exist; the lite version checks the in-place write under the critical section (LP-10.1) |
@@ -51,7 +51,7 @@ RV-L-19 counted 17 functions of `bench_pair.c` that mention `g_lin_*`, `l_ifc_go
 | `commander_header_is_activity` | unchanged | (flags: needs_bus_activity) |
 | `commander_foreign_traffic_is_activity` | unchanged | (flags: needs_bus_activity) |
 | `commander_wake_pulse_is_activity` | unchanged | (flags: needs_bus_activity) |
-| `commander_timeout_is_not_activity` | unchanged | (flags: needs_bus_activity) |
+| `commander_timeout_is_not_activity` | unchanged (text only) | the open core's timeout event it injects is `ACTIVITY` on the seam: it shows that `ACTIVITY` is not bus activity, but never reaches the lite core's own no-start timeout, which `nostart_timeout_not_activity` checks (RV-LC-09) (flags: needs_bus_activity) |
 | `init_clears_commander_activity_flag` | unchanged | (flags: needs_bus_activity) |
 | `responder_activity_is_not_commander_activity` | unchanged | (flags: needs_bus_activity) |
 | `commander_status_trace` | unchanged |  |
@@ -80,6 +80,43 @@ RV-L-19 counted 17 functions of `bench_pair.c` that mention `g_lin_*`, `l_ifc_go
 | the 4 of `bench_dualcmd.c`, the 7 of `bench_dualresp.c` | unchanged | independence of the two interfaces (LP-9): run on the lite core as they are |
 
 `SC_ARGS` scenarios run in sweeps (`test_lite_bench.py`: tick phases, wake-pulse lengths, idle window); `driver_config_untouched` runs with parameter 0.
+
+## Scenarios adopted from the lite core's review
+
+The lite core's review mutated the core and found 30 gaps of this bench (rows RV-LC-01 to RV-LC-23 and RV-LC-26 to RV-LC-32, whose reproducers are the `tests/review/repro_RV-LC-NN.py` files; see `tests/review/README.md`), each with a kill scenario that passes on the core and fails on the mutants it names. They are adopted unchanged in what they check (only the `kill_` prefix of their names is dropped): 29 at the end of `lite_pair_scenarios.inc`, in the lite version of `bench_pair.c`, and one in `lite_carriers_scenarios.inc`, built on `fixtures/bus2carriers.ldf` (a responder with two response_error carriers). The review's own copies stay in `tests/review/lite/`.
+
+| Scenario | Row | What it checks |
+|---|---|---|
+| `null_keeps_slot_in_progress` | RV-LC-01 | selecting NULL mid-slot does not end the slot in progress: its frame completes without error (LP-3.3, G-11) |
+| `init_keeps_countdown` | RV-LC-02 | `l_ifc_init` leaves the slot countdown alone (LP-3.3) |
+| `refused_header_retried` | RV-LC-03 | a header refused while a cut response is still awaited is asked for once more: the next slot is on time at every tick phase |
+| `signal_read_atomic` | RV-LC-04 | a multi-byte signal read takes the critical section (LP-5.2) |
+| `flag_take_atomic` | RV-LC-05 | the atomic take takes the critical section (LP-6.2) |
+| `tst_clr_pair_loses_nothing` | RV-LC-06 | the tst/clr pair loses no frame that completes between them (`lite/DESIGN.md` section 5) |
+| `take_clears` | RV-LC-07 | `l_flg_take` returns the flag and clears it (LP-6.2) |
+| `init_keeps_flags` | RV-LC-08 | a frame flag is cleared only by the application: `l_ifc_init` keeps it (LP-6.1) |
+| `nostart_timeout_not_activity` | RV-LC-09 | the core's own no-start timeout is not bus activity (LP-7.4 e) |
+| `refused_header_not_activity` | RV-LC-10 | a header the port refuses is not bus activity (LP-7.4 a) |
+| `own_wake_up_awake_restarts_idle` | RV-LC-11 | the node's own wake-up pulse while awake restarts the idle count (LP-8.3, LP-11.9) |
+| `refused_wake_pulse_stays_asleep` | RV-LC-12 | a wake-up pulse the port refuses leaves the node asleep (seam rule 2) |
+| `partial_timeout_upper_bound` | RV-LC-13 | the error of a partial response comes no later than T_Response_Maximum + 10 bit times + 3U after the response started, at every tick phase |
+| `partial_timeout_from_response_start` | RV-LC-14 | the partial-response timeout counts from the response's start, shown with a legal late response (LP-11.4 c) |
+| `header_timeout_upper_bound` | RV-LC-15 | a header that lost its sync byte leaves the header state within T_Header_Maximum + 10 bit times + 3U |
+| `idle_sleep_reaches_the_port` | RV-LC-16 | a responder's idle sleep puts its own port to sleep, so a pulse on its bus wakes it (LP-9, LP-8.3) |
+| `commander_ignores_foreign_gts_header` | RV-LC-17 | a commander answers no other node's id-60 header |
+| `completion_of_another_id_while_receiving` | RV-LC-18 | a completion naming another id while the node receives is ignored (LP-11.3) |
+| `tx_completion_of_another_id_while_sending` | RV-LC-19 | the same while the node sends (LP-11.3) |
+| `overrun_is_an_error_at_once` | RV-LC-20 | a receive overrun is an error at once (DD-5) |
+| `own_header_echo_sets_no_error` | RV-LC-21 | an echo mismatch of the commander's own header aborts the slot and sets no status bit (DD-11) |
+| `responder_activity_bit_header_only` | RV-LC-22 | a responder's bit 4 comes from header events only, not from `ACTIVITY` |
+| `model_header_timing` | RV-LC-23 | the seam model's header timing: PID_OK 34 bit times after the break began |
+| `sch_tick_return_value_full_cycle` | RV-LC-26 | `l_sch_tick`'s return value at every tick through two cycles, the wrap and the go-to-sleep schedule (LP-3.6) |
+| `gts_with_any_entry` | RV-LC-27 | the go-to-sleep schedule selected with entry 2 sends the command once and the cluster sleeps (DD-4) |
+| `init_keeps_status` | RV-LC-28 | `l_ifc_init` does not clear the sticky status word |
+| `invalid_schedule_handle_ignored` | RV-LC-29 | `l_sch_set` with a handle beyond the last schedule is ignored |
+| `no_activity_after_gts_sleep` | RV-LC-30 | no bus-activity bit from the end of the go-to-sleep slot (LP-7.4 a) |
+| `dropped_partial_is_error` | RV-LC-31 | a partial response dropped at the next entry point is still an error in response, at every tick phase (LP-7.1) |
+| `every_carrier_carries_it` | RV-LC-32 | every response_error carrier carries it, and a successful carrier clears it (LP-7.2); on `fixtures/bus2carriers.ldf`, class `LiteBenchPairTwoCarriers` |
 
 ## Differential run
 

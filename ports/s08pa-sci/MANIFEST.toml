@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# Export manifest of the S08PA SCI port: every file an integrator needs to build the port into an application tree, and nothing else. The wrappers of src/
+# include the shared sources of ports/common/engine/src, so those are named here too. The lite core (lite/) and its generated configuration are the
+# application's, as for every lite-core port. The format is described in ports/s12x-xgate/MANIFEST.toml.
+
+schema = 2
+port   = "s08pa-sci"
+title  = "S08PA SCI port: one lite-core responder on the SCI of an MC9S08PA16, the shared engine in direct-call mode, the tick from MTIM0"
+core            = "lite"
+cpu             = "hcs08"
+part            = "MC9S08PA16 (the same image runs on a PA32 or PA60)"
+toolchain       = "CodeWarrior for Microcontrollers: the HCS08 compiler"
+interrupt_model = "ONE_LEVEL"
+vector_list     = "ports/s08pa-sci/INTEGRATION.md"
+
+[[files]]
+from  = "ports/s08pa-sci/include"
+to    = "port/include"
+names = ["linp_board.h", "linp_hal.h", "linp_s08pa_config.h"]
+what  = "this port's headers: its configuration, its hardware layer under the shared name, the board hook"
+
+[[files]]
+from  = "ports/common/engine/include"
+to    = "port/include"
+names = ["linp_config.h", "linp_engine.h", "linp_inst_dc.h", "linp_proto.h", "linp_shared.h"]
+what  = "headers of the shared byte engine"
+
+[[files]]
+from  = "ports/s08pa-sci/src"
+to    = "port/src"
+names = ["linp_adapt_lite_s08pa.c", "linp_data_s08pa.c", "linp_engine_s08pa.c", "linp_hal_s08pa.c", "linp_isr_s08pa.c"]
+what  = "this port's sources: the register code, the two interrupt routines and the three wrappers"
+
+[[files]]
+from  = "ports/common/engine/src"
+to    = "port/src"
+names = ["linp_adapt_lite.c", "linp_data.c", "linp_engine.c"]
+what  = "the shared engine, the lite adapter and the engine's block that the wrappers include"
+
+[external]
+"linp_host_s08pa.h" = "the register-level model of tests/ports/s08pa-sci/sim/, included only under LINP_TARGET_HOST; never part of a firmware build"
+"derivative.h" = "the project's derivative header, which includes the toolchain's header of the part (used in place); a target build only: the port takes its register names from it"
+
+[switches]
+LINP_DIRECT_CALL      = "1: the lite core decides inside the event"
+LINP_ROLE_SET         = "LINP_ROLES_RESPONDER: one responder"
+LINP_ONE_INSTANCE     = "1: one interface, the SCI by LINP_S08PA_SCI"
+LINP_COUNTERS         = "0 by default (the field build); 1 for a bench build"
+LINP_HAS_BIT_ERROR    = "0: the SCI has no bit-error flag; the read-back is the engine's echo compare"
+LINP_HAS_BREAK_WINDOW = "1: LBKDE hides bytes; the engine switches it at each mode change"
+LINP_CUT_FRAME        = "LINP_CUT_RELOCK by default; LINP_CUT_FE00 only with LINP_S08PA_CRYSTAL 1"
+LINP_EDGE_ACTIVITY    = "1: RXEDGIF is bus activity, also polled in the tick"
+
+[[toolchain_supplied]]
+name = "MC9S08PA16.h"
+role = "derivative-header"
+use  = "in place"
+
+[[toolchain_supplied]]
+name = "Start08.c"
+role = "start-up"
+use  = "in place"
+
+# The build also links, in place from the same installation, the part's device source and the compiler's run-time library for -Cs08, the small memory
+# model and no floating point (INTEGRATION.md section 3).
+[[toolchain_supplied]]
+name = "mc9s08pa16.c"
+role = "device-source"
+use  = "in place"
+
+[[toolchain_supplied]]
+name = "ansiis.lib"
+role = "runtime-library"
+use  = "in place"
+
+[[resource]]
+kind        = "uart"
+instance    = "SCI1"
+selected_by = "LINP_S08PA_SCI=1"
+what        = "the LIN interface; LINP_S08PA_SCI 0 puts it on SCI0 instead (one SCI per build)"
+
+[[resource]]
+kind     = "timer"
+instance = "MTIM0"
+what     = "the 500 us tick: bus clock, prescaler and modulo from LINP_BUS_HZ, started at the interface's init"
+
+[[resource]]
+kind     = "clock-gate"
+instance = "SCG_C1 (MTIM0) and SCG_C3 (the SCI)"
+what     = "read at init, which refuses when a gate is off; never written (the gates are the application's)"
+
+[[isr]]
+vector  = "Vsci1rxd"
+routine = "LINP_isr_sci1"
+
+[[isr]]
+vector  = "Vsci0rxd"
+routine = "LINP_isr_sci0"
+
+[[isr]]
+vector  = "Vmtim0"
+routine = "LINP_isr_mtim0"
+
+[board_hook]
+linp_board_lin_pins = { required = true }
+linp_board_lin_phy  = { required = false }
+
+# Contract version 1, "The start-up clock and trim": the build constant the baud divisor and the tick come from, its default when the application
+# does not define it ("none": the build stops), who owns the clock source and its trim, and where the port states its baud tolerance (LP-2.1) with
+# its clock source and temperature range ("not stated": a warning in version 1).
+[clock]
+constant  = "LINP_BUS_HZ"
+default   = "none"
+set_by    = "application"
+tolerance = "DESIGN.md section 3.1"
+what      = "the bus clock the application sets up (the ICS and its trim) before the LIN interface's init; the port never writes the clock registers"

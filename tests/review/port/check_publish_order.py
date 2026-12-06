@@ -26,9 +26,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PORT = os.path.join(ROOT, "ports", "s12x-xgate")
 
 
+sys.path.insert(0, os.path.join(ROOT, "tests", "ports", "s12x-xgate"))
+from check_single_writer import ring_build  # noqa: E402  (the switch blocks of the shared engine resolved to the ring build, which this check is about)
+
+
 def read(path):
     with open(path, encoding="utf-8") as fh:
-        return fh.read()
+        return ring_build(fh.read())
 
 
 def strip_comments(text):
@@ -59,8 +63,8 @@ def positions(text, pattern):
 
 def check(port=PORT):
     problems = []
-    eng = strip_comments(read(os.path.join(port, "src", "linp_engine.c")))
-    cpu = strip_comments(read(os.path.join(port, "src", "linp_cpu.c")))
+    eng = strip_comments(read(os.path.join(os.path.dirname(port), "common", "engine", "src", "linp_engine.c")))
+    cpu = strip_comments(read(os.path.join(os.path.dirname(port), "common", "engine", "src", "linp_cpu.c")))
 
     def need(fn_text, fn, what):
         if fn_text is None:

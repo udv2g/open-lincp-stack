@@ -1,0 +1,136 @@
+/*
+ * SPDX-License-Identifier: BSD-3-Clause
+ * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+ *
+ * Test fixture written for this repository.
+ * bus2carriers.ldf (tests/lite/fixtures; first written for the lite core review, tests/review/lite/fixtures): tests/fixtures/bus.ldf with the response_error signal also packed into RespB (byte 1 bit 1), so that
+ * the responder has two carrier frames, as J3068/2 has (the lite core's review, RV-LC-32).
+ * Two nodes (a commander "Cmdr" and a responder "Resp") plus a third node "Spare", six frames, signals of
+ * 1, 3, 4, 8, 12 and 16 bits, one 3-byte array, two schedules.
+ */
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: Cmdr, 2 ms, 0.1 ms;
+  Slaves: Resp, Spare;
+}
+
+Signals {
+  CmdFlag:    1,  0,      Cmdr, Resp;
+  CmdNibble:  4,  5,      Cmdr, Resp;
+  CmdByte:    8,  0xA5,   Cmdr, Resp, Spare;
+  CmdWord:    16, 0x1234, Cmdr, Resp;
+  CmdBlob:    24, {0x01, 0x02, 0x03}, Cmdr, Resp;
+  RespFlag:   1,  1,      Resp, Cmdr;
+  RespError:  1,  0,      Resp, Cmdr;
+  RespCount:  12, 0xABC,  Resp, Cmdr;
+  RespWord:   16, 0xBEEF, Resp, Cmdr;
+  RespMirror: 8,  0x5A,   Resp, Cmdr;
+  SpareStatus: 3, 2,      Spare, Cmdr;
+}
+
+Diagnostic_signals {
+  MasterReqB0: 8, 0;
+  MasterReqB1: 8, 0;
+  SlaveRespB0: 8, 0;
+  SlaveRespB1: 8, 0;
+}
+
+Frames {
+  CmdA: 1, Cmdr, 8 {
+    CmdFlag, 0;
+    CmdNibble, 1;
+    CmdByte, 8;
+    CmdWord, 16;
+  }
+  CmdB: 2, Cmdr, 3 {
+    CmdBlob, 0;
+  }
+  RespA: 16, Resp, 8 {
+    RespFlag, 0;
+    RespError, 1;
+    RespCount, 6;
+    RespWord, 24;
+    RespMirror, 40;
+  }
+  RespB: 17, Resp, 2 {
+    RespMirror, 0;
+    RespFlag, 8;
+    RespError, 9;
+  }
+  SpareA: 40, Spare, 1 {
+    SpareStatus, 2;
+  }
+  CmdC: 59, Cmdr, 4 {
+    CmdByte, 12;
+  }
+}
+
+Diagnostic_frames {
+  MasterReq: 0x3c {
+    MasterReqB0, 0;
+    MasterReqB1, 8;
+  }
+  SlaveResp: 0x3d {
+    SlaveRespB0, 0;
+    SlaveRespB1, 8;
+  }
+}
+
+Node_attributes {
+  Resp {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x01;
+    initial_NAD = 0x01;
+    product_id = 0x7FFF, 0x0001, 0;
+    response_error = RespError;
+    P2_min = 50 ms;
+    ST_min = 0 ms;
+    N_As_timeout = 1000 ms;
+    N_Cr_timeout = 1000 ms;
+    configurable_frames {
+      CmdA;
+      CmdB;
+      RespA;
+      RespB;
+      CmdC;
+    }
+  }
+  Spare {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x02;
+    product_id = 0x7FFF, 0x0002, 1;
+  }
+}
+
+Schedule_tables {
+  Normal {
+    CmdA delay 10 ms;
+    RespA delay 10 ms;
+    CmdB delay 10 ms;
+    SpareA delay 12 ms;
+    RespB delay 10 ms;
+    CmdC delay 10 ms;
+  }
+  Fast {
+    CmdA delay 10 ms;
+    RespA delay 10 ms;
+  }
+}
+
+Signal_encoding_types {
+  OnOff {
+    logical_value, 0, "off";
+    logical_value, 1, "on";
+  }
+  Level {
+    physical_value, 0, 4095, 0.5, -10, "degC";
+  }
+}
+
+Signal_representation {
+  OnOff: CmdFlag, RespFlag;
+}

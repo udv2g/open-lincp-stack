@@ -1,0 +1,35 @@
+c0  default, three slots on modules 5, 2 and 3                                       text  19576  data   52  bss  1596  elf sha256 61289026728c1fa7275284be8471cc2aa2a994da75a981b34301992a533a3255  bin sha256 18285e67aaae283ef190671b311ff7dc0445f9658b5f807ae35da5c5b25f03e6
+c1  default at -Os                                                                   text  14288  data   52  bss  1588  elf sha256 a72870cd760bb52eca87ac37c2c347a311827306a5b4ef9ee2d09b0ec12da876  bin sha256 a48bf65bb637803b345e7ba1ba8d35721e73a9519c2910aec3b8b26db139cee1
+c2  default at -O1                                                                   text  17112  data   52  bss  1596  elf sha256 e77698fec5190e12b701ab42e9369f9727d7a45b50c35ba76f2b9efe80b2cacc  bin sha256 b185e0cf6242d6285f1c0737ecdb761e835f155aff6997541a8b274564f72911
+c3  default at -O3                                                                   text  27536  data   52  bss  1600  elf sha256 d2f4123ff33a94b66e951119c4ef7df4cfc1d96106d19233181c6121e8848ed8  bin sha256 a693484a167561554426262d6ee04f2549d8e01cab903d97a6f170df456c31e9
+c4  default at -O0                                                                   text  26500  data   52  bss  1600  elf sha256 38bb653cdd732ecb77e4a50f13dce05756f1a8716728968a5d77f9ebf9425634  bin sha256 a8d3ec0f0298e2c84d623928d1c09ee62b8b0ef799d3ec1e1b9685fab9f6417d
+c5  slot 0 not enabled                                                               text  19392  data   52  bss  1296  elf sha256 8b2f014a835508565ff0c25c9493f5b6b635ccca2bc7434ec8f7dd76692cd05b  bin sha256 41604c5356a00357d11c6c11554973acbedfaf8411bcb7f07da2967a637fa8ed
+c6  software-timed break, break character discarded                                  text  14156  data   52  bss  1588  elf sha256 7438bc1c9c533ef269afd1a4bf8af9ac0839b6efcb96b27e41761ffcff50bf2a  bin sha256 ee5ed8e06c9db156e7e5933b3c2b98d4a18c27e2d049a15d8283e10bc3719b0c
+c7  48 MHz function clock, 96 MHz timer, divider 1, CTIMER4, transceiver hook        text  20508  data   52  bss  1596  elf sha256 a912872dc8364ba143e05f87e4b881b346276bf8674b942a02bd7f686ddf5913  bin sha256 9f7f275291d4cc8f845062ed9cb45a9959a8e1dacf979c2aca8579fffde4d5a7
+c8  modules 7 and 0, tick on CTIMER0, priority 7                                     text  19620  data   52  bss  1596  elf sha256 db208e6f2ed03827cb81f8f99150b354c63a7198fb98129a3b591c453fa0a4e4  bin sha256 89a1c42d17bb9e6a597f6419773c4cd00146a1b0985009bd5a5bf778d3986c63
+c9  small rings and no trace (the smallest build)                                    text  13824  data   52  bss  1012  elf sha256 c6c0abc70b9961d168db0f81557ce366b7978700f09ac7c8c49e45c23034cc7d  bin sha256 1c3432726b243b68181b92b7f3754987ff9d0be9d8a8f4e4d5a1e6ac75ac7328
+c10  trace depth 128, as in the host tests                                            text  19580  data   52  bss  2940  elf sha256 cd4b26d5aa6362199b0763102a7da15ad02c262192ac66a1836bec3a70f7ca80  bin sha256 5d9861fc812337842396a117595b57ffd789175fb28752a40661e08d550f0f4b
+
+(text = code and constants in flash, data = initialised data in flash and RAM, bss = RAM; flash budget 251904 bytes, RAM 114688 bytes)
+
+$ arm-none-eabi-size -A /tmp/lpc55-record-ph76033y/c0/image.elf
+/tmp/lpc55-record-ph76033y/c0/image.elf  :
+section            size        addr
+.isr_vector         320           0
+.text             19248         320
+.ARM.exidx            8       19568
+.data                52   536870912
+.bss               1596   536870964
+.ARM.attributes      56           0
+.debug_info         360           0
+.debug_abbrev       223           0
+.debug_loclists     450           0
+.debug_aranges       64           0
+.debug_line         631           0
+.debug_str          464           0
+.debug_frame         84           0
+.debug_line_str     161           0
+Total             23717
+
+
+[exit 0]

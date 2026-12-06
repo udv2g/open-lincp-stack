@@ -1,0 +1,31 @@
+core         RAM     0  code  2858  const     8  other     0
+tables       RAM    35  code    48  const   160  other     0
+port         RAM    22  code  2957  const     0  other     0
+application  RAM     0  code    30  const     0  other     0
+toolchain    RAM     0  code   101  const   138  other     0
+LIN (core, tables, port): RAM 57 against the design's 317 (-82.0 %); code and constants 6031 against about 6000 to 6600
+  RAM lite_cfg.c.o           lite_buf_LI0               25  .data (RAM)
+  RAM lite_cfg.c.o           lite_flg_LI0                3  .bss (RAM)
+  RAM lite_cfg.c.o           lite_st_LI0                 7  .bss (RAM)
+  RAM linp_data_s08pa.c.o    linp_sci1                  22  .common (RAM)
+segments: .vectSeg197 2, .vectSeg198 2, .vectSeg199 2, RAM 185, ROM 6339
+  register _MTIM0_CLK   map 0x0019  table 0x0019  agree
+  register _MTIM0_MOD   map 0x001B  table 0x001B  agree
+  register _MTIM0_SC    map 0x0018  table 0x0018  agree
+  register _SCG_C1      map 0x300C  table 0x300C  agree
+  register _SCG_C3      map 0x300E  table 0x300E  agree
+  register _SCI0_BD     map 0x3080  table 0x3080  agree
+  register _SCI0_C1     map 0x3082  table 0x3082  agree
+  register _SCI0_C2     map 0x3083  table 0x3083  agree
+  register _SCI0_C3     map 0x3086  table 0x3086  agree
+  register _SCI0_D      map 0x3087  table 0x3087  agree
+  register _SCI0_S1     map 0x3084  table 0x3084  agree
+  register _SCI0_S2     map 0x3085  table 0x3085  agree
+  register _SCI1_BD     map 0x3088  table 0x3088  agree
+  register _SCI1_C1     map 0x308A  table 0x308A  agree
+  register _SCI1_C2     map 0x308B  table 0x308B  agree
+  register _SCI1_C3     map 0x308E  table 0x308E  agree
+  register _SCI1_D      map 0x308F  table 0x308F  agree
+  register _SCI1_S1     map 0x308C  table 0x308C  agree
+  register _SCI1_S2     map 0x308D  table 0x308D  agree
+registers: 19 of the port's table found in the map, 0 disagree

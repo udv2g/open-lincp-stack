@@ -33,8 +33,19 @@ def read(path):
         return fh.read()
 
 
+COMMON_INC = os.path.join(ROOT, "ports", "common", "engine", "include")
+COMMON_HAL = os.path.join(ROOT, "ports", "common", "hal")
+
+
 def port_file(*parts):
-    return os.path.join(PORT, *parts)
+    """a file of the XGATE port's build: the port's own, else the shared engine's (ports/common/engine/<include|src>) or ports/common/hal"""
+    own = os.path.join(PORT, *parts)
+    if os.path.exists(own) or len(parts) != 2:
+        return own
+    for cand in (os.path.join(ROOT, "ports", "common", "engine", *parts), os.path.join(COMMON_HAL, parts[1])):
+        if os.path.exists(cand):
+            return cand
+    return own
 
 
 def build_scenarios(workdir, cfile="port_f.c", toml="bench_pair.toml", defines=(), extra=()):

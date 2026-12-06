@@ -114,8 +114,37 @@ def adapt_pair(bench_dir):
     table = "static const scenario_t SCENARIOS[] = {"
     if table not in text:
         raise AssertionError("adapt.py: the scenario table is missing")
-    text = text.replace(table, _read(os.path.join(HERE, "lite_pair_scenarios.inc")) + "\n" + table + '\n    { "response_never_starts_goes_idle", response_never_starts_goes_idle, 0U },\n    { "no_start_timeout_never_early", no_start_timeout_never_early, SC_ARGS },', 1)
+    inc = _read(os.path.join(HERE, "lite_pair_scenarios.inc"))
+    text = text.replace(table, inc + "\n" + table + '\n    { "response_never_starts_goes_idle", response_never_starts_goes_idle, 0U },\n    { "no_start_timeout_never_early", no_start_timeout_never_early, SC_ARGS },'
+                        + "".join("\n    " + r for r in _rows(inc)), 1)
     return text
+
+
+def _rows(inc):
+    """the table rows of the scenarios adopted from the lite core review: the "/* ROW: ... */" line before each of them"""
+    return [l.split("ROW:", 1)[1].rsplit("*/", 1)[0].strip() for l in inc.splitlines() if l.startswith("/* ROW:")]
+
+
+CARRIERS_LDF = os.path.join(HERE, "fixtures", "bus2carriers.ldf")
+
+
+def carrier_scenarios():
+    """the names of the scenarios of lite_carriers_scenarios.inc (the only ones the two-carrier build runs)"""
+    return [r.split('"')[1] for r in _rows(_read(os.path.join(HERE, "lite_carriers_scenarios.inc")))]
+
+
+def adapt_pair_two_carriers(bench_dir):
+    """The lite version of bench_pair.c for fixtures/bus2carriers.ldf (a responder with two response_error carriers, RV-LC-32) with the scenario of
+    lite_carriers_scenarios.inc added. The generator names the reads of a signal packed into two frames per frame; the shared bench source reads the plain name."""
+    text = adapt_pair(bench_dir)
+    inc = _read(os.path.join(HERE, "lite_carriers_scenarios.inc"))
+    table = "static const scenario_t SCENARIOS[] = {"
+    end = "\n};\n\nint main("
+    if text.count(end) != 1:
+        raise AssertionError("adapt.py: the end of the scenario table is missing")
+    text = text.replace(table, inc + "\n" + table, 1)
+    text = text.replace(end, "".join("\n    " + r for r in _rows(inc)) + end, 1)
+    return "#define l_bool_rd_LI0_RespError() l_bool_rd_LI0_RespError_RespA()\n" + text
 
 
 def adapt_last(bench_dir):

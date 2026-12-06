@@ -5,9 +5,9 @@
 
 The lite core is the minimal LIN-CP core for parts with little RAM (for example two commander interfaces on an 8 KB part, or an 8-bit part). This file is its design: files, contexts and state, entry points, the schedule runner, data atomicity, the frame state machine, the declared differences from the open core, time, the C subset, the measured budgets and the binding of a port's engine to the seam. `spec/lite-core.md` is the contract; this file says how `lite/` meets it.
 Sources: `spec/lite-core.md` (the contract), `spec/lincp-profile.md` (every LP), `spec/interface-names.md`, `spec/model.md`, `spec/config.md`,
-`ports/s12x-xgate/include/linp_shared.h` (the engines' vocabulary), `docs/footprint.md` (the RAM numbers), `docs/BENCH.md` and `tests/bench/` (the oracle's
-shape), `upstream/mcux-lin_stack/include/lin_common_api.h` (public names only). **The lite core is an independent implementation: nothing here or in `lite/src` comes from the
-open core's protocol sources** (`lowlevel/lin.c`, `coreapi/*.c`, `transport/` and `diagnostic/` of `upstream/mcux-lin_stack`). The open core is a black-box oracle in the tests.
+`ports/common/engine/include/linp_shared.h` (the engines' vocabulary), `docs/footprint.md` (the RAM numbers), `docs/BENCH.md` and `tests/bench/` (the oracle's
+shape), `upstream/mcux-lin_stack/include/lin_common_api.h` (public names only). The lite core is written from these sources;
+the open core is a black-box oracle in the tests.
 Tags: **[SPEC]** a requirement of the spec, **[CHOICE]** a design choice where the spec leaves the matter open, **[MEASURED-HOST]** a measurement on the host,
 **[MEASURED-VM]** a measurement with the target's own compiler and linker (HC12 or HCS08), section 9.
 

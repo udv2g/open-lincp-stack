@@ -87,7 +87,7 @@ The jump from 875 to 2931 bytes of RAM is the price of putting the generated tab
 [`platforms/s12-s12x.md`](platforms/s12-s12x.md) section 5). Keep the tables the engine does not read in flash (`const_tables` in `spec/config.md`).
 To get your numbers, build the core, a generated configuration and the stub, link, and read the linker map; the host bench does not measure sizes.
 
-## 5. An 8-bit part: S08PA (reference only, no port started)
+## 5. An 8-bit part: S08PA (the port is `ports/s08pa-sci`, developed around the MC9S08PA16A; its status is in `ports/README.md`)
 
 * **Parts.** MC9S08PA16 has 2048 bytes of RAM; PA32 and PA60 have 4096. An old stack for one responder interface took about 317 bytes of RAM, 2405 of code and 313 of
   const on this family (15 % of the RAM of a PA16).

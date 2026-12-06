@@ -3,7 +3,7 @@
 # Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
 """Grammar-aware LDF fuzzer for the generator's command line (review item C2).
 
-Corpus: tests/fixtures/bus.ldf and the six J3068*.ldf of LINTOOLS_APP_DIR (skipped when absent).
+Corpus: tests/fixtures/bus.ldf and the *.ldf files of LINTOOLS_APP_DIR (skipped when absent).
 Every case goes through `python3 -m lingen --ldf F --config C --out DIR` as a subprocess with a 20 s timeout.
 Checked per case: no Python traceback, exit status 0 or 1, a `file:line:` diagnostic on exit 1 (the file is the LDF or the
 configuration, the line exists), nothing written on error, byte-identical output on a second run, C90 text rules on the output,
@@ -34,11 +34,8 @@ PIECE = re.compile(r'/\*.*?\*/|//[^\n]*|"[^"\n]*"|0[xX][0-9A-Fa-f]+|(?:[0-9]+\.[
 
 def load_bases():
     bases = [("bus", open(BUS, "rb").read(), BUS_CFG)]
-    for name in ("J3068-1.ldf", "J3068-2-osb-LI0.ldf", "J3068_20kbpsVer11_3.ldf", "J3068-1B.ldf", "J3068-2-osb-LI1.ldf",
-                 "J3068_20kbpsVer11_3B.ldf"):
-        p = os.path.join(C.APP_DIR, name)
-        if os.path.exists(p):
-            bases.append((name[:-4], open(p, "rb").read(), FW_CFG))
+    for p in C.app_ldfs():
+        bases.append((os.path.basename(p)[:-4], open(p, "rb").read(), FW_CFG))
     return bases
 
 
@@ -204,7 +201,7 @@ def m_ws(rng, toks):
 
 UNI = ["Ünïcöde", "名前", "á", "\U0001f600", "ΑΒ", "٣", "²", "①", "०", "１",
        "µs", "K", "ﬁ", "İ", "ẞ", "σς"]
-if os.environ.get("C2_AVOID_UDIGITS"):          # campaign B: keep the known lexer crash (non-ASCII digit) from masking other findings
+if os.environ.get("C2_AVOID_UDIGITS"):          # with C2_AVOID_UDIGITS set: keep the known lexer crash (non-ASCII digit) from masking other findings
     UNI = [u for u in UNI if not any(c.isdigit() for c in u)]
 
 

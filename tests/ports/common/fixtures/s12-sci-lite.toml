@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The first user of the lite adapter (ports/common/DESIGN.md section 10.4) as the port check sees it: the S12 SCI port's hardware layer, the shared engine in
+# direct-call responder-only form on SCI1, the lite adapter, against the lite core. A test fixture, not a port: it has no manifest of its own.
+
+name = "s12-sci-lite"
+port_dir = "s12-sci"
+use_manifest = false
+core = "lite"
+cpu = "hcs12x"
+model = "tests/ports/s12-sci/sim"
+defines = ["LINP_TARGET_HOST=1", "LINP_ENGINE_ON_XGATE=0", "LINP_PART_XET256=1", "LINP_BUS_HZ=48000000UL", "LINP_SCI0_ENABLED=0", "LINP_SCI2_ENABLED=0",
+           "LINP_DIRECT_CALL=1", "LINP_ROLE_SET=LINP_ROLES_RESPONDER", "LINP_TRACE_DEPTH=0U"]
+sources = ["ports/s12-sci/src/linp_engine_s12sci.c", "tests/ports/common/c/lite/linp_adapt_lite_s12sci.c", "tests/ports/common/c/lite/linp_data_s12sci.c"]
+incs = ["tests/ports/common/c/lite", "ports/s12-sci/include", "ports/common/engine/include", "ports/common/hal", "ports/common/engine/src"]

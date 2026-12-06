@@ -20,7 +20,7 @@ profile of SAE J3068 (LIN-CP, the LIN communication of EV charging).
 | The open core | NXP's `mcux-lin_stack`, verbatim, plus eight patches that make it meet the profile | `upstream/`, `patches/` |
 | The generator | LDF plus a TOML configuration in, `lin_cfg.c`, `lin_cfg.h`, `lin_app_names.h` and `frames.json` out; validates the LDF against the profile | `src/lingen/`, `docs/GENERATOR.md` |
 | The lite core | a minimal LIN-CP core written from the specification, for parts with about 2 KB of RAM or less to spare; a smaller seam to port | `lite/` |
-| Ports | the seam of the open core on S12X with the byte engine on the XGATE, and on S12 and S12X from CPU interrupts | `ports/s12x-xgate/`, `ports/s12-sci/` |
+| Ports | the seam of the open core on S12X with the byte engine on the XGATE, and on S12 and S12X from CPU interrupts; the same engine from CPU interrupts on the LPC553x FLEXCOMM USART; one lite-core responder on the S08PA SCI; the shared engine and adapters these build from (status below) | `ports/s12x-xgate/`, `ports/s12-sci/`, `ports/lpc55-flexcomm/`, `ports/s08pa-sci/`, `ports/common/` |
 | A port template | the skeleton of a port for an imaginary UART, compiling and linking as it stands | `ports/template/` |
 | The specification | the behaviour a node must have, as facts and requirements with stable ids | `spec/` |
 | The host bench | a virtual LIN bus with driver models: every port scenario runs on the host, no hardware needed | `tests/` |
@@ -51,9 +51,11 @@ Support is labelled honestly: **tested** means run on a part, **builds** means c
 | Target | Port | Status |
 |---|---|---|
 | MC9S12XET256 (S12XE, SCI v5, XGATE) | `ports/s12x-xgate/` | **tested** by the authors on a part: an hour of traffic with every error counter at 0, sleep and wake in both directions; the record, with the bus captures and a decoder to check it, is [`tests/results/s12x-xgate/2026-10-20-xet256/`](tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md) (an early build of the port; a run of the present files is still to do) |
-| MC9S12XET256 with the engine on the CPU; MC9S12G96 (S12G, SCI v5) | `ports/s12-sci/` | **builds**, **host-simulated** |
-| any part, small RAM | `lite/` | **host-simulated**; sized for an 8 KB part with two commanders and for an 8-bit part (`docs/footprint.md`); the adapters from the S12 engines to its seam are not written yet (`lite/DESIGN.md` section 10) |
-| LPC55S3x FLEXCOMM, STM32 USART, LPUART, KEA UART, S08 SCI and others | none | planned; start from `ports/template/` |
+| MC9S12XET256 with the engine on the CPU; MC9S12G96 (S12G, SCI v5) | `ports/s12-sci/` | **host-simulated** on both parts; the MC9S12G96 lite build (two lite-core commanders) **builds** ([record](tests/results/s12-sci/2026-12-04-mc9s12g96-cw52-lite-2/RECORD.md)); the open-core build compiled for both parts in whole-project builds, with no record here |
+| any part, small RAM | `lite/` | **host-simulated**; sized for an 8 KB part with two commanders and for an 8-bit part (`docs/footprint.md`); its seam over the shared CPU engine is `ports/common/engine/src/linp_adapt_lite.c`, used by the S12 SCI and S08PA lite builds below; the XGATE engine of `ports/s12x-xgate/` has no adapter yet (`lite/DESIGN.md` section 10) |
+| LPC5536 (LPC553x) FLEXCOMM USART, engine on the CPU | `ports/lpc55-flexcomm/` | **builds**, **host-simulated**; run on a part as a commander and as a responder, short runs ([commander](tests/results/lpc55-flexcomm/2026-11-10-lpc5536-commander/RECORD.md), [its soak](tests/results/lpc55-flexcomm/2026-11-23-lpc5536-commander-soak/RECORD.md), [responder](tests/results/lpc55-flexcomm/2026-11-10-lpc5536-responder/RECORD.md); `ports/lpc55-flexcomm/DESIGN.md` section 13) |
+| MC9S08PA16 (S08PA SCI), one lite-core responder | `ports/s08pa-sci/` | **builds** with the HC08 compiler and the toolchain's MC9S08PA16 header ([record](tests/results/s08pa-sci/2026-12-02-mc9s08pa16-cw63/RECORD.md)); **host-simulated** against a register-level model of the part's SCI and MTIM0 with every lite bench scenario ([record](tests/results/s08pa-sci/2026-12-02-host-model/RECORD.md)); run once on a PA32-class S08PA part: a bench image with the port, as the responder of a LIN-CP evaluation board answering the board's own commander, five power-ups at room temperature, every response good and every error counter at 0 ([record](tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/RECORD.md)); not yet **tested** in the sense of the S12X row (no hour of traffic, no sleep and wake, no run of a field build; `ports/s08pa-sci/INTEGRATION.md` section 6) |
+| STM32 USART, LPUART, KEA UART and others | none | planned; start from `ports/template/` |
 
 ## Porting to another MCU
 
@@ -69,11 +71,11 @@ rule, the execution models, the three steps that prove a port, and the pitfalls 
 | `patches/` | our changes to the vendored core as patches (`patches/README.md`); `upstream/` itself is never edited |
 | `src/` | the generator (`lingen`) |
 | `lite/` | the lite core |
-| `ports/` | the ports, the template and the HC12 `stdint.h`/`stdbool.h` shims |
+| `ports/` | the ports, the shared engine (`ports/common/`), the template and the HC12 `stdint.h`/`stdbool.h` shims |
 | `spec/` | the specification: profile, LDF subset, model, configuration, interface names |
-| `docs/` | guides and platform notes; `docs/reviews/` holds the independent review's defect register and part reports |
-| `tests/` | the host bench, the virtual LIN bus, per-port tests, the review reproducers; `tests/results/` the format of a validation record |
-| `tools/` | `tools/ci/run_all.sh` (the whole suite, as CI runs it) and `tools/patches/build_patches.py` (regenerates the patch files) |
+| `docs/` | guides and platform notes; `docs/reviews/` holds the review's defect register and part reports |
+| `tests/` | the host bench, the virtual LIN bus, per-port tests, the review reproducers; `tests/results/` the validation records and their format |
+| `tools/` | `tools/ci/run_all.sh` (the whole suite, as CI runs it), `tools/patches/build_patches.py` (regenerates the patch files), `tools/check_port.py` (checks a port against `docs/PORT-CONTRACT.md`) and `tools/check_part_header.py` (checks a port's part tables against the toolchain's part header) |
 
 ## Contributing
 

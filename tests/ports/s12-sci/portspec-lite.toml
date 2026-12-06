@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The port check's view of the S12 SCI port's lite build (ports/s12-sci/lite/, ports/s12-sci/LITE.md):
+#     python3 -I tools/check_port.py s12-sci --spec tests/ports/s12-sci/portspec-lite.toml
+# The open-core build is tests/ports/s12-sci/portspec.toml. The scenario lists are the lite suite's (tests/ports/s12-sci/sci_lite_tests.py); the check compares them.
+# The seam-link check compiles the build's sources from the repository (`sources`, `incs`): the vendored tree's [[files]] of this build come from
+# ports/s12-sci/lite/src, which is not ports/<directory>/src.
+
+name = "s12-sci"
+port_dir = "s12-sci/lite"
+core = "lite"
+cpu = "hcs12"
+part = "MC9S12G96"
+suite = "test_port_s12_sci_lite"
+suite_module = "sci_lite_tests"
+model = "tests/ports/s12-sci/sim"
+defines = ["LINP_TARGET_HOST=1", "LINP_PART_G96=1", "LINP_BUS_HZ=24000000UL"]
+engine_unit = "linp_engine_s12l.c"
+isr = "linp_isr_s12l.c"
+asm_in = []
+part_names = 'LINP_PART_|XET256|G96\b|S12G|S12XE\b'
+parts = ["MC9S12G96"]
+instances = ["SCI0", "SCI1", "SCI2"]
+board_hook = "none"
+latencies_us = [0, 25, 100]
+not_on_a_port = ["status_and_events_from_the_model", "failed_init_safe", "refused_header_not_activity"]
+sources = ["ports/s12-sci/lite/src/linp_engine_s12l.c", "ports/s12-sci/lite/src/linp_data_s12l.c", "ports/s12-sci/lite/src/linp_adapt_lite_s12l.c",
+           "ports/s12-sci/lite/src/linp_hal_s12l.c", "ports/s12-sci/lite/src/linp_isr_s12l.c"]
+incs = ["ports/s12-sci/lite/include", "ports/s12-sci/include", "ports/common/engine/include", "ports/common/hal", "ports/common/engine/src",
+        "tests/ports/common/c/lite"]
+
+[[interrupt_model]]
+build = "G96, SCI0 and SCI1 (the port as built)"
+defines = []
+model = "ONE_LEVEL"
+
+[[interrupt_model]]
+build = "G96, SCI0 to SCI2, no counters"
+defines = ["LINP_SCI2_ENABLED=1", "LINP_COUNTERS=0"]
+model = "ONE_LEVEL"

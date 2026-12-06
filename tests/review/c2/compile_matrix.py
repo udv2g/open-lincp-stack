@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c2common as C                      # noqa: E402
 
 BUS = os.path.join(C.FIXTURES, "bus.ldf")
-FWLDF = os.path.join(C.APP_DIR, "J3068-2-osb-LI0.ldf")
+FWLDF = C.APP_LDF
 def core_for(gen):
     """(sources, include dirs) of the core a generated configuration belongs with: the patched core when it claims patches, the stock one when not."""
     with open(os.path.join(gen, "lin_cfg.h"), encoding="utf-8") as fh:

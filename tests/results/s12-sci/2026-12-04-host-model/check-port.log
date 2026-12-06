@@ -1,0 +1,13 @@
+check_port s12-sci: manifest    pass
+check_port s12-sci: layering    pass
+check_port s12-sci: irq-model   pass
+check_port s12-sci: board-hook  pass
+check_port s12-sci: counters    pass (presence mask 0x3ffff)
+check_port s12-sci: clock       pass, 1 warning
+    warning: K5 ports/s12-sci/MANIFEST.toml: [clock] tolerance is not stated: the port does not yet state its baud tolerance with its clock source and temperature range (a warning in contract version 1)
+check_port s12-sci: settings    pass
+check_port s12-sci: seam-link   pass
+check_port s12-sci: portspec    pass
+check_port s12-sci: 8-bit audit pass (not run: cpu hcs12x is not an 8-bit one)
+check_port s12-sci: suite       pass (Ran 193 tests in 532.887s OK (skipped=46))
+exit 0

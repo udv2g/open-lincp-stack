@@ -3,7 +3,7 @@
 # Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
 """Single-writer check of the S12X port: no variable shared between the CPU and the XGATE has two writers.
 
-The rule lives in ports/s12x-xgate/include/linp_shared.h: every field of a shared object carries a tag, W:CPU, W:XG or W:INIT. This script
+The rule lives in ports/common/engine/include/linp_shared.h: every field of a shared object carries a tag, W:CPU, W:XG or W:INIT. This script
   1. reads the tags (a field without one is an error),
   2. reads every source file of the port (all six: the engine and the thread entries are the XGATE's, the CPU side, the seam, the data file and the service routines the CPU's), after
      the port's own macros are expanded (a macro body that writes a field is seen where it is used), and finds every way a shared field can be written:
@@ -28,7 +28,23 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 PORT = os.path.join(ROOT, "ports", "s12x-xgate")
-SHARED = os.path.join(PORT, "include", "linp_shared.h")
+SHARED = os.path.join(ROOT, "ports", "common", "engine", "include", "linp_shared.h")
+
+
+def common_of(port):
+    """the shared engine beside a port directory: ports/common (engine/include, engine/src, hal)"""
+    return os.path.join(os.path.dirname(port), "common")
+
+
+def src_path(port, fname):
+    """a source of the XGATE port's build: the port's own src/, else the shared engine's"""
+    own = os.path.join(port, "src", fname)
+    return own if os.path.exists(own) else os.path.join(common_of(port), "engine", "src", fname)
+
+
+def inc_dirs(port):
+    """the include path of the XGATE port's build: its own include/, the shared engine's, the shared SCI sequences"""
+    return [os.path.join(port, "include"), os.path.join(common_of(port), "engine", "include"), os.path.join(common_of(port), "hal")]
 
 # which side runs the code of a file
 SIDE = {"linp_engine.c": "XG", "linp_xgate_threads.c": "XG", "linp_cpu.c": "CPU", "linp_seam.c": "CPU", "linp_data.c": "CPU", "linp_isr_s12x.c": "CPU"}
@@ -50,9 +66,61 @@ def strip_comments(text):
     return re.sub(r"//[^\n]*", "", text)
 
 
+# The switches of the shared engine (ports/common/DESIGN.md section 3) at the values of the ring build, the only build that has two writers: their #if blocks are
+# resolved before a source is read, so the check sees the statements of the build it checks. A conditional on anything else is left as it is (read lexically, every
+# branch), as before the switches; the lines a resolved block drops become empty, so line numbers stay those of the file.
+SWITCHES = {"LINP_DIRECT_CALL": 0, "LINP_ROLE_SET": 3, "LINP_ROLES_BOTH": 3, "LINP_ROLES_RESPONDER": 1, "LINP_ONE_INSTANCE": 0, "LINP_COUNTERS": 2,
+            "LINP_HAS_BIT_ERROR": 1, "LINP_HAS_BREAK_WINDOW": 0, "LINP_CUT_FRAME": 0, "LINP_CUT_DETECTOR": 0, "LINP_CUT_RELOCK": 1, "LINP_CUT_FE00": 2,
+            "LINP_EDGE_ACTIVITY": 0}
+
+
+def switch_value(expr):
+    """the value of an #if expression made of switches only, or None"""
+    expr = re.sub(r"/\*.*?\*/|//.*", " ", expr).strip()
+    ids = re.findall(r"[A-Za-z_]\w*", re.sub(r"\b\d+[uUlL]*\b", " ", expr))
+    if not ids or any(i not in SWITCHES for i in ids):
+        return None
+    py = re.sub(r"\b(\d+)[uUlL]+\b", r"\1", expr).replace("&&", " and ").replace("||", " or ")
+    py = re.sub(r"!(?!=)", " not ", py)
+    return bool(eval(py, {"__builtins__": {}}, dict(SWITCHES)))
+
+
+def ring_build(text):
+    out = []
+    stack = []                       # per open conditional: None (left as it is) or [taking, taken]
+    for line in text.split("\n"):
+        m = re.match(r"\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)", line)
+        if not m:
+            out.append(line if all(s[0] for s in stack if s is not None) else "")
+            continue
+        kw, expr = m.group(1), m.group(2)
+        outer = all(s[0] for s in (stack[:-1] if kw in ("elif", "else", "endif") else stack) if s is not None)
+        if kw == "if":
+            v = switch_value(expr)
+            stack.append(None if v is None else [v, v])
+            out.append(line if (v is None and outer) else "")
+        elif kw in ("ifdef", "ifndef"):
+            stack.append(None)
+            out.append(line if outer else "")
+        elif stack and stack[-1] is not None and kw in ("elif", "else"):
+            v = True if kw == "else" else switch_value(expr)
+            if v is None:
+                raise ValueError("an #elif on something other than a switch inside a switch block: %s" % line)
+            stack[-1][0] = (not stack[-1][1]) and v
+            stack[-1][1] = stack[-1][1] or v
+            out.append("")
+        elif kw == "endif":
+            top = stack.pop() if stack else None
+            out.append(line if (top is None and outer) else "")
+        else:
+            out.append(line if outer else "")
+    return "\n".join(out)
+
+
 def read(path):
     with open(path, encoding="utf-8") as fh:
-        return fh.read()
+        text = fh.read()
+    return ring_build(text) if path.endswith((".c", ".h")) else text
 
 
 def collect_macros(texts):
@@ -133,7 +201,7 @@ def expand(text, macros, depth=0):
 
 def parse_fields(port=PORT):
     """field name -> tag, from linp_shared.h"""
-    text = read(os.path.join(port, "include", "linp_shared.h"))
+    text = read(os.path.join(common_of(port), "engine", "include", "linp_shared.h"))
     fields = {}
     problems = []
     typed = {}
@@ -217,11 +285,11 @@ def resolve(root, members, typed, type_tag, side):
 def macros_of(path, port):
     """the port's own macros as seen from one source file: every header of include/ and the file itself"""
     texts = []
-    inc = os.path.join(port, "include")
-    if os.path.isdir(inc):
-        for name in sorted(os.listdir(inc)):
-            if name.endswith(".h"):
-                texts.append(strip_comments(read(os.path.join(inc, name))))
+    for inc in inc_dirs(port):
+        if os.path.isdir(inc):
+            for name in sorted(os.listdir(inc)):
+                if name.endswith(".h"):
+                    texts.append(strip_comments(read(os.path.join(inc, name))))
     texts.append(strip_comments(read(path)))
     return collect_macros(texts)
 
@@ -320,7 +388,7 @@ def check_publication_order(port=PORT):
     """the order of the stores in the ring producers and consumers and around the software trigger, read from the source text (macros unexpanded: the names are the point)"""
     problems = []
     for fname in sorted(SIDE):
-        path = os.path.join(port, "src", fname)
+        path = src_path(port, fname)
         if not os.path.exists(path):
             continue
         text = strip_comments(read(path))
@@ -372,7 +440,7 @@ def check(port=PORT):
     nwrites = 0
     writers = {}
     for fname, side in sorted(SIDE.items()):
-        path = os.path.join(port, "src", fname)
+        path = src_path(port, fname)
         for field, line, fn, tag in writes_in(path, fields, side, typed, type_tag, port):
             nwrites += 1
             if field.startswith("<raw"):

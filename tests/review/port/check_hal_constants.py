@@ -59,7 +59,7 @@ def read(path):
 def check(port=PORT):
     problems = []
     hal = read(os.path.join(port, "include", "linp_hal.h"))
-    cpu = read(os.path.join(port, "src", "linp_cpu.c"))
+    cpu = read(os.path.join(os.path.dirname(port), "common", "engine", "src", "linp_cpu.c"))
     for name, (want, ref) in sorted(EXPECT.items()):
         m = re.search(r"#define\s+%s\s+(0x[0-9A-Fa-f]+|\d+)U?\b" % name, hal)
         if not m:

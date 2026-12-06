@@ -8,7 +8,7 @@
  * (SIF), and the CPU's hand-off interrupt. They sit on the bench's virtual bus through the hook of tests/bench/vbus_ext.h, so the bench's scenarios,
  * scripted nodes and faults run unchanged against the port's real engine.
  *
- * Written from the MC9S12XE reference manual (chapter 20 SCI, 17 PIT, 10 XGATE, 6 INT, 1 device overview) as DESIGN.md cites it; no vendor source.
+ * Written from the MC9S12XE reference manual (chapter 20 SCI, 17 PIT, 10 XGATE, 6 INT, 1 device overview) as DESIGN.md cites it.
  * What it models and what it does not is listed in tests/ports/s12x-xgate/README.md.
  *
  * Two checks run all the time (a violation prints a line and stops the run with status 3):
@@ -853,6 +853,40 @@ static void sci_on_pulse(void *ctx, vb_time_t t_end, vb_time_t len_ns)
 }
 
 static const vb_ext_ops_t sci_ops = { sci_on_break, sci_on_break_lost, sci_on_byte, sci_on_pulse };
+
+/* A dominant level that starts `after_us` from now and lasts `length_us`, seen by this SCI's receiver only (the bus model does not know of it: nothing else may drive the bus while it
+   lasts). The bus model delivers a pulse at its END; a UART reports a long one 10 bit times after its start, when the break detector fires (RM 20.4.5.3), and then nothing more however
+   long the level is held: the early report that the idle-window test (LP-11.9, `E`) needs and that a pulse delivered at its end cannot show. Shorter than 10 bit times: not modelled here. */
+static void sci_dominant_break(void *ctx, unsigned a, unsigned long long b)
+{
+    sci_t *s = (sci_t *)ctx;
+
+    (void)a;
+    (void)b;
+    if (((s->cr2 & LINP_CR2_RE) == 0U) || !baud_ok(s))
+    {
+        return;
+    }
+    if ((s->acr2 & LINP_ACR2_BKDFE) != 0U)
+    {
+        s->asr1 = (linp_u8)(s->asr1 | LINP_ASR1_BKDIF);
+    }
+    else
+    {
+        set_rx_byte(s, 0x00U, 0U, 1);
+    }
+    sci_changed();
+}
+
+void sim_inject_dominant(unsigned sci, unsigned long after_us, unsigned long length_us)
+{
+    unsigned long long bit = bit_ns();
+
+    if ((sci < NSCI) && scis[sci].used && ((unsigned long long)length_us * 1000ULL >= 10ULL * bit))
+    {
+        vb_ext_at(vb_now_ns() + (vb_time_t)after_us * 1000ULL + 10ULL * bit, sci_dominant_break, &scis[sci], 0U, 0ULL);
+    }
+}
 
 /* the transmitter */
 static void sci_tx_byte(sci_t *s, linp_u8 v)

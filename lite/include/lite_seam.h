@@ -4,7 +4,7 @@
  *
  * lite_seam.h - the seam between the lin-cp-lite core and a port (byte engine): operations DOWN (the port implements them), events and
  * ticks UP (the core implements them, the port calls them), and the critical-section pair (the port or the application supplies it).
- * Specified in spec/lite-core.md section 5; the vocabulary is that of ports/s12x-xgate/include/linp_shared.h (LINP_OP_*, LINP_EV_*), so
+ * Specified in spec/lite-core.md section 5; the vocabulary is that of ports/common/engine/include/linp_shared.h (LINP_OP_*, LINP_EV_*), so
  * that an engine needs a thin adapter and no change. Ours entirely (lite/DESIGN.md).
  *
  * RULES of the seam (the port's adapter and its tests rely on them):

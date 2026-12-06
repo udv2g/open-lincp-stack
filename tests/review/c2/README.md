@@ -13,13 +13,15 @@ frozen copy of the whole repository (`tests/review/c2/` inside it) does the same
 | File | What it does | Typical run time |
 |---|---|---|
 | `c2common.py`, `fuzzdriver.py` | helpers: run the CLI, classify (traceback, timeout, exit status, `file:line`, output written on error, non-determinism, C text rules, `clang -fsyntax-only`), de-duplicate failures by signature, delta-debug one input per signature | |
-| `fuzz_ldf.py` | grammar-aware LDF fuzzer (tokens dropped, duplicated, swapped; every number x ~60 forms x units; comments, line ends, BOM, NUL, invalid UTF-8, non-ASCII, huge numbers, nesting, scale cases up to 1 MB / 100k signals / 100k-character names) over `bus.ldf` and, when `LINTOOLS_APP_DIR` is set, the six `J3068*.ldf` there | 22,000 cases: 7 min with 5 jobs |
-| `fuzz_cfg.py` | TOML fuzzer: every key of `spec/config.md` x 160 typed values (also on both interfaces at once for the keys V-14 ties together), deletions, structural and textual mutations; every accepted case is compiled | 9,300 cases: 2 min |
-| `compile_matrix.py` | output audit: 28 configurations x gcc 15 / clang x -O0 -O2 -Os x sanitizers, `-std=c90 -pedantic -Wall -Wextra -Wconversion -Wshadow -Werror` on the generated files only (core headers as `-isystem`), core counted separately, link and run of an accessor exerciser | 2-3 min |
-| `int16_audit.py` | 16-bit `int` audit: `clang --target=msp430-none-elf -fsyntax-only` over every configuration, and an interpreter of the emitted helper functions and read macros with C90 rules for a 16-bit int / 32-bit long (with 8 mutants of the helper text as self-test) | 1 min |
-| `hygiene.py` | determinism (hash seed, locale, TZ, cwd, relative and symlinked paths, leaks of paths / user / host / time), output-directory states, half-written output, races, CLI usage, static scan for syntax newer than Python 3.11 | 6 min |
+| `fuzz_ldf.py` | grammar-aware LDF fuzzer (tokens dropped, duplicated, swapped; every number x ~60 forms x units; comments, line ends, BOM, NUL, invalid UTF-8, non-ASCII, huge numbers, nesting, scale cases up to 1 MB / 100k signals / 100k-character names) over `bus.ldf` and, when `LINTOOLS_APP_DIR` is set, the `*.ldf` files there | 22,000 cases and 12 large ones: 3 min with 5 jobs |
+| `fuzz_cfg.py` | TOML fuzzer: every key of `spec/config.md` x 160 typed values (also on both interfaces at once for the keys V-14 ties together), deletions, structural and textual mutations; every accepted case is compiled | 9,150 cases: 1 min with 5 jobs |
+| `compile_matrix.py` | output audit: 22 configurations (more when `LINTOOLS_APP_DIR` brings configurations) x gcc 15 / clang x -O0 -O2 -Os x sanitizers, `-std=c90 -pedantic -Wall -Wextra -Wconversion -Wshadow -Werror` on the generated files only (core headers as `-isystem`), core counted separately, link and run of an accessor exerciser | 1.5 min with 5 jobs |
+| `int16_audit.py` | 16-bit `int` audit: `clang --target=msp430-none-elf -fsyntax-only` over every configuration, and an interpreter of the emitted helper functions and read macros with C90 rules for a 16-bit int / 32-bit long (with 8 mutants of the helper text as self-test) | 15 s |
+| `hygiene.py` | determinism (hash seed, locale, TZ, cwd, relative and symlinked paths, leaks of paths / user / host / time), output-directory states, half-written output, races, CLI usage, static scan for syntax newer than Python 3.11 | 1 min |
 | `coverage_run.py` | line and branch coverage of `src/lingen` under `python3 -I -m unittest discover -s tests` with `sys.monitoring` (children `python -m lingen` included); does not modify the repository | 6 min |
 | `test_c2_gaps.py` | 23 tests for branches the suite never reaches; they pass today | 0.1 s |
+
+Run times, except that of `coverage_run.py`, were measured with the repository's fixtures only (no `LINTOOLS_APP_DIR`) on a machine with 10 cores.
 
 Re-run everything (from the repository root, with a scratch directory `W`):
 
@@ -46,6 +48,6 @@ Notes on method.
 * `C2_AVOID_UDIGITS=1` removes the non-ASCII decimal digits from the generators: one lexer crash (RV-C2-01) is hit by about 4 % of the cases and
   would otherwise mask what lies behind it.
 * A timeout seen in a parallel run is repeated alone before it is reported.
-* `LINTOOLS_APP_DIR` (optional): a directory of real-world LDFs (`J3068*.ldf`) and generator configurations (`lingen/*.toml`); the harnesses add them to the corpus. Without it they use the repository's fixtures only.
+* `LINTOOLS_APP_DIR` (optional): a directory of real-world LDFs (`*.ldf`) and generator configurations (`lingen/*.toml`); this repository ships neither. `fuzz_ldf.py` adds every `*.ldf` in it to its corpus; `fuzz_cfg.py`, `compile_matrix.py`, `int16_audit.py` and `hygiene.py` pair the `lingen/*.toml` files with the first LDF whose name ends in `LI0.ldf` (the race check of `hygiene.py` takes the first configuration only). Without the directory, or without such files, the harnesses use the repository's fixtures only.
 * The interpreter of `int16_audit.py` is a model of C90 integer rules written for this review; its self-test shows it flags 7 of 8 mutants of the
   helper text (the eighth is an equivalent mutant). It establishes nothing about code generation, only about the arithmetic of the emitted source.

@@ -17,7 +17,7 @@ import lc
 
 t = lc.lite()
 s5 = lc.section(t, "## 5.", "## 6.")
-cpu = lc.read("ports/s12x-xgate/src/linp_cpu.c")
+cpu = lc.read("ports/common/engine/src/linp_cpu.c")
 print("S12X CPU leg drains events posted before a tick first: %s" % ("comes first" in cpu))
 f = []
 if not lc.has(s5, r"(before|ahead of|first).{0,120}(timeout_tick|the tick)|(timeout_tick|the tick).{0,120}(after|behind).{0,60}event"):

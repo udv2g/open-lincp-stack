@@ -5,8 +5,9 @@ with plausible configurations, and print what it refuses or warns about.
 
     python3 -I tests/review/c1/real_ldfs.py [DIRECTORY-WITH-THE-LDFS]
 
-The directory is the argument or the environment variable LINTOOLS_APP_DIR (a directory holding J3068-1.ldf, J3068-1B.ldf, J3068-2-osb-LI0.ldf, J3068-2-osb-LI1.ldf,
-J3068_20kbpsVer11_3.ldf, J3068_20kbpsVer11_3B.ldf: whichever of them exist are used). Without it the script prints SKIP and exits 3. Nothing is written except to a temporary directory.
+The directory is the argument or the environment variable LINTOOLS_APP_DIR (a directory of real-world LDFs: every *.ldf in it is used; a file whose name ends in LI0.ldf and one
+whose name ends in LI1.ldf also make the one-LDF-per-interface cases). Without the directory the script prints SKIP and exits 3.
+The configurations use the node names EVSE_Master, VehicleAC_charger_slave and Cable_Slave; an LDF without them is reported as REFUSED. Nothing is written except to a temporary directory.
 """
 import glob
 import os
@@ -48,8 +49,7 @@ def inert(node, role, ldf=None):
 
 
 def cases(d):
-    L = {n: os.path.join(d, n) for n in ("J3068-1.ldf", "J3068-1B.ldf", "J3068-2-osb-LI0.ldf", "J3068-2-osb-LI1.ldf",
-                                         "J3068_20kbpsVer11_3.ldf", "J3068_20kbpsVer11_3B.ldf") if os.path.exists(os.path.join(d, n))}
+    L = {os.path.basename(p): p for p in sorted(glob.glob(os.path.join(d, "*.ldf")))}
     out = []
     for name, path in L.items():
         out.append((name, "commander, time base = declared 1 ms", [path], toml(cmd(0))))
@@ -64,13 +64,15 @@ def cases(d):
                     toml(cmd(0, "time_base_ms = 1.0833\n"), inert(M, "commander"), core='[core]\npatches = ["commander-no-idle-sleep"]\nprofile_checks = "warn"\n')))
         out.append((name, "mixed: commander LI0, responder LI1", [path], toml(cmd(0), rsp(EV, 1))))
         out.append((name, "mixed: responder LI0, commander LI1", [path], toml(rsp(EV, 0), cmd(1))))
-    if "J3068-2-osb-LI0.ldf" in L and "J3068-2-osb-LI1.ldf" in L:
-        a, b = os.path.basename(L["J3068-2-osb-LI0.ldf"]), os.path.basename(L["J3068-2-osb-LI1.ldf"])
-        out.append(("J3068-2-osb-LI0/LI1", "two commanders, one LDF per interface, 1.0833",
-                    [L["J3068-2-osb-LI0.ldf"], L["J3068-2-osb-LI1.ldf"]],
+    li0 = [n for n in L if n.endswith("LI0.ldf")]
+    li1 = [n for n in L if n.endswith("LI1.ldf")]
+    if li0 and li1:
+        a, b = li0[0], li1[0]
+        out.append(("LI0/LI1 pair", "two commanders, one LDF per interface, 1.0833",
+                    [L[a], L[b]],
                     toml(cmd(0, "time_base_ms = 1.0833\n", ldf=a), cmd(1, "time_base_ms = 1.0833\n", ldf=b))))
-        out.append(("J3068-2-osb-LI0/LI1", "two commanders, one LDF per interface, declared base",
-                    [L["J3068-2-osb-LI0.ldf"], L["J3068-2-osb-LI1.ldf"]], toml(cmd(0, ldf=a), cmd(1, ldf=b))))
+        out.append(("LI0/LI1 pair", "two commanders, one LDF per interface, declared base",
+                    [L[a], L[b]], toml(cmd(0, ldf=a), cmd(1, ldf=b))))
     return out
 
 

@@ -1,0 +1,704 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The facts of the S12X/XGATE port's own tables (the host models' and the shared engine's XGATE defaults, written from the MC9S12XE reference manual) that
+# tools/check_part_header.py compares with the part header a target build includes (mc9s12xet256.h of CodeWarrior for S12(X) 5.2, through the project's
+# derivative.h). `ours` is evaluated in the port's host configuration at the end of linp_cpu.c, where the engine's SCI bases are defined.
+# An XGATE channel number is the low byte of the vector's address over 2: 0x7F - the vector number.
+
+unit = "linp_cpu.c"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_BDH"
+header = "SCI0BDH"
+rm = "SCIBDH"
+offset = 0
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_BDL"
+header = "SCI0BDL"
+rm = "SCIBDL"
+offset = 1
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_CR1"
+header = "SCI0CR1"
+rm = "SCICR1"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_ASR1"
+header = "SCI0ASR1"
+rm = "SCIASR1"
+offset = 0
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_ACR1"
+header = "SCI0ACR1"
+rm = "SCIACR1"
+offset = 1
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_ACR2"
+header = "SCI0ACR2"
+rm = "SCIACR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_CR2"
+header = "SCI0CR2"
+rm = "SCICR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_SR1"
+header = "SCI0SR1"
+rm = "SCISR1"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_SR2"
+header = "SCI0SR2"
+rm = "SCISR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_DRH"
+header = "SCI0DRH"
+rm = "SCIDRH"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(0U) + LINP_SCI_DRL"
+header = "SCI0DRL"
+rm = "SCIDRL"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_BDH"
+header = "SCI1BDH"
+rm = "SCIBDH"
+offset = 0
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_BDL"
+header = "SCI1BDL"
+rm = "SCIBDL"
+offset = 1
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_CR1"
+header = "SCI1CR1"
+rm = "SCICR1"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_ASR1"
+header = "SCI1ASR1"
+rm = "SCIASR1"
+offset = 0
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_ACR1"
+header = "SCI1ACR1"
+rm = "SCIACR1"
+offset = 1
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_ACR2"
+header = "SCI1ACR2"
+rm = "SCIACR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_CR2"
+header = "SCI1CR2"
+rm = "SCICR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_SR1"
+header = "SCI1SR1"
+rm = "SCISR1"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_SR2"
+header = "SCI1SR2"
+rm = "SCISR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_DRH"
+header = "SCI1DRH"
+rm = "SCIDRH"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(1U) + LINP_SCI_DRL"
+header = "SCI1DRL"
+rm = "SCIDRL"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_BDH"
+header = "SCI2BDH"
+rm = "SCIBDH"
+offset = 0
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_BDL"
+header = "SCI2BDL"
+rm = "SCIBDL"
+offset = 1
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_CR1"
+header = "SCI2CR1"
+rm = "SCICR1"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_ASR1"
+header = "SCI2ASR1"
+rm = "SCIASR1"
+offset = 0
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_ACR1"
+header = "SCI2ACR1"
+rm = "SCIACR1"
+offset = 1
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_ACR2"
+header = "SCI2ACR2"
+rm = "SCIACR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_CR2"
+header = "SCI2CR2"
+rm = "SCICR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_SR1"
+header = "SCI2SR1"
+rm = "SCISR1"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_SR2"
+header = "SCI2SR2"
+rm = "SCISR2"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_DRH"
+header = "SCI2DRH"
+rm = "SCIDRH"
+
+[[fact]]
+kind = "address"
+ours = "LINP_SCI_BASE_OF(2U) + LINP_SCI_DRL"
+header = "SCI2DRL"
+rm = "SCIDRL"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TIE"
+header = "SCI0CR2_TIE_MASK"
+rm = "SCICR2 TIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TIE"
+header = "SCI1CR2_TIE_MASK"
+rm = "SCICR2 TIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TIE"
+header = "SCI2CR2_TIE_MASK"
+rm = "SCICR2 TIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TCIE"
+header = "SCI0CR2_TCIE_MASK"
+rm = "SCICR2 TCIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TCIE"
+header = "SCI1CR2_TCIE_MASK"
+rm = "SCICR2 TCIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TCIE"
+header = "SCI2CR2_TCIE_MASK"
+rm = "SCICR2 TCIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RIE"
+header = "SCI0CR2_RIE_MASK"
+rm = "SCICR2 RIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RIE"
+header = "SCI1CR2_RIE_MASK"
+rm = "SCICR2 RIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RIE"
+header = "SCI2CR2_RIE_MASK"
+rm = "SCICR2 RIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_ILIE"
+header = "SCI0CR2_ILIE_MASK"
+rm = "SCICR2 ILIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_ILIE"
+header = "SCI1CR2_ILIE_MASK"
+rm = "SCICR2 ILIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_ILIE"
+header = "SCI2CR2_ILIE_MASK"
+rm = "SCICR2 ILIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TE"
+header = "SCI0CR2_TE_MASK"
+rm = "SCICR2 TE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TE"
+header = "SCI1CR2_TE_MASK"
+rm = "SCICR2 TE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_TE"
+header = "SCI2CR2_TE_MASK"
+rm = "SCICR2 TE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RE"
+header = "SCI0CR2_RE_MASK"
+rm = "SCICR2 RE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RE"
+header = "SCI1CR2_RE_MASK"
+rm = "SCICR2 RE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RE"
+header = "SCI2CR2_RE_MASK"
+rm = "SCICR2 RE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RWU"
+header = "SCI0CR2_RWU_MASK"
+rm = "SCICR2 RWU"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RWU"
+header = "SCI1CR2_RWU_MASK"
+rm = "SCICR2 RWU"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_RWU"
+header = "SCI2CR2_RWU_MASK"
+rm = "SCICR2 RWU"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_SBK"
+header = "SCI0CR2_SBK_MASK"
+rm = "SCICR2 SBK"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_SBK"
+header = "SCI1CR2_SBK_MASK"
+rm = "SCICR2 SBK"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CR2_SBK"
+header = "SCI2CR2_SBK_MASK"
+rm = "SCICR2 SBK"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_TDRE"
+header = "SCI0SR1_TDRE_MASK"
+rm = "SCISR1 TDRE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_TDRE"
+header = "SCI1SR1_TDRE_MASK"
+rm = "SCISR1 TDRE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_TDRE"
+header = "SCI2SR1_TDRE_MASK"
+rm = "SCISR1 TDRE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_TC"
+header = "SCI0SR1_TC_MASK"
+rm = "SCISR1 TC"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_TC"
+header = "SCI1SR1_TC_MASK"
+rm = "SCISR1 TC"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_TC"
+header = "SCI2SR1_TC_MASK"
+rm = "SCISR1 TC"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_RDRF"
+header = "SCI0SR1_RDRF_MASK"
+rm = "SCISR1 RDRF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_RDRF"
+header = "SCI1SR1_RDRF_MASK"
+rm = "SCISR1 RDRF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_RDRF"
+header = "SCI2SR1_RDRF_MASK"
+rm = "SCISR1 RDRF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_IDLE"
+header = "SCI0SR1_IDLE_MASK"
+rm = "SCISR1 IDLE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_IDLE"
+header = "SCI1SR1_IDLE_MASK"
+rm = "SCISR1 IDLE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_IDLE"
+header = "SCI2SR1_IDLE_MASK"
+rm = "SCISR1 IDLE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_OR"
+header = "SCI0SR1_OR_MASK"
+rm = "SCISR1 OR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_OR"
+header = "SCI1SR1_OR_MASK"
+rm = "SCISR1 OR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_OR"
+header = "SCI2SR1_OR_MASK"
+rm = "SCISR1 OR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_NF"
+header = "SCI0SR1_NF_MASK"
+rm = "SCISR1 NF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_NF"
+header = "SCI1SR1_NF_MASK"
+rm = "SCISR1 NF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_NF"
+header = "SCI2SR1_NF_MASK"
+rm = "SCISR1 NF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_FE"
+header = "SCI0SR1_FE_MASK"
+rm = "SCISR1 FE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_FE"
+header = "SCI1SR1_FE_MASK"
+rm = "SCISR1 FE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_FE"
+header = "SCI2SR1_FE_MASK"
+rm = "SCISR1 FE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_PF"
+header = "SCI0SR1_PF_MASK"
+rm = "SCISR1 PF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_PF"
+header = "SCI1SR1_PF_MASK"
+rm = "SCISR1 PF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR1_PF"
+header = "SCI2SR1_PF_MASK"
+rm = "SCISR1 PF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR2_AMAP"
+header = "SCI0SR2_AMAP_MASK"
+rm = "SCISR2 AMAP"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR2_AMAP"
+header = "SCI1SR2_AMAP_MASK"
+rm = "SCISR2 AMAP"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR2_AMAP"
+header = "SCI2SR2_AMAP_MASK"
+rm = "SCISR2 AMAP"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR2_BRK13"
+header = "SCI0SR2_BRK13_MASK"
+rm = "SCISR2 BRK13"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR2_BRK13"
+header = "SCI1SR2_BRK13_MASK"
+rm = "SCISR2 BRK13"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_SR2_BRK13"
+header = "SCI2SR2_BRK13_MASK"
+rm = "SCISR2 BRK13"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_RXEDGIF"
+header = "SCI0ASR1_RXEDGIF_MASK"
+rm = "SCIASR1 RXEDGIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_RXEDGIF"
+header = "SCI1ASR1_RXEDGIF_MASK"
+rm = "SCIASR1 RXEDGIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_RXEDGIF"
+header = "SCI2ASR1_RXEDGIF_MASK"
+rm = "SCIASR1 RXEDGIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BERRV"
+header = "SCI0ASR1_BERRV_MASK"
+rm = "SCIASR1 BERRV"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BERRV"
+header = "SCI1ASR1_BERRV_MASK"
+rm = "SCIASR1 BERRV"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BERRV"
+header = "SCI2ASR1_BERRV_MASK"
+rm = "SCIASR1 BERRV"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BERRIF"
+header = "SCI0ASR1_BERRIF_MASK"
+rm = "SCIASR1 BERRIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BERRIF"
+header = "SCI1ASR1_BERRIF_MASK"
+rm = "SCIASR1 BERRIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BERRIF"
+header = "SCI2ASR1_BERRIF_MASK"
+rm = "SCIASR1 BERRIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BKDIF"
+header = "SCI0ASR1_BKDIF_MASK"
+rm = "SCIASR1 BKDIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BKDIF"
+header = "SCI1ASR1_BKDIF_MASK"
+rm = "SCIASR1 BKDIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ASR1_BKDIF"
+header = "SCI2ASR1_BKDIF_MASK"
+rm = "SCIASR1 BKDIF"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR1_BERRIE"
+header = "SCI0ACR1_BERRIE_MASK"
+rm = "SCIACR1 BERRIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR1_BERRIE"
+header = "SCI1ACR1_BERRIE_MASK"
+rm = "SCIACR1 BERRIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR1_BERRIE"
+header = "SCI2ACR1_BERRIE_MASK"
+rm = "SCIACR1 BERRIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR1_BKDIE"
+header = "SCI0ACR1_BKDIE_MASK"
+rm = "SCIACR1 BKDIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR1_BKDIE"
+header = "SCI1ACR1_BKDIE_MASK"
+rm = "SCIACR1 BKDIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR1_BKDIE"
+header = "SCI2ACR1_BKDIE_MASK"
+rm = "SCIACR1 BKDIE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR2_BKDFE"
+header = "SCI0ACR2_BKDFE_MASK"
+rm = "SCIACR2 BKDFE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR2_BKDFE"
+header = "SCI1ACR2_BKDFE_MASK"
+rm = "SCIACR2 BKDFE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_ACR2_BKDFE"
+header = "SCI2ACR2_BKDFE_MASK"
+rm = "SCIACR2 BKDFE"
+
+[[fact]]
+kind = "vector"
+ours = "LINP_CH_SCI0"
+header = "Vsci0"
+rm = "SCI0"
+transform = "0x7F - n"
+
+[[fact]]
+kind = "vector"
+ours = "LINP_CH_SCI1"
+header = "Vsci1"
+rm = "SCI1"
+transform = "0x7F - n"
+
+[[fact]]
+kind = "vector"
+ours = "LINP_CH_SCI2"
+header = "Vsci2"
+rm = "SCI2"
+transform = "0x7F - n"
+
+[[fact]]
+kind = "vector"
+ours = "LINP_CH_PIT0"
+header = "Vpit0"
+rm = "PIT channel 0"
+transform = "0x7F - n"
+
+[[fact]]
+kind = "vector"
+ours = "LINP_CH_SWT0"
+header = "Vxst0"
+rm = "XGATE software trigger 0"
+transform = "0x7F - n"

@@ -4,9 +4,28 @@
 # tests/results/: the record a port validation leaves
 
 A port is *validated* when a run of the checks in `docs/BENCH.md` and `docs/PORT-AND-TEST-LADDER.md` on a named target has a record here. This directory holds this
-format and the records that follow it: `s12x-xgate/2026-10-20-xet256/` (the hour-long soak and the sleep and wake cycles of the XGATE port on an XET256; it also
-holds `decode_capture.py`, a small decoder of a passive LIN capture written from LIN 2.2A, which a record of another port may reuse). A statement in a port's `README.md` that the port works on a part, a board or in a simulator needs such a record, and a
-record of a failing run is kept like any other.
+format and the records that follow it. A statement in a port's `README.md` that the port works on a part, a board or in a simulator needs such a record, and a
+record of a failing run is kept like any other. What a record does not publish (a bench application, flash logs, captures that name the lab's set-up) it
+lists under "What is not published" or in its rows.
+
+The records, by port:
+
+| folder | what it records |
+|---|---|
+| `s12x-xgate/2026-10-20-xet256/` | the hour-long soak and the sleep and wake cycles of the XGATE port on an XET256; it also holds `decode_capture.py`, a small decoder of a passive LIN capture written from LIN 2.2A, which a record of another port may reuse |
+| `lpc55-flexcomm/2026-11-10-lpc5536-arm-none-eabi-gcc-14.2/` | the build of the LPC5536 port for the target |
+| `lpc55-flexcomm/2026-11-10-lpc5536-commander/` | the first run of the LPC5536 port on a part, as a commander against an S12X responder |
+| `lpc55-flexcomm/2026-11-10-lpc5536-responder/` | the LPC5536 port on a part as a responder under an S12X master |
+| `lpc55-flexcomm/2026-11-22-lpc5536-arm-none-eabi-gcc-14.2/` | the target build again, with the files it used listed in `sources.sha256` |
+| `lpc55-flexcomm/2026-11-23-lpc5536-commander-soak/` | a 10-minute commander soak with the board's break, delimiter and bit time measured on the wire |
+| `lpc55-flexcomm/2026-11-30-lpc5536-arm-none-eabi-gcc-14.2/` | the target build on the part header, on the repository's stand-in and on the SDK's header |
+| `s08pa-sci/2026-12-01-mc9s08pa32-class-responder/` | the S08PA port on a PA32-class part as a LIN-CP responder |
+| `s08pa-sci/2026-12-02-host-model/` | the S08PA port's suite on the host model of the MC9S08PA16 |
+| `s08pa-sci/2026-12-02-mc9s08pa16-cw63/` | the S08PA port's target build for the MC9S08PA16 |
+| `s12-sci/2026-12-02-mc9s12g96-cw52-lite/` | the S12 SCI port's lite build for the MC9S12G96 |
+| `s12-sci/2026-12-04-host-model/` | the S12 SCI port's suites (the open-core build and the lite build) on the host models |
+| `s12-sci/2026-12-04-mc9s12g96-cw52-lite/` | the lite build for the MC9S12G96 again, after the break-length option |
+| `s12-sci/2026-12-04-mc9s12g96-cw52-lite-2/` | the second lite build of that day, after a change of the shared lite adapter |
 
 ## Where and how it is named
 

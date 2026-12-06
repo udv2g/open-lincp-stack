@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
-"""Host tests of the CPU-engine S12 port (ports/s12-sci/): the bench's scenarios (tests/bench/) run against the byte engine and CPU side of ports/s12x-xgate/ called from the
+"""Host tests of the CPU-engine S12 port (ports/s12-sci/): the bench's scenarios (tests/bench/) run against the byte engine and CPU side of ports/common/engine/ called from the
 port's CPU interrupts, over the register-level models of the S12SCIV5, the interrupt module and the tick timer of EACH PART the port builds for (the MC9S12XET256 and the MC9S12G96:
 tests/ports/s12-sci/sim/); sweeps; sanitizer builds. The port's own scenarios are in sci_port_own.py (c/port_bench_sci.c), the static checks in sci_port_checks.py."""
 import os
+import re
 import sys
 import unittest
 
@@ -38,8 +39,16 @@ LATENCIES = (("isr 25 us", {"LINP_SIM_XG_LAT_NS": "25000", "LINP_SIM_CPU_LAT_NS"
              ("isr 100 us", {"LINP_SIM_XG_LAT_NS": "100000", "LINP_SIM_CPU_LAT_NS": "0"}))
 
 
+# scenarios that pin the times of the standard's 13-bit break (bench_pair.c: the wake-up at the break's start plus 14 bit times, a 13-bit break and its delimiter):
+# with a longer break (LINP_BREAK_BITS 14) each is one bit later by construction, so the classes with the break option leave them out
+BREAK13_EXACT = {
+    "wake_by_break": "pins the wake-up at the end of a 13-bit break and its delimiter",
+    "commander_header_from_sleep": "pins the wake-up at the break's start plus 14 bit times (a 13-bit break and its delimiter)",
+}
+
+
 def list_scenarios(exe):
-    rows = [l.split() for l in run([exe, "list"]).stdout.splitlines() if l.strip()]
+    rows = [l.split() for l in run([exe, "list"]).stdout.splitlines() if l.strip() and not l.startswith("sim sci ")]
     assert rows
     return rows
 
@@ -55,18 +64,29 @@ class SciBenchPair(unittest.TestCase):
     defines = ()
     port_defines = ()
     full = True            # run every scenario; False: only the sweeps of the subclass
+    break_bits = 13        # the build's LINP_BREAK_BITS (13: the default, not named); the bus delivers breaks of this length (VB_BREAK_BITS)
 
     def exe(self, d):
         cc = compilers()[0]
         extra = (sanitizer_flags(cc) if self.sanitize else []) + self.cflags
         if self.sanitize and not sanitizer_flags(cc):
             self.skipTest("no sanitizers")
-        return sci_build.build(cc, d, self.toml, self.source, extra, ldf=self.ldf, defines=self.defines, port_defines=self.port_defines, part=self.part)
+        pdefs = tuple(self.port_defines) + (("LINP_BREAK_BITS=%d" % self.break_bits,) if self.break_bits != 13 else ())
+        return sci_build.build(cc, d, self.toml, self.source, extra, ldf=self.ldf, defines=self.defines, port_defines=pdefs, part=self.part)
 
     def env(self, **kw):
-        e = dict(os.environ, ASAN_OPTIONS="detect_leaks=0")
+        e = dict(os.environ, ASAN_OPTIONS="detect_leaks=0", LINP_SIM_BREAK_REPORT="1")
+        if self.break_bits != 13:
+            e["VB_BREAK_BITS"] = str(self.break_bits)
         e.update(kw)
         return e
+
+    def check_breaks(self, out, what):
+        """the break option: every break an SCI of the port sent has the build's length, and no byte went out as a 9-bit frame (the register model's exit report)"""
+        for sci, b13, b14, other, nine in re.findall(r"sim sci (\d+): breaks 13 (\d+) 14 (\d+) other (\d+), 9-bit bytes (\d+)", out):
+            wrong = int(b14 if self.break_bits == 13 else b13) + int(other)
+            self.assertEqual(wrong, 0, "%s: SCI %s sent breaks of another length than %d bits (13: %s, 14: %s, other: %s)" % (what, sci, self.break_bits, b13, b14, other))
+            self.assertEqual(int(nine), 0, "%s: SCI %s sent %s bytes as 9-bit frames" % (what, sci, nine))
 
     def check_run(self, name, flags, mode, extra_env=None):
         env = self.env(VB_FIRST_HEADER=mode)
@@ -76,6 +96,7 @@ class SciBenchPair(unittest.TestCase):
         out = r.stdout + r.stderr
         self.assertNotIn("runtime error", out)
         self.assertNotIn("SIM VIOLATION", out)
+        self.check_breaks(out, name)
         if "xfail" in flags:
             self.assertNotEqual(r.returncode, 0, "%s now passes: remove its xfail flag\n%s" % (name, out))
         else:
@@ -90,7 +111,7 @@ class SciBenchPair(unittest.TestCase):
             for name, *flags in list_scenarios(self.last_exe):
                 if "args" in flags:
                     continue
-                if name in NOT_ON_A_PORT:
+                if name in NOT_ON_A_PORT or (self.break_bits != 13 and name in BREAK13_EXACT):
                     continue
                 for mode in FIRST_HEADER_MODES:
                     with self.subTest(scenario=name, first_header=mode):
@@ -104,7 +125,7 @@ class SciBenchPair(unittest.TestCase):
             self.last_exe = self.exe(d)
             for label, lat in LATENCIES:
                 for name, *flags in list_scenarios(self.last_exe):
-                    if ("args" in flags) or (name in NOT_ON_A_PORT) or (name in EXACT_TIME) or ("two_publishers" in name):
+                    if ("args" in flags) or (name in NOT_ON_A_PORT) or (name in EXACT_TIME) or ("two_publishers" in name) or (self.break_bits != 13 and name in BREAK13_EXACT):
                         continue
                     with self.subTest(latency=label, scenario=name):
                         self.check_run(name, flags, "lost", lat)
@@ -119,6 +140,7 @@ class SciBenchPair(unittest.TestCase):
                         env.update(extra_env or {})
                         r = run([exe, scenario] + [str(p) for p in params], env=env)
                         self.assertEqual(r.returncode, 0, "%s %s (first header %s)\n%s%s" % (scenario, params, mode, r.stdout, r.stderr))
+                        self.check_breaks(r.stdout, "%s %s" % (scenario, params))
 
     def has_scenario(self, name):
         if name not in read(os.path.join(sci_build.BENCH, self.source)):
@@ -332,5 +354,24 @@ class SciBenchPairG96SmallRingsNoTrace(SciBenchPairG96):
     port_defines = SMALL_RINGS + ("LINP_TRACE_DEPTH=0U",)
 
 
+# ---- the break option (LINP_BREAK_BITS 14: BRK13 and the 9-bit frame for the break only, ports/common/hal/linp_sci_v5.h), on the bus with 14-bit breaks ----
+@unittest.skipUnless(compilers(), "no C compiler found")
+class SciBenchPairG96Break14(SciBenchPairG96):
+    break_bits = 14
+
+
+@unittest.skipUnless(compilers(), "no C compiler found")
+@_quick
+class SciBenchDualCommanderG96Break14(SciBenchDualCommanderG96):
+    break_bits = 14
+
+
+@unittest.skipUnless(compilers(), "no C compiler found")
+@_quick
+class SciBenchPairXet256Break14(SciBenchPair):
+    break_bits = 14
+
+
 if __name__ == "__main__":
     unittest.main()
+

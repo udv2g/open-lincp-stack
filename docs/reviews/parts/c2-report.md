@@ -3,19 +3,21 @@
 
 # Review part C2: robustness, output quality and code quality of `src/lingen`
 
+> **Status.** Review report from October 2026, written against the repository as it stood then. Every defect in it is tracked in [`../DEFECTS.md`](../DEFECTS.md), where its status is measured by running its reproducer; all rows from this report are FIXED there. Line numbers, counts and 'present' or 'exits 1' statements below describe the reviewed tree, not today's sources.
+
 This part covers robustness (LDF fuzzing and configuration fuzzing), output quality (a compile matrix and a 16-bit `int` audit), determinism and hygiene, and a code review with coverage measurement of the generator in `src/lingen`.
 Harnesses: `tests/review/c2/` (README there). Reproducers: `tests/review/repro_RV-C2-01.py` .. `-10.py`.
 
 ## 0. Version the results refer to
 
-* All fuzz counts, the compile matrix, the 16-bit audit, the hygiene runs and the coverage measurement below ran from a frozen copy of the sources taken at one point in time (the
-  harness is run from inside the copy, so fixtures, stubs and core come from it too). Every reproducer exits 1 on that copy; line numbers below are those of `src/lingen` in it.
+* All fuzz counts, the compile matrix, the 16-bit audit, the hygiene runs and the coverage measurement below ran from the reviewed tree (the
+  harness is run from inside it, so fixtures, stubs and core come from it too). At the time of review every reproducer exited 1; line numbers below are those of `src/lingen` in that tree.
 * The command line `PYTHONPATH=src python3 -I -m lingen` cannot work: `-I` ignores `PYTHONPATH`
   ("No module named lingen"). `docs/GENERATOR.md` says `python3 -m lingen` with `src/` on the path; the harnesses use that.
 
 ## 1. Defects
 
-Reproducers print what they saw and exit 1 while the defect is present.
+Reproducers print what they saw and exit 1 while the defect is present (at the time of review all did).
 Defects of C1 that these fuzzers hit independently are listed in 1.2 (no second reproducer written).
 
 ### 1.1 New (C2 numbering)
@@ -29,7 +31,7 @@ Defects of C1 that these fuzzers hit independently are listed in 1.2 (no second 
 | RV-C2-01 | MINOR | generator | `ldf = "a\u0000b"` (no `--ldf` given) ends in a traceback (`ValueError: embedded null byte`) | `generate.py:74-78` catches `OSError` only (76). Same family as RV-C1-02/-03 | `repro_RV-C2-01.py` |
 | RV-C2-02 | MINOR | generator | Output is written file by file with no staging: a failure half-way leaves a mixed generation (or three files of a failed run); a reader polling during a run sees empty or truncated files | `generate.py:89-93` (`open(...,"w")` in a loop). Old `lin_cfg.c` + new `lin_cfg.h` after a failed run (exit 1, traceback). A polling reader saw an empty or truncated file 6 times and invalid JSON once in 19,440 polls of 25 runs. Expected: write to a temporary name and rename, or remove on failure (the banner digest exists so files of one generation can be matched, but nothing checks it). MAJOR if a build ignores the generator's exit status | `repro_RV-C2-02.py` |
 | RV-C2-03 | MINOR | generator | TOML that makes tomllib raise `RecursionError` (nested array) or `ValueError` (integer of more than 4300 digits) ends in a traceback | `config.py:125` catches only `TOMLDecodeError` around the `tomllib.loads` of 124. Found by the configuration fuzzer (90 and 91 cases); minimised `patches=[[[...` (501 bytes) and `patches=9999...9` (4,309 bytes) | `repro_RV-C2-03.py` |
-| RV-C2-04 | MINOR | generator | Generation time is quadratic in the number of warnings (`Design.warn` tests list membership) | 50,000 signals no frame uses: 18.2 s (limit: 20 s); 100,000 signals (2.8 MB): 70.3 s (measured under load). `model.py:425-430` | `repro_RV-C2-04.py` |
+| RV-C2-04 | MINOR | generator | Generation time is quadratic in the number of warnings (`Design.warn` tests list membership) | 50,000 signals no frame uses: 18.2 s (limit: 20 s); 100,000 signals (2.8 MB): 70.3 s. `model.py:425-430` | `repro_RV-C2-04.py` |
 | RV-C2-09 | MINOR | generator | Generated `lin_cfg.c` draws `-Wconversion` warnings | clang `-Wsign-conversion` (part of `-Wconversion`) at `part = (l_u8)((value << shift) & 0xFFU)` in **all 28 configurations at -O0/-O2/-Os**; GCC 15 reports the same lines plus `int` to `l_u8` at `mbits = (rem >= 8U) ? ...` only with `-fsanitize`. The expressions are right at 16-bit int (promotion to `unsigned int`; checked with clang `--target=msp430`, section 2.4). `emit_core.py:348, 359, 361`. LP-12.2: "no warnings from our own files" | `repro_RV-C2-09.py` |
 | RV-C2-10 | MINOR | generator | GCC `-O2`/`-Os` `-Warray-bounds` in designs with a 1- or 2-byte frame buffer | `lin_cfg_raw_rd` reads `[buf_offset + 1U]`/`+ 2U` of a 1-byte buffer: zero frames or signals (2 configurations), one 1-byte frame per interface (1); dead code there but emitted always (`emit_core.py:294, 299`). `-O0` is clean | `repro_RV-C2-10.py` |
 
@@ -45,15 +47,13 @@ Defects of C1 that these fuzzers hit independently are listed in 1.2 (no second 
 
 ### 1.3 Observations that are not defects (no reproducer)
 
-* **Identifier length.** The generated `lin_app_names.h` of the real-world configurations has 188 macro names of more than 31 characters (longest
-  `l_u8_rd_LI0_EvSelectedVersion_EvPresentCurrents`, 47) and **20 groups of distinct macro names identical in their first 31 characters**, e.g.
-  `l_u8_rd_LI0_EvRequestedCurrentL1/L2/L3`, `l_u8_rd_LI0_SeSelectedVersion_{SeInfoList,SeMaxCurrents,...}`. External names reach 32 characters
-  (`lin_cfg_wr_LI0_EvSelectedVersion`), static ones 33 (`s_lin_sch_LI1_GOTO_SLEEP_SCHEDULE`); with long LDF names there is no limit (135-character macro names, 73-character
+* **Identifier length.** The generated `lin_app_names.h` of the real-world configurations (not published) has many macro names of more than 31 characters and groups of distinct macro names identical in their first 31 characters.
+  External names reach 32 characters there, static ones 33 (`s_lin_sch_LI1_GOTO_SLEEP_SCHEDULE`); with long LDF names there is no limit (135-character macro names, 73-character
   externals in the `long_names` configuration; 500,020-character identifiers went through the fuzzer and generated C). C90 guarantees 6 significant characters for
   externals and 31 for internal names and macros; gcc and clang have no limit, CodeWarrior's limit is not known. The names are the application's own
   (`spec/interface-names.md`), so this is not a defect. The generator neither checks nor warns.
 * **Handle 255 for inert interfaces cannot collide with a frame handle**: the largest design has 60 frame ids + the go-to-sleep entry per interface = 122
-  entries, 976 buffer bytes. Consequently V-15's frame-entry check (`model.py:732-733`) and buffer check (`740-741`) are unreachable. Schedules can reach 254 (error at 255), so the schedule id 255 of an inert interface never equals a real one.
+  entries, 960 buffer bytes (60 frames of 8 bytes on each of two interfaces; the buffer check sums frame lengths only, so the go-to-sleep entries add none). Consequently V-15's frame-entry check (`model.py:732-733`) and buffer check (`740-741`) are unreachable. Schedules can reach 254 (error at 255), so the schedule id 255 of an inert interface never equals a real one.
 * **No `//`, tab, CR, NUL, non-ASCII byte, `inline`, trailing comma before `}`, designated initialiser or zero-length array declaration in any generated file** (28 configurations
   scanned; every accepted fuzz case scanned too). `#pragma` forms: `#pragma DATA_SEG|CONST_SEG NAME`, `... DEFAULT`, `#pragma MESSAGE DISABLE C4200`. Largest line 302 characters (`sixty_frames`).
 * Unsuffixed decimal literals exist, contrary to the sentence "every numeric macro and literal has a U/UL suffix" in `docs/GENERATOR.md`: array subscripts (largest seen 514), shift counts
@@ -63,7 +63,7 @@ Defects of C1 that these fuzzers hit independently are listed in 1.2 (no second 
 
 ### 2.1 LDF fuzzing
 
-`tests/review/c2/fuzz_ldf.py`. Corpus: `tests/fixtures/bus.ldf` and six real-world LDF files (two with CRLF and one with UTF-8 text). Mutators: every token dropped, duplicated, swapped with the next; **every number
+`tests/review/c2/fuzz_ldf.py`. Corpus: `tests/fixtures/bus.ldf` and, when the harness is pointed at them, a set of real-world LDF files (not published; otherwise public fixtures only). Mutators: every token dropped, duplicated, swapped with the next; **every number
 token of `bus.ldf` x about 60 forms** (hex, `0X`, decimal, `5.0`, `5.`, `5e0`, `+5`, `-5`, `05`, long fractions, 1e400, 2^80, 0x of 38 and 40 digits, 41- and 5000-digit
 decimals, `-0`, `1_000`, `0b101`, `NaN`, `inf`, ... ) **x units** (`ms`, `MS`, `Ms`, `msec`, `s`, `us`, `µs`, `kbps`, none, glued, doubled);
 comments (`//` and `/* */` at odd places, inside a number, unterminated, nested, `/*/`), CRLF / lone CR / LF-CR / mixed line ends, UTF-8 BOM (front, middle), tabs, form feed, vertical tab, NUL, U+00A0,
@@ -75,10 +75,10 @@ exit status 0/1, a `file:line:` diagnostic naming the LDF or the configuration w
 `clang -fsyntax-only` on every 7th (A) or 5th (B) accepted case. **Every failing case (up to 25 per signature) and every 11th case was repeated through the real subprocess command line
 (`python3 -m lingen`); the two agreed in all of them.**
 
-| Campaign | Seed | Cases | Accepted / rejected | Through the CLI as well | Wall time |
-|---|---|---|---|---|---|
-| A: 8,893 sweep cases + 13,107 random + 12 large | `20261017` | **22,012** | 7,804 / 14,208 | 2,022 repeats (all agree) + the 12 large run only as CLI | 400.5 s |
-| B: random only, non-ASCII digits removed from the generators (indices 8,893..23,999) | `B20261017` | **15,107** | 4,569 / 10,538 | 1,373 repeats (all agree) | 453.1 s |
+| Campaign | Seed | Cases | Accepted / rejected | Through the CLI as well |
+|---|---|---|---|---|
+| A: 8,893 sweep cases + 13,107 random + 12 large | `20261017` | **22,012** | 7,804 / 14,208 | 2,022 repeats (all agree) + the 12 large run only as CLI |
+| B: random only, non-ASCII digits removed from the generators (indices 8,893..23,999) | `B20261017` | **15,107** | 4,569 / 10,538 | 1,373 repeats (all agree) |
 
 Total **37,119 LDF cases**, plus the configuration campaign below. Failures, classified by minimised input (delta debugging, lines, then tokens, then characters):
 
@@ -88,15 +88,15 @@ Total **37,119 LDF cases**, plus the configuration campaign below. Failures, cla
 | TIMEOUT, BAD_EXIT, NO_LOCATION, WRONG_FILE_NAME, LINE_BEYOND_EOF, WROTE_ON_ERROR, NONDETERMINISTIC, BAD_OUTPUT_TEXT, COMPILE_ERROR | **0** | | |
 
 Timing of the large cases (CLI, alone): 50,000 unmapped signals (1.09 MB) **18.2 s** (RV-C2-04); the other eleven under 1 s (100,000-element byte-array initialiser, 20,000 schedules, 50,000 slaves,
-50,000 `Diagnostic_signals` entries, 100,000-character frame name, 37 MB file ...); nothing hung. 100,000 unmapped signals, run separately: 70.3 s. Deeply nested braces (100,000 in an ignored
+50,000 `Diagnostic_signals` entries, 100,000-character frame name, 37 MB file ...); nothing hung. 100,000 unmapped signals: 70.3 s. Deeply nested braces (100,000 in an ignored
 section) are handled without recursion. Same input gave the same result in every repeat.
 
 ### 2.2 Configuration fuzzing
 
-`tests/review/c2/fuzz_cfg.py`, seed `20261017`, **9,311 cases** (610 accepted / 8,701 rejected; 130.8 s; 894 repeated through the CLI, all agree): every key of `spec/config.md` section 1 in a "full" commander+responder base and an inert base x a
+`tests/review/c2/fuzz_cfg.py`, seed `20261017`, **9,311 cases** (610 accepted / 8,701 rejected; 894 repeated through the CLI, all agree): every key of `spec/config.md` section 1 in a "full" commander+responder base and an inert base x a
 pool of 160 values (wrong types for every key, 0, 1, -1, 254..256, 4000/10000/10001, 65535/65536, 2^31, 2^32, 2^63, 2^64, 10^30, 4,301-digit integers, floats 1e-9, 1e9, 1e300, `nan`, `inf`, `-0.0`, 1.0833, booleans, dates, hex/octal/binary
 integers, empty and 100,000-character strings, strings with quotes, newlines, `*/`, `/*`, backslashes, NUL, U+2028, non-ASCII, arrays nested 2,000 and 100,000 deep, inline tables); `data_section`, `const_section`, `const_tables` also on both
-interfaces at once (otherwise V-14 hides every accepted value); every key deleted; 4,000 random structural and textual mutations of the fixture and the six real-world configurations (duplicate / unknown / renamed tables and
+interfaces at once (otherwise V-14 hides every accepted value); every key deleted; 4,000 random structural and textual mutations of the fixture and, when available, the real-world configurations (not published; duplicate / unknown / renamed tables and
 keys, `interface.LI2`, array of tables, dotted keys, inline tables, quoted keys, BOM, CRLF, lone CR, NUL, invalid UTF-8, 1 MB comments, contradictory combinations: `inert` with every role-specific key, `core.kind = "lite"`, repeated and unknown
 `core.patches`, `idle_timeout_ms` on both roles, `hardware` 0 / negative / 2^31 / 2^32, `timeout_unit_us` 0 / 1 / 10^9, `time_base_ms` 1e-9 / 1e9 / "1"). **Every accepted case was compiled** (`clang -fsyntax-only`, Linux target so that any section name is
 accepted by the attribute). Outcome:
@@ -113,8 +113,8 @@ a NUL, a non-ASCII character or a newline **inside** the name are all rejected (
 
 ### 2.3 Output audit
 
-`tests/review/c2/compile_matrix.py`: **28 configurations x {GCC 15.2 (Homebrew), Apple clang 21} x {-O0, -O2, -Os} x {plain, `-fsanitize=address,undefined`} = 336 builds**. (On macOS `gcc` is Apple clang; real GCC is `gcc-15`.)
-Configurations: the five bench fixtures (`dual`, `single`, `bench_pair`, `bench_dualcmd`, `bench_dualresp`), six real-world configurations with one of the six LDF files above, responder only on LI1,
+`tests/review/c2/compile_matrix.py`: **28 configurations x {GCC 15, clang} x {-O0, -O2, -Os} x {plain, `-fsanitize=address,undefined`} = 336 builds** (two compilers on a development host).
+Configurations: the five fixtures `dual`, `single`, `bench_pair`, `bench_dualcmd`, `bench_dualresp`, six real-world configurations (not published), each with one real-world LDF file, responder only on LI1,
 commander + inert LI1, inert LI0 + responder LI1, gnu sections, pragma sections, mutable tables, `signal_flags` all and subscribed, `state_in_cfg` false, zero schedules, one 1-byte frame, 60 frames (all ids 0..59, sizes 1..8), no signals and no frames, frames without signals, long names (up to 135-character macros),
 all widths 1..16 at five shifts, two different LDFs on the two interfaces. Flags: `-std=c90 -pedantic -Wall -Wextra -Wconversion -Wshadow -Wdeclaration-after-statement -Dinline=` (`-Dinline=` is the CodeWarrior way of coping with the core's `static inline`, G-7); `-Werror` on
 `lin_cfg.c` and on a translation unit that uses every macro of `lin_app_names.h`, with the core's headers as `-isystem` so that `-Werror` judges the generated files only; the core's `coreapi/ transport/ diagnostic/` sources and `tests/stubs` compiled with the same flags without `-Werror` and counted separately;
@@ -122,12 +122,12 @@ all widths 1..16 at five shifts, two different LDFs on the two interfaces. Flags
 
 | Configuration group | GCC 15 -O0 / -O2 / -Os | clang -O0 / -O2 / -Os | run (clang + ASan/UBSan, 3 levels) |
 |---|---|---|---|
-| 25 of 28 (all real-world and bench configurations, role / inert / section / flag / table variants, zero schedules, 60 frames, long names, widths, two LDFs) | clean / clean / clean | `-Wsign-conversion` x1 / x1 / x1 | ok |
+| 25 of 28 (all real-world and fixture configurations, role / inert / section / flag / table variants, zero schedules, 60 frames, long names, widths, two LDFs) | clean / clean / clean | `-Wsign-conversion` x1 / x1 / x1 | ok |
 | `one_frame`, `no_signals_no_frames`, `frames_no_signals` | clean / **`-Warray-bounds`** / **`-Warray-bounds`** | `-Wsign-conversion` x1 | ok |
 
 * Results: **zero diagnostics from generated files in 28 of 28 configurations with GCC at -O0 and in 25 of 28 at -O2/-Os**; with clang the single `-Wsign-conversion` of RV-C2-09 in every configuration; GCC with sanitizers adds `-Wconversion`/`-Wsign-conversion` at the same three lines (RV-C2-09). Never a C90 error:
   no `//`, no declaration after a statement (`-Wdeclaration-after-statement`), no enum, no trailing comma. `-Wshadow` and `-Wextra` are clean.
-* **Run**: exerciser ok in 84 of 84 builds each for clang plain, clang with ASan+UBSan, GCC plain (28 configurations; `gnu-sections` uses `__DATA,...` for the const section because Mach-O refuses relocations in `__TEXT`). GCC 15's sanitizer builds cannot link on macOS (`ld: library 'asan' not found`): compile-only for those 84, no run.
+* **Run**: exerciser ok in 84 of 84 builds each for clang plain, clang with ASan+UBSan, GCC plain (28 configurations; `gnu-sections` uses `__DATA,...` for the const section on the development host's object format). GCC 15's sanitizer builds could not be linked on the development host (sanitizer library not found): compile-only for those 84, no run.
   The exerciser itself does not compile `-Werror` clean in the two designs with no readable signal (unused tables): harness only.
 * **What the core's headers cause** under the same flags (counts per build of the whole core + stubs; maximum over cells): clang 144 `-Wc99-extensions` (`//` comments), 48 `-Wunused-function` (the `static inline` functions of `lin.h`/`lin_driver.h` after `-Dinline=`), 5 `-Wdeclaration-after-statement`
   (the `DEV_ASSERT` placement of G-7), 1 `-Wimplicit-int-conversion`, 1 `-Wsign-conversion`; GCC 72 `-Wpedantic`, 48 `-Wunused-function`, 11 `-Wconversion`, 5 `-Wdeclaration-after-statement`, 1 `-Wsign-conversion`. None comes from a generated file.
@@ -170,7 +170,7 @@ No 16-bit compiler was available. Three things were done; what they establish an
 
 ### 2.5 Determinism and hygiene
 
-`tests/review/c2/hygiene.py`, from the frozen copy (28 checks of which the traceback ones fail; the rest pass):
+`tests/review/c2/hygiene.py`, from the reviewed tree (28 checks of which the traceback ones fail; the rest pass):
 
 * **PASS** byte-identical output and identical diagnostics over **216 runs**: all 27 generating configurations x `PYTHONHASHSEED` 0, 1, random; `LC_ALL` C and `de_DE.UTF-8`; `TZ=Pacific/Auckland`; `PYTHONUTF8=0 LANG=C`; another working directory with relative paths; symlinked input directory. (Two `--ldf`/config path forms give the same digest because the banner hashes content only.)
 * **PASS** no path (LDF directory, working directory, repository, home or temporary directory), user name, host name, date, time or Python version in any of the four output files, including `frames.json`.
@@ -185,7 +185,7 @@ No 16-bit compiler was available. Three things were done; what they establish an
 
 ### 2.6 Code review and coverage
 
-**Coverage** (`coverage_run.py`: `sys.monitoring` LINE and BRANCH events, `python3 -I -m unittest discover -s tests` from the frozen repository root, 218 tests, 9 skipped, 0 failures, compile and bench tests included, `python -m lingen` children included; the repository is not modified):
+**Coverage** (`coverage_run.py`: `sys.monitoring` LINE and BRANCH events, `python3 -I -m unittest discover -s tests` from the root of the reviewed tree, 218 tests, 9 skipped, 0 failures at the time of review, compile and bench tests included, `python -m lingen` children included; the repository is not modified):
 
 | file | lines | covered | branch arcs | taken | with `test_c2_gaps.py`: lines / arcs |
 |---|---|---|---|---|---|
@@ -204,7 +204,7 @@ No 16-bit compiler was available. Three things were done; what they establish an
 
 (The arc measure counts both outcomes of every conditional jump instruction by line pair; it is close to, not identical with, coverage.py's.) The suite already covers the generator well; its gaps were the configuration type checks
 (`config.py` 139, 151, 155, 179, 184, 195, 209, 226, 266), the speed-unit error, `parse_ldf`, an array initial byte above 255, a schedule without slots, the jitter range, V-15 for schedule tables and signal flags, the
-empty buffer, the responder-only placeholder schedule, a scheduled frame without subscribed signals, `Design.warn` de-duplication and `_ms` overflow. `tests/review/c2/test_c2_gaps.py` (23 tests, pass) covers them and also pins that hostile section names are rejected.
+empty buffer, the responder-only placeholder schedule, a scheduled frame without subscribed signals, `Design.warn` de-duplication and `_ms` overflow. `tests/review/c2/test_c2_gaps.py` (23 tests; they passed on the reviewed tree) covers them and also pins that hostile section names are rejected.
 Not covered by the suite and **not coverable (unreachable or unused code)**: `config.py:289-291` ("at most one interface may be inert": two inert interfaces already fail with "no real interface" one check earlier); `model.py:156` (the speed
 check in `build_bus` after the parser has already raised); `model.py:390-392` `Interface.n_user_frames`, `395-396` `Interface.hardware`, `398-402` the `None` return of `table_frame` (never used or never reached); `model.py:732-733, 740-741` (see 1.3);
 `emit_names.py:71-75` the `soft` parameter of `_Names.add` (never passed; the module docstring lines 13-15 still promise "a frame flag wins over a signal flag ... a warning is issued", while the code raises V-09); `lexer.py:47` `Token.__repr__`; `cwriter.py:12-13` negative literal.
@@ -221,13 +221,12 @@ check in `build_bus` after the parser has already raised); `model.py:390-392` `I
 ## 3. What could not be done
 
 * No CodeWarrior or other 16-bit compiler was available: the 16-bit result is a clang front-end check plus an interpreter model, section 2.4. Python 3.11 was not run; the 3.11 claim rests on a syntax and name scan.
-* GCC 15's sanitizer runtime is missing on macOS: GCC cells with sanitizers are compile-only.
+* GCC 15's sanitizer runtime was missing on the development host: GCC cells with sanitizers are compile-only.
 * `-std=c90` is not accepted by the core itself without `-Dinline=` (`static inline`, `//`, declarations after statements: G-7), so the "strict" flags were applied to generated files only.
-* Index numbering of the sweeps depends on the harness version (the same classes reappear with the harness as committed).
 
 ## 4. Re-run
 
-See `tests/review/c2/README.md`. Typical times under load: LDF campaign A 7 min, B 8 min, configuration campaign 2 min, compile matrix 3 min, 16-bit audit 20 s, hygiene 6 min, coverage 2 to 6 min.
-Reproducers: `for i in 01 02 03 04 05 06 07 08 09 10; do python3 -I tests/review/repro_RV-C2-$i.py > /dev/null; echo $i $?; done` (all exit 1; 09 needs clang, 10 needs a GNU GCC, else they exit 3).
+See `tests/review/c2/README.md`.
+Reproducers: `for i in 01 02 03 04 05 06 07 08 09 10; do python3 -I tests/review/repro_RV-C2-$i.py > /dev/null; echo $i $?; done` (at the time of review all exited 1; 09 needs clang, 10 needs a GNU GCC, else they exit 3).
 
 Files: `tests/review/c2/{README.md,c2common.py,fuzzdriver.py,fuzz_ldf.py,fuzz_cfg.py,compile_matrix.py,int16_audit.py,hygiene.py,coverage_run.py,test_c2_gaps.py}`, `tests/review/repro_RV-C2-01.py` .. `-10.py`, this report.

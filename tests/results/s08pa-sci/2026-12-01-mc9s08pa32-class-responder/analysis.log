@@ -1,0 +1,499 @@
+
+== g1: 10000000 samples at 2.5e+06 Sa/s; samples on the bottom ADC code: 0
+   M9 levels: dominant median 1.143 V (p5 0.752, p95 1.436); recessive median 9.346 V (p5 6.123, p95 12.568)
+   M6 idle: 68.0 % of samples recessive
+   ID 00 break 674.9 us, sync 19234.4 baud, resp 19230.8 baud (8 edge pairs), resp start phase on the commander's grid +0.005 bit
+   frame NORESP   {'t': 0.32667533679999294, 'id': 1, 'break_bits': 13.95813573305465}
+   ID 0B break 674.9 us, sync 19234.9 baud, resp 19231.2 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.8 us, sync 19229.8 baud, resp 19217.4 baud (22 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.7 us, sync 19228.1 baud, resp 19230.8 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.37430751049999555, 'id': 1, 'break_bits': 13.959627086437925}
+   ID 0B break 674.9 us, sync 19230.9 baud, resp 19232.3 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19229.6 baud, resp 19207.3 baud (20 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.9 us, sync 19224.2 baud, resp 19230.0 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 0.4219918473333274, 'id': 1, 'break_bits': 13.95673606882445}
+   ID 0B break 674.9 us, sync 19230.0 baud, resp 19231.7 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 675.0 us, sync 19228.0 baud, resp 19217.3 baud (26 edge pairs), resp start phase on the commander's grid -0.489 bit
+   ID 00 break 674.8 us, sync 19230.4 baud, resp 19230.8 baud (8 edge pairs), resp start phase on the commander's grid -0.000 bit
+   frame NORESP   {'t': 0.4696760516363572, 'id': 1, 'break_bits': 13.958976863808507}
+   ID 0B break 675.0 us, sync 19232.4 baud, resp 19231.8 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19232.8 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19235.9 baud, resp 19229.5 baud (8 edge pairs), resp start phase on the commander's grid +0.004 bit
+   frame NORESP   {'t': 0.5173083845333287, 'id': 1, 'break_bits': 13.957207158883307}
+   ID 0B break 674.9 us, sync 19226.0 baud, resp 19230.2 baud (4 edge pairs), resp start phase on the commander's grid -0.006 bit
+   ID 0C break 674.9 us, sync 19227.3 baud, resp 19212.9 baud (26 edge pairs), resp start phase on the commander's grid -0.021 bit
+   ID 00 break 674.9 us, sync 19232.5 baud, resp 19230.9 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 0.5649926511999953, 'id': 1, 'break_bits': 13.957597680656326}
+   ID 0B break 674.9 us, sync 19231.0 baud, resp 19232.4 baud (4 edge pairs), resp start phase on the commander's grid +0.000 bit
+   ID 0C break 674.9 us, sync 19228.9 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19229.7 baud, resp 19229.5 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 0.612676936799993, 'id': 1, 'break_bits': 13.956953916946619}
+   ID 0B break 674.9 us, sync 19239.3 baud, resp 19235.3 baud (4 edge pairs), resp start phase on the commander's grid +0.006 bit
+   ID 0C break 674.9 us, sync 19232.0 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.8 us, sync 19229.0 baud, resp 19230.9 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 0.6603091045333286, 'id': 1, 'break_bits': 13.959816245202916}
+   ID 0B break 675.0 us, sync 19229.3 baud, resp 19230.4 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.8 us, sync 19230.8 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19228.8 baud, resp 19228.5 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 0.7079934334545389, 'id': 1, 'break_bits': 13.957297879152959}
+   ID 0B break 674.9 us, sync 19234.4 baud, resp 19234.9 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.9 us, sync 19229.4 baud, resp 19222.9 baud (26 edge pairs), resp start phase on the commander's grid -0.225 bit
+   ID 00 break 674.8 us, sync 19230.7 baud, resp 19233.6 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 0.7556776473333274, 'id': 1, 'break_bits': 13.958978278951141}
+   ID 0B break 674.9 us, sync 19224.0 baud, resp 19231.3 baud (4 edge pairs), resp start phase on the commander's grid -0.008 bit
+   ID 0C break 674.9 us, sync 19233.3 baud, resp 19211.4 baud (18 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.9 us, sync 19227.9 baud, resp 19231.5 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 0.8033099548571377, 'id': 1, 'break_bits': 13.958184660204733}
+   ID 0B break 674.8 us, sync 19227.9 baud, resp 19231.6 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19229.5 baud, resp 19202.8 baud (2 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.9 us, sync 19229.2 baud, resp 19230.8 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 0.8509942698181753, 'id': 1, 'break_bits': 13.956323485187307}
+   ID 0B break 674.7 us, sync 19228.0 baud, resp 19230.8 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19229.9 baud, resp 19084.0 baud (1 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.9 us, sync 19224.7 baud, resp 19228.4 baud (8 edge pairs), resp start phase on the commander's grid -0.007 bit
+   frame NORESP   {'t': 0.8986785367999929, 'id': 1, 'break_bits': 13.95754482500293}
+   ID 0B break 674.9 us, sync 19226.1 baud, resp 19236.8 baud (4 edge pairs), resp start phase on the commander's grid -0.006 bit
+   ID 0C break 674.9 us, sync 19234.5 baud, resp 19205.4 baud (18 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 00 break 674.8 us, sync 19234.7 baud, resp 19229.7 baud (8 edge pairs), resp start phase on the commander's grid +0.002 bit
+   frame NORESP   {'t': 0.9463108119999949, 'id': 1, 'break_bits': 13.957002844101293}
+   ID 0B break 674.8 us, sync 19233.0 baud, resp 19234.0 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 674.9 us, sync 19234.9 baud, resp 19199.7 baud (16 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 00 break 674.8 us, sync 19238.4 baud, resp 19232.7 baud (8 edge pairs), resp start phase on the commander's grid +0.008 bit
+   frame NORESP   {'t': 0.9939950139999941, 'id': 1, 'break_bits': 13.958016369598583}
+   ID 0B break 674.9 us, sync 19233.2 baud, resp 19225.9 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 675.0 us, sync 19228.2 baud, resp 19224.5 baud (24 edge pairs), resp start phase on the commander's grid -0.096 bit
+   ID 00 break 674.9 us, sync 19231.9 baud, resp 19230.7 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 1.0416793382857041, 'id': 1, 'break_bits': 13.95793608769639}
+   ID 0B break 674.8 us, sync 19228.8 baud, resp 19226.2 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19232.2 baud, resp 19201.2 baud (1 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.8 us, sync 19226.3 baud, resp 19232.0 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 1.0893116152727207, 'id': 1, 'break_bits': 13.9569845188177}
+   ID 0B break 674.9 us, sync 19228.7 baud, resp 19231.7 baud (4 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 0C break 674.9 us, sync 19230.4 baud, resp 19216.6 baud (20 edge pairs), resp start phase on the commander's grid +0.000 bit
+   ID 00 break 674.8 us, sync 19224.3 baud, resp 19230.3 baud (8 edge pairs), resp start phase on the commander's grid -0.009 bit
+   frame NORESP   {'t': 1.1369958590769178, 'id': 1, 'break_bits': 13.957320242872113}
+   ID 0B break 674.9 us, sync 19228.1 baud, resp 19230.8 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19229.4 baud, resp 19230.4 baud (18 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.9 us, sync 19230.2 baud, resp 19232.4 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 1.1846800709999914, 'id': 1, 'break_bits': 13.958600686817404}
+   ID 0B break 674.8 us, sync 19229.6 baud, resp 19225.6 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 675.0 us, sync 19238.3 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.8 us, sync 19228.3 baud, resp 19231.6 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 1.2323123821538404, 'id': 1, 'break_bits': 13.958312513276692}
+   ID 0B break 674.9 us, sync 19228.9 baud, resp 19233.0 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19231.4 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19229.3 baud, resp 19230.4 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 1.2799966405714236, 'id': 1, 'break_bits': 13.957239207321981}
+   ID 0B break 674.8 us, sync 19229.6 baud, resp 19229.6 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19232.7 baud, resp 19230.8 baud (1 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 00 break 675.0 us, sync 19226.4 baud, resp 19229.7 baud (8 edge pairs), resp start phase on the commander's grid -0.006 bit
+   frame NORESP   {'t': 1.3276809519999921, 'id': 1, 'break_bits': 13.95708361034187}
+   ID 0B break 674.8 us, sync 19225.2 baud, resp 19229.5 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19230.5 baud, resp 19225.3 baud (28 edge pairs), resp start phase on the commander's grid -0.385 bit
+   ID 00 break 674.8 us, sync 19233.4 baud, resp 19229.9 baud (8 edge pairs), resp start phase on the commander's grid +0.004 bit
+   frame NORESP   {'t': 1.3753130922352899, 'id': 1, 'break_bits': 13.960070590558402}
+   ID 0B break 674.9 us, sync 19228.2 baud, resp 19233.7 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19230.8 baud, resp 19230.8 baud (1 edge pairs), resp start phase on the commander's grid -0.000 bit
+   frame CHCKsum  {'t': 1.4110893519999919, 'id': 0, 'break_bits': 13.958982504319973}
+
+== g2: 10000000 samples at 2.5e+06 Sa/s; samples on the bottom ADC code: 0
+   M9 levels: dominant median 1.143 V (p5 0.752, p95 1.436); recessive median 9.346 V (p5 6.123, p95 12.568)
+   M6 idle: 69.6 % of samples recessive
+   ID 00 break 674.9 us, sync 19224.5 baud, resp 19229.5 baud (8 edge pairs), resp start phase on the commander's grid -0.006 bit
+   frame NORESP   {'t': 0.5292473519999923, 'id': 1, 'break_bits': 13.943066549712405}
+   ID 0B break 674.9 us, sync 19231.5 baud, resp 19228.2 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19228.4 baud, resp 19211.1 baud (22 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 00 break 675.0 us, sync 19230.9 baud, resp 19231.7 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 0.5769316977142807, 'id': 1, 'break_bits': 13.941791059720197}
+   ID 0B break 674.9 us, sync 19232.0 baud, resp 19228.7 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 674.8 us, sync 19234.6 baud, resp 19220.7 baud (20 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 00 break 675.0 us, sync 19227.0 baud, resp 19232.2 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.6247198977142806, 'id': 1, 'break_bits': 13.942333037414327}
+   ID 0B break 674.9 us, sync 19227.5 baud, resp 19230.1 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19229.3 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 675.0 us, sync 19235.6 baud, resp 19230.2 baud (8 edge pairs), resp start phase on the commander's grid +0.007 bit
+   frame NORESP   {'t': 0.672248016799993, 'id': 1, 'break_bits': 13.94579286211856}
+   ID 0B break 674.9 us, sync 19226.2 baud, resp 19230.6 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19232.9 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19226.3 baud, resp 19229.9 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.7199324167999931, 'id': 1, 'break_bits': 13.943851711850856}
+   ID 0B break 675.0 us, sync 19225.9 baud, resp 19230.7 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19229.9 baud, resp 19216.2 baud (26 edge pairs), resp start phase on the commander's grid +0.473 bit
+   ID 00 break 675.0 us, sync 19229.4 baud, resp 19225.5 baud (8 edge pairs), resp start phase on the commander's grid -0.006 bit
+   frame NORESP   {'t': 0.7675645975384561, 'id': 1, 'break_bits': 13.944470872386303}
+   ID 0B break 674.9 us, sync 19225.3 baud, resp 19231.6 baud (4 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 0C break 674.9 us, sync 19232.5 baud, resp 19230.8 baud (1 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 00 break 674.9 us, sync 19225.3 baud, resp 19230.5 baud (8 edge pairs), resp start phase on the commander's grid -0.006 bit
+   frame NORESP   {'t': 0.8152489075555477, 'id': 1, 'break_bits': 13.944170156013778}
+   ID 0B break 674.9 us, sync 19234.3 baud, resp 19236.2 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.9 us, sync 19230.0 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19229.6 baud, resp 19233.7 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 0.863037216799993, 'id': 1, 'break_bits': 13.943491304345033}
+   ID 0B break 674.9 us, sync 19228.3 baud, resp 19232.3 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19226.1 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19229.6 baud, resp 19231.3 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 0.9105654898461485, 'id': 1, 'break_bits': 13.942443562054558}
+   ID 0B break 674.9 us, sync 19227.8 baud, resp 19229.1 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19227.9 baud, resp 19222.2 baud (20 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 00 break 675.0 us, sync 19234.6 baud, resp 19229.3 baud (8 edge pairs), resp start phase on the commander's grid +0.005 bit
+   frame NORESP   {'t': 0.9582497806666609, 'id': 1, 'break_bits': 13.943078756988662}
+   ID 0B break 674.9 us, sync 19230.0 baud, resp 19224.4 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19229.0 baud, resp 19223.2 baud (18 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 00 break 674.9 us, sync 19231.7 baud, resp 19231.5 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 1.0059339604999953, 'id': 1, 'break_bits': 13.94373353070877}
+   ID 0B break 674.8 us, sync 19234.6 baud, resp 19229.0 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.9 us, sync 19226.0 baud, resp 19222.0 baud (26 edge pairs), resp start phase on the commander's grid +0.030 bit
+   ID 00 break 674.9 us, sync 19230.7 baud, resp 19229.5 baud (8 edge pairs), resp start phase on the commander's grid -0.000 bit
+   frame NORESP   {'t': 1.0535662511999955, 'id': 1, 'break_bits': 13.94334235334042}
+   ID 0B break 674.9 us, sync 19233.4 baud, resp 19230.2 baud (4 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 0C break 674.9 us, sync 19226.3 baud, resp 19157.1 baud (1 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 00 break 674.9 us, sync 19229.8 baud, resp 19232.0 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 1.101354536799993, 'id': 1, 'break_bits': 13.943991607755196}
+   ID 0B break 674.9 us, sync 19231.3 baud, resp 19230.5 baud (4 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 0C break 674.9 us, sync 19240.7 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 675.0 us, sync 19228.6 baud, resp 19231.2 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 1.148934818666659, 'id': 1, 'break_bits': 13.942588831702572}
+   ID 0B break 674.9 us, sync 19227.8 baud, resp 19228.7 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19229.8 baud, resp 19224.7 baud (24 edge pairs), resp start phase on the commander's grid -0.150 bit
+   ID 00 break 674.9 us, sync 19232.8 baud, resp 19228.3 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 1.1965669871111073, 'id': 1, 'break_bits': 13.944840467993458}
+   ID 0B break 674.9 us, sync 19226.3 baud, resp 19227.2 baud (4 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 0C break 675.0 us, sync 19226.4 baud, resp 19210.5 baud (18 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 00 break 675.0 us, sync 19225.3 baud, resp 19230.3 baud (8 edge pairs), resp start phase on the commander's grid -0.007 bit
+   frame NORESP   {'t': 1.2442512239999899, 'id': 1, 'break_bits': 13.94589643917386}
+   ID 0B break 674.8 us, sync 19234.6 baud, resp 19230.5 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.9 us, sync 19238.0 baud, resp 19214.1 baud (18 edge pairs), resp start phase on the commander's grid +0.007 bit
+   ID 00 break 674.8 us, sync 19234.6 baud, resp 19229.8 baud (8 edge pairs), resp start phase on the commander's grid +0.005 bit
+   frame NORESP   {'t': 1.2919355834285664, 'id': 1, 'break_bits': 13.944090138280064}
+   ID 0B break 674.9 us, sync 19230.0 baud, resp 19229.3 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19232.9 baud, resp 19214.6 baud (20 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 00 break 674.9 us, sync 19232.5 baud, resp 19229.2 baud (8 edge pairs), resp start phase on the commander's grid +0.002 bit
+   frame NORESP   {'t': 1.3396718778666616, 'id': 1, 'break_bits': 13.942237787339069}
+   ID 0B break 674.9 us, sync 19230.1 baud, resp 19230.8 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19232.2 baud, resp 19214.7 baud (18 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 00 break 675.0 us, sync 19229.3 baud, resp 19230.6 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 1.3872520239999901, 'id': 1, 'break_bits': 13.946265491207088}
+   ID 0B break 674.9 us, sync 19234.3 baud, resp 19233.2 baud (4 edge pairs), resp start phase on the commander's grid +0.008 bit
+   ID 0C break 674.9 us, sync 19226.1 baud, resp 19223.9 baud (28 edge pairs), resp start phase on the commander's grid -0.080 bit
+   ID 00 break 674.8 us, sync 19227.9 baud, resp 19229.6 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 1.4349364152727206, 'id': 1, 'break_bits': 13.942543440109697}
+   ID 0B break 674.9 us, sync 19228.5 baud, resp 19230.2 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.8 us, sync 19229.9 baud, resp 19218.4 baud (28 edge pairs), resp start phase on the commander's grid -0.450 bit
+   ID 00 break 674.9 us, sync 19223.8 baud, resp 19230.7 baud (8 edge pairs), resp start phase on the commander's grid -0.007 bit
+   frame NORESP   {'t': 1.482568694666655, 'id': 1, 'break_bits': 13.942661819748707}
+   ID 0B break 674.9 us, sync 19231.3 baud, resp 19232.5 baud (4 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 0C break 675.0 us, sync 19223.0 baud, resp 19233.6 baud (1 edge pairs), resp start phase on the commander's grid -0.008 bit
+   ID 00 break 674.9 us, sync 19227.8 baud, resp 19231.9 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 1.530252936799993, 'id': 1, 'break_bits': 13.94363986175056}
+   ID 0B break 674.9 us, sync 19228.3 baud, resp 19222.6 baud (4 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 0C break 674.8 us, sync 19228.7 baud, resp 19230.8 baud (1 edge pairs), resp start phase on the commander's grid +0.000 bit
+   ID 00 break 674.8 us, sync 19228.3 baud, resp 19231.1 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 1.5780411628235251, 'id': 1, 'break_bits': 13.944262136153995}
+   ID 0B break 674.9 us, sync 19228.3 baud, resp 19230.0 baud (4 edge pairs), resp start phase on the commander's grid -0.005 bit
+   ID 0C break 674.9 us, sync 19226.8 baud, resp 19221.8 baud (28 edge pairs), resp start phase on the commander's grid +0.431 bit
+   frame CHCKsum  {'t': 1.6137134283076873, 'id': 0, 'break_bits': 13.942435451370974}
+
+== g3: 10000000 samples at 2.5e+06 Sa/s; samples on the bottom ADC code: 0
+   M9 levels: dominant median 1.143 V (p5 0.752, p95 1.533); recessive median 9.346 V (p5 6.123, p95 12.568)
+   M6 idle: 67.9 % of samples recessive
+   ID 00 break 674.8 us, sync 19228.2 baud, resp 19232.0 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 0.320185896799993, 'id': 1, 'break_bits': 13.969106398262571}
+   ID 0B break 674.9 us, sync 19232.1 baud, resp 19230.6 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19230.4 baud, resp 19207.1 baud (22 edge pairs), resp start phase on the commander's grid -0.000 bit
+   ID 00 break 674.8 us, sync 19229.2 baud, resp 19231.2 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.3678181139999941, 'id': 1, 'break_bits': 13.969953086885207}
+   ID 0B break 674.9 us, sync 19227.3 baud, resp 19238.7 baud (4 edge pairs), resp start phase on the commander's grid -0.009 bit
+   ID 0C break 674.9 us, sync 19231.2 baud, resp 19211.6 baud (20 edge pairs), resp start phase on the commander's grid +0.000 bit
+   ID 00 break 674.9 us, sync 19228.1 baud, resp 19231.3 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 0.4156063854999956, 'id': 1, 'break_bits': 13.969104328252143}
+   ID 0B break 674.9 us, sync 19228.9 baud, resp 19230.7 baud (4 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 0C break 674.9 us, sync 19232.6 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19235.0 baud, resp 19231.4 baud (8 edge pairs), resp start phase on the commander's grid +0.005 bit
+   frame NORESP   {'t': 0.46318662830768687, 'id': 1, 'break_bits': 13.970692722293341}
+   ID 0B break 674.8 us, sync 19233.0 baud, resp 19231.0 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 674.9 us, sync 19230.9 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19227.3 baud, resp 19232.6 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 0.510818997866662, 'id': 1, 'break_bits': 13.969445413115125}
+   ID 0B break 674.8 us, sync 19226.8 baud, resp 19226.4 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19232.6 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19232.6 baud, resp 19230.1 baud (8 edge pairs), resp start phase on the commander's grid +0.003 bit
+   frame NORESP   {'t': 0.5585032152727208, 'id': 1, 'break_bits': 13.97001319516537}
+   ID 0B break 674.9 us, sync 19230.4 baud, resp 19245.8 baud (4 edge pairs), resp start phase on the commander's grid +0.000 bit
+   ID 0C break 674.9 us, sync 19232.9 baud, resp 19203.9 baud (3 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 00 break 674.9 us, sync 19231.2 baud, resp 19232.0 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 0.6061875206153792, 'id': 1, 'break_bits': 13.969648411624819}
+   ID 0B break 674.8 us, sync 19226.3 baud, resp 19228.9 baud (4 edge pairs), resp start phase on the commander's grid -0.006 bit
+   ID 0C break 674.9 us, sync 19226.3 baud, resp 19209.9 baud (24 edge pairs), resp start phase on the commander's grid -0.483 bit
+   ID 00 break 674.9 us, sync 19225.3 baud, resp 19232.6 baud (8 edge pairs), resp start phase on the commander's grid -0.005 bit
+   frame NORESP   {'t': 0.6539757964444367, 'id': 1, 'break_bits': 13.968512131712888}
+   ID 0B break 674.9 us, sync 19234.8 baud, resp 19227.0 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.9 us, sync 19230.7 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.8 us, sync 19223.3 baud, resp 19229.2 baud (8 edge pairs), resp start phase on the commander's grid -0.009 bit
+   frame NORESP   {'t': 0.7015040152727209, 'id': 1, 'break_bits': 13.970013195163071}
+   ID 0B break 674.9 us, sync 19234.8 baud, resp 19236.4 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.9 us, sync 19229.7 baud, resp 19212.7 baud (26 edge pairs), resp start phase on the commander's grid -0.335 bit
+   ID 00 break 674.9 us, sync 19234.0 baud, resp 19226.7 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 0.7491883789090844, 'id': 1, 'break_bits': 13.968441750062194}
+   ID 0B break 674.8 us, sync 19236.3 baud, resp 19231.3 baud (4 edge pairs), resp start phase on the commander's grid +0.007 bit
+   ID 0C break 674.9 us, sync 19229.9 baud, resp 19218.5 baud (26 edge pairs), resp start phase on the commander's grid +0.290 bit
+   ID 00 break 674.9 us, sync 19232.7 baud, resp 19231.5 baud (8 edge pairs), resp start phase on the commander's grid +0.004 bit
+   frame NORESP   {'t': 0.7968725667692252, 'id': 1, 'break_bits': 13.970089120378992}
+   ID 0B break 674.9 us, sync 19229.9 baud, resp 19234.7 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.8 us, sync 19233.8 baud, resp 19179.9 baud (2 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 00 break 674.9 us, sync 19230.8 baud, resp 19228.9 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 0.8445048279999884, 'id': 1, 'break_bits': 13.969670558974654}
+   ID 0B break 674.9 us, sync 19236.5 baud, resp 19234.3 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 675.0 us, sync 19233.2 baud, resp 19162.2 baud (1 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.9 us, sync 19228.9 baud, resp 19230.6 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.8922931139999942, 'id': 1, 'break_bits': 13.970122338970027}
+   ID 0B break 674.9 us, sync 19236.1 baud, resp 19231.3 baud (4 edge pairs), resp start phase on the commander's grid +0.006 bit
+   ID 0C break 674.8 us, sync 19223.2 baud, resp 19214.5 baud (24 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 00 break 674.9 us, sync 19229.1 baud, resp 19231.2 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.9398213519999922, 'id': 1, 'break_bits': 13.970202298943388}
+   ID 0B break 674.9 us, sync 19231.3 baud, resp 19230.8 baud (4 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 0C break 674.8 us, sync 19232.4 baud, resp 19218.0 baud (16 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 00 break 674.9 us, sync 19228.2 baud, resp 19231.6 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 0.987505656799993, 'id': 1, 'break_bits': 13.969815983594863}
+   ID 0B break 674.9 us, sync 19230.1 baud, resp 19226.6 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19221.3 baud, resp 19224.2 baud (24 edge pairs), resp start phase on the commander's grid +0.177 bit
+   ID 00 break 674.8 us, sync 19226.5 baud, resp 19231.6 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 1.035189877866662, 'id': 1, 'break_bits': 13.970225985997029}
+   ID 0B break 674.9 us, sync 19224.3 baud, resp 19231.0 baud (4 edge pairs), resp start phase on the commander's grid -0.008 bit
+   ID 0C break 674.8 us, sync 19229.7 baud, resp 19223.5 baud (24 edge pairs), resp start phase on the commander's grid -0.180 bit
+   ID 00 break 674.9 us, sync 19227.3 baud, resp 19231.4 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 1.0828222104999954, 'id': 1, 'break_bits': 13.969761498369845}
+   ID 0B break 674.9 us, sync 19228.1 baud, resp 19230.8 baud (4 edge pairs), resp start phase on the commander's grid -0.000 bit
+   ID 0C break 674.8 us, sync 19231.4 baud, resp 19214.6 baud (20 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 00 break 674.9 us, sync 19230.8 baud, resp 19229.7 baud (8 edge pairs), resp start phase on the commander's grid -0.000 bit
+   frame NORESP   {'t': 1.1306104709999913, 'id': 1, 'break_bits': 13.970686580697986}
+   ID 0B break 674.9 us, sync 19225.0 baud, resp 19230.3 baud (4 edge pairs), resp start phase on the commander's grid -0.007 bit
+   ID 0C break 674.7 us, sync 19226.1 baud, resp 19227.8 baud (26 edge pairs), resp start phase on the commander's grid -0.033 bit
+   ID 00 break 674.9 us, sync 19227.4 baud, resp 19230.0 baud (8 edge pairs), resp start phase on the commander's grid -0.005 bit
+   frame NORESP   {'t': 1.178190713999994, 'id': 1, 'break_bits': 13.971707234530943}
+   ID 0B break 674.9 us, sync 19233.3 baud, resp 19230.2 baud (4 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 0C break 674.9 us, sync 19230.0 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.8 us, sync 19230.3 baud, resp 19229.9 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 1.2258229978666622, 'id': 1, 'break_bits': 13.970023004442918}
+   ID 0B break 674.8 us, sync 19232.2 baud, resp 19234.0 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19228.8 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19228.4 baud, resp 19232.5 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 1.273507294666655, 'id': 1, 'break_bits': 13.97017236961574}
+   ID 0B break 674.8 us, sync 19230.3 baud, resp 19229.4 baud (4 edge pairs), resp start phase on the commander's grid -0.006 bit
+   ID 0C break 674.8 us, sync 19227.6 baud, resp 19157.1 baud (1 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.9 us, sync 19235.9 baud, resp 19231.0 baud (8 edge pairs), resp start phase on the commander's grid +0.007 bit
+   frame NORESP   {'t': 1.3211915834285666, 'id': 1, 'break_bits': 13.9696787741862}
+   ID 0B break 674.9 us, sync 19233.1 baud, resp 19233.0 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 675.0 us, sync 19224.4 baud, resp 19224.6 baud (28 edge pairs), resp start phase on the commander's grid +0.360 bit
+   ID 00 break 674.9 us, sync 19233.4 baud, resp 19231.2 baud (8 edge pairs), resp start phase on the commander's grid +0.004 bit
+   frame NORESP   {'t': 1.3689278853333255, 'id': 1, 'break_bits': 13.9690597549758}
+   ID 0B break 674.8 us, sync 19229.0 baud, resp 19225.2 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19229.7 baud, resp 19230.8 baud (1 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame CHCKsum  {'t': 1.4046000806666608, 'id': 0, 'break_bits': 13.97003144433316}
+
+== g4: 10000000 samples at 2.5e+06 Sa/s; samples on the bottom ADC code: 0
+   M9 levels: dominant median 1.143 V (p5 0.752, p95 1.436); recessive median 9.346 V (p5 6.123, p95 12.568)
+   M6 idle: 67.9 % of samples recessive
+   ID 00 break 674.8 us, sync 19228.5 baud, resp 19232.0 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 0.32018667599999606, 'id': 1, 'break_bits': 13.950439940047357}
+   ID 0B break 674.9 us, sync 19228.1 baud, resp 19234.4 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19224.2 baud, resp 19219.1 baud (24 edge pairs), resp start phase on the commander's grid -0.210 bit
+   ID 00 break 674.8 us, sync 19227.7 baud, resp 19231.3 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.3678190119999949, 'id': 1, 'break_bits': 13.948760335342131}
+   ID 0B break 674.8 us, sync 19237.4 baud, resp 19231.0 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 674.9 us, sync 19231.5 baud, resp 19215.8 baud (20 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.9 us, sync 19228.5 baud, resp 19229.7 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 0.4156073473333274, 'id': 1, 'break_bits': 13.947753790371545}
+   ID 0B break 674.8 us, sync 19234.5 baud, resp 19232.1 baud (4 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 0C break 674.8 us, sync 19231.6 baud, resp 19225.1 baud (26 edge pairs), resp start phase on the commander's grid -0.022 bit
+   ID 00 break 674.9 us, sync 19229.8 baud, resp 19228.9 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 0.4631876152727208, 'id': 1, 'break_bits': 13.947737645201885}
+   ID 0B break 674.8 us, sync 19227.4 baud, resp 19233.3 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 675.0 us, sync 19237.5 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.8 us, sync 19229.2 baud, resp 19228.6 baud (8 edge pairs), resp start phase on the commander's grid +0.003 bit
+   frame NORESP   {'t': 0.5108198691428522, 'id': 1, 'break_bits': 13.94883807715801}
+   ID 0B break 674.9 us, sync 19234.7 baud, resp 19232.3 baud (4 edge pairs), resp start phase on the commander's grid +0.005 bit
+   ID 0C break 675.0 us, sync 19233.4 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19238.0 baud, resp 19230.7 baud (8 edge pairs), resp start phase on the commander's grid +0.008 bit
+   frame NORESP   {'t': 0.5585041473333274, 'id': 1, 'break_bits': 13.948020471896804}
+   ID 0B break 674.8 us, sync 19227.9 baud, resp 19228.3 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.8 us, sync 19226.6 baud, resp 19224.6 baud (26 edge pairs), resp start phase on the commander's grid -0.279 bit
+   ID 00 break 674.8 us, sync 19233.8 baud, resp 19231.4 baud (8 edge pairs), resp start phase on the commander's grid +0.004 bit
+   frame NORESP   {'t': 0.6061884152727209, 'id': 1, 'break_bits': 13.948693414127842}
+   ID 0B break 674.8 us, sync 19226.5 baud, resp 19230.4 baud (4 edge pairs), resp start phase on the commander's grid -0.006 bit
+   ID 0C break 674.8 us, sync 19236.2 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19230.2 baud, resp 19229.5 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 0.6539766590769177, 'id': 1, 'break_bits': 13.948469078096204}
+   ID 0B break 674.9 us, sync 19236.5 baud, resp 19228.5 baud (4 edge pairs), resp start phase on the commander's grid +0.007 bit
+   ID 0C break 674.9 us, sync 19235.6 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19229.4 baud, resp 19232.0 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.7015050167999929, 'id': 1, 'break_bits': 13.947753017710069}
+   ID 0B break 674.8 us, sync 19225.7 baud, resp 19224.7 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19235.0 baud, resp 19218.0 baud (20 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 00 break 675.0 us, sync 19226.4 baud, resp 19228.7 baud (8 edge pairs), resp start phase on the commander's grid -0.006 bit
+   frame NORESP   {'t': 0.7491891318095204, 'id': 1, 'break_bits': 13.95052592174768}
+   ID 0B break 674.9 us, sync 19224.3 baud, resp 19240.1 baud (4 edge pairs), resp start phase on the commander's grid -0.008 bit
+   ID 0C break 674.8 us, sync 19222.3 baud, resp 19213.1 baud (26 edge pairs), resp start phase on the commander's grid +0.079 bit
+   ID 00 break 674.8 us, sync 19227.4 baud, resp 19230.1 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 0.7968735425454482, 'id': 1, 'break_bits': 13.947697864969054}
+   ID 0B break 674.8 us, sync 19233.3 baud, resp 19229.7 baud (4 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 0C break 674.9 us, sync 19225.5 baud, resp 19197.2 baud (2 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 00 break 674.9 us, sync 19235.7 baud, resp 19232.1 baud (8 edge pairs), resp start phase on the commander's grid +0.007 bit
+   frame NORESP   {'t': 0.8445058405714235, 'id': 1, 'break_bits': 13.946625781218861}
+   ID 0B break 674.9 us, sync 19229.8 baud, resp 19235.1 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.8 us, sync 19230.8 baud, resp 19174.9 baud (1 edge pairs), resp start phase on the commander's grid +0.000 bit
+   ID 00 break 674.8 us, sync 19233.9 baud, resp 19230.6 baud (8 edge pairs), resp start phase on the commander's grid +0.004 bit
+   frame NORESP   {'t': 0.8922940239999898, 'id': 1, 'break_bits': 13.949447884888766}
+   ID 0B break 675.0 us, sync 19230.2 baud, resp 19230.9 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19232.4 baud, resp 19221.6 baud (18 edge pairs), resp start phase on the commander's grid -0.003 bit
+   ID 00 break 674.9 us, sync 19226.3 baud, resp 19231.2 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 0.9398224239999898, 'id': 1, 'break_bits': 13.946365874737799}
+   ID 0B break 674.9 us, sync 19227.6 baud, resp 19231.4 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.8 us, sync 19233.3 baud, resp 19223.9 baud (16 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 00 break 674.9 us, sync 19228.9 baud, resp 19230.1 baud (8 edge pairs), resp start phase on the commander's grid -0.004 bit
+   frame NORESP   {'t': 0.9875066698181753, 'id': 1, 'break_bits': 13.94665724753922}
+   ID 0B break 674.8 us, sync 19232.5 baud, resp 19228.6 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.8 us, sync 19235.3 baud, resp 19218.0 baud (18 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 00 break 675.0 us, sync 19232.0 baud, resp 19230.6 baud (8 edge pairs), resp start phase on the commander's grid +0.003 bit
+   frame NORESP   {'t': 1.0351907877894697, 'id': 1, 'break_bits': 13.950394963970592}
+   ID 0B break 674.9 us, sync 19232.7 baud, resp 19230.6 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19231.5 baud, resp 19222.3 baud (18 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.8 us, sync 19232.6 baud, resp 19231.4 baud (8 edge pairs), resp start phase on the commander's grid +0.002 bit
+   frame NORESP   {'t': 1.0828232111999951, 'id': 1, 'break_bits': 13.94742814682628}
+   ID 0B break 675.0 us, sync 19229.7 baud, resp 19231.1 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19228.1 baud, resp 19206.8 baud (20 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.8 us, sync 19230.2 baud, resp 19230.4 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 1.130611380666661, 'id': 1, 'break_bits': 13.949061847949821}
+   ID 0B break 674.9 us, sync 19232.2 baud, resp 19234.7 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19228.6 baud, resp 19218.1 baud (26 edge pairs), resp start phase on the commander's grid -0.065 bit
+   ID 00 break 675.0 us, sync 19228.4 baud, resp 19230.3 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 1.1781917473333272, 'id': 1, 'break_bits': 13.947144571244118}
+   ID 0B break 674.8 us, sync 19223.7 baud, resp 19231.1 baud (4 edge pairs), resp start phase on the commander's grid -0.007 bit
+   ID 0C break 674.8 us, sync 19229.3 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 675.0 us, sync 19229.4 baud, resp 19228.6 baud (8 edge pairs), resp start phase on the commander's grid -0.005 bit
+   frame NORESP   {'t': 1.2258239473333274, 'id': 1, 'break_bits': 13.949077742961116}
+   ID 0B break 674.9 us, sync 19230.8 baud, resp 19226.7 baud (4 edge pairs), resp start phase on the commander's grid -0.000 bit
+   ID 0C break 674.8 us, sync 19229.3 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19229.9 baud, resp 19230.1 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 1.2735082590769178, 'id': 1, 'break_bits': 13.94759078412315}
+   ID 0B break 674.8 us, sync 19227.7 baud, resp 19231.5 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19231.1 baud, resp 19226.0 baud (28 edge pairs), resp start phase on the commander's grid -0.423 bit
+   ID 00 break 674.9 us, sync 19230.8 baud, resp 19230.5 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 1.3211925367999928, 'id': 1, 'break_bits': 13.948280841999532}
+   ID 0B break 674.9 us, sync 19228.0 baud, resp 19238.4 baud (4 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 0C break 674.9 us, sync 19230.3 baud, resp 19084.0 baud (1 edge pairs), resp start phase on the commander's grid -0.000 bit
+   ID 00 break 674.8 us, sync 19228.8 baud, resp 19233.4 baud (8 edge pairs), resp start phase on the commander's grid -0.003 bit
+   frame NORESP   {'t': 1.3689287806666606, 'id': 1, 'break_bits': 13.94852334439626}
+   ID 0B break 674.9 us, sync 19232.7 baud, resp 19230.6 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 674.9 us, sync 19233.6 baud, resp 19230.8 baud (1 edge pairs), resp start phase on the commander's grid +0.002 bit
+   frame CHCKsum  {'t': 1.4046010473333275, 'id': 0, 'break_bits': 13.947587781130538}
+
+== g5: 10000000 samples at 2.5e+06 Sa/s; samples on the bottom ADC code: 0
+   M9 levels: dominant median 1.143 V (p5 0.752, p95 1.436); recessive median 9.346 V (p5 6.123, p95 12.568)
+   M6 idle: 67.9 % of samples recessive
+   ID 00 break 674.8 us, sync 19228.6 baud, resp 19229.5 baud (8 edge pairs), resp start phase on the commander's grid -0.000 bit
+   frame NORESP   {'t': 0.32233304088888104, 'id': 1, 'break_bits': 13.947766689718085}
+   ID 0B break 674.9 us, sync 19224.5 baud, resp 19234.2 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19227.7 baud, resp 19205.5 baud (24 edge pairs), resp start phase on the commander's grid -0.127 bit
+   ID 00 break 674.9 us, sync 19233.6 baud, resp 19229.9 baud (8 edge pairs), resp start phase on the commander's grid +0.004 bit
+   frame NORESP   {'t': 0.3700172854999956, 'id': 1, 'break_bits': 13.94760733685933}
+   ID 0B break 674.9 us, sync 19229.5 baud, resp 19240.6 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19231.3 baud, resp 19216.3 baud (20 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.9 us, sync 19230.3 baud, resp 19228.7 baud (8 edge pairs), resp start phase on the commander's grid +0.003 bit
+   frame NORESP   {'t': 0.41764944733332743, 'id': 1, 'break_bits': 13.949954248090663}
+   ID 0B break 674.8 us, sync 19223.3 baud, resp 19231.5 baud (4 edge pairs), resp start phase on the commander's grid -0.007 bit
+   ID 0C break 674.8 us, sync 19223.3 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19231.8 baud, resp 19230.1 baud (8 edge pairs), resp start phase on the commander's grid +0.006 bit
+   frame NORESP   {'t': 0.465333811999995, 'id': 1, 'break_bits': 13.948901662814484}
+   ID 0B break 674.9 us, sync 19229.8 baud, resp 19231.2 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19236.0 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.8 us, sync 19232.0 baud, resp 19230.7 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 0.5130180806666609, 'id': 1, 'break_bits': 13.948661154860519}
+   ID 0B break 674.9 us, sync 19235.2 baud, resp 19230.1 baud (4 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 0C break 674.9 us, sync 19227.9 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19230.4 baud, resp 19232.8 baud (8 edge pairs), resp start phase on the commander's grid -0.005 bit
+   frame NORESP   {'t': 0.5606503104999955, 'id': 1, 'break_bits': 13.950302164309885}
+   ID 0B break 675.0 us, sync 19229.2 baud, resp 19230.9 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.9 us, sync 19225.9 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19223.0 baud, resp 19229.9 baud (8 edge pairs), resp start phase on the commander's grid -0.009 bit
+   frame NORESP   {'t': 0.6083345607272664, 'id': 1, 'break_bits': 13.950504149944027}
+   ID 0B break 674.8 us, sync 19228.2 baud, resp 19230.2 baud (4 edge pairs), resp start phase on the commander's grid -0.007 bit
+   ID 0C break 674.9 us, sync 19233.1 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19235.0 baud, resp 19231.4 baud (8 edge pairs), resp start phase on the commander's grid +0.005 bit
+   frame NORESP   {'t': 0.6560188967999928, 'id': 1, 'break_bits': 13.949118537881652}
+   ID 0B break 674.9 us, sync 19231.5 baud, resp 19238.4 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19232.7 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 675.0 us, sync 19231.1 baud, resp 19229.9 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 0.7036512129230715, 'id': 1, 'break_bits': 13.946539306452204}
+   ID 0B break 674.8 us, sync 19229.6 baud, resp 19227.9 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19230.5 baud, resp 19202.6 baud (20 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 00 break 674.9 us, sync 19232.2 baud, resp 19230.5 baud (8 edge pairs), resp start phase on the commander's grid +0.002 bit
+   frame NORESP   {'t': 0.7513354473333275, 'id': 1, 'break_bits': 13.948407459675302}
+   ID 0B break 674.8 us, sync 19230.0 baud, resp 19230.9 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.8 us, sync 19230.4 baud, resp 19215.3 baud (18 edge pairs), resp start phase on the commander's grid -0.000 bit
+   ID 00 break 674.8 us, sync 19224.5 baud, resp 19229.6 baud (8 edge pairs), resp start phase on the commander's grid -0.008 bit
+   frame NORESP   {'t': 0.7990197052307638, 'id': 1, 'break_bits': 13.949230839527267}
+   ID 0B break 674.9 us, sync 19232.9 baud, resp 19224.1 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.8 us, sync 19230.8 baud, resp 19214.9 baud (2 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.8 us, sync 19232.4 baud, resp 19229.4 baud (8 edge pairs), resp start phase on the commander's grid +0.002 bit
+   frame NORESP   {'t': 0.8466519354999954, 'id': 1, 'break_bits': 13.94931303887252}
+   ID 0B break 674.9 us, sync 19232.1 baud, resp 19229.1 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 675.0 us, sync 19232.0 baud, resp 19157.1 baud (1 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 00 break 674.9 us, sync 19235.9 baud, resp 19231.6 baud (8 edge pairs), resp start phase on the commander's grid +0.002 bit
+   frame NORESP   {'t': 0.8943362691428521, 'id': 1, 'break_bits': 13.947838615772081}
+   ID 0B break 674.9 us, sync 19233.4 baud, resp 19231.1 baud (4 edge pairs), resp start phase on the commander's grid +0.004 bit
+   ID 0C break 674.8 us, sync 19229.1 baud, resp 19220.6 baud (18 edge pairs), resp start phase on the commander's grid -0.000 bit
+   ID 00 break 674.9 us, sync 19228.9 baud, resp 19229.3 baud (8 edge pairs), resp start phase on the commander's grid -0.001 bit
+   frame NORESP   {'t': 0.9420205367999929, 'id': 1, 'break_bits': 13.948791562652511}
+   ID 0B break 674.9 us, sync 19233.2 baud, resp 19238.7 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 674.9 us, sync 19230.6 baud, resp 19210.3 baud (24 edge pairs), resp start phase on the commander's grid +0.038 bit
+   ID 00 break 674.9 us, sync 19230.8 baud, resp 19231.2 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 0.9896527863529371, 'id': 1, 'break_bits': 13.949168447642142}
+   ID 0B break 674.9 us, sync 19227.8 baud, resp 19230.2 baud (4 edge pairs), resp start phase on the commander's grid -0.002 bit
+   ID 0C break 674.8 us, sync 19232.8 baud, resp 19219.0 baud (24 edge pairs), resp start phase on the commander's grid -0.332 bit
+   ID 00 break 674.8 us, sync 19236.0 baud, resp 19228.2 baud (8 edge pairs), resp start phase on the commander's grid +0.007 bit
+   frame NORESP   {'t': 1.0373371061818117, 'id': 1, 'break_bits': 13.948433713077106}
+   ID 0B break 674.9 us, sync 19226.5 baud, resp 19230.9 baud (4 edge pairs), resp start phase on the commander's grid -0.005 bit
+   ID 0C break 675.0 us, sync 19233.4 baud, resp 19224.6 baud (18 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 00 break 674.8 us, sync 19232.3 baud, resp 19230.4 baud (8 edge pairs), resp start phase on the commander's grid +0.003 bit
+   frame NORESP   {'t': 1.0850213767999928, 'id': 1, 'break_bits': 13.948705883194304}
+   ID 0B break 674.9 us, sync 19230.6 baud, resp 19237.1 baud (4 edge pairs), resp start phase on the commander's grid +0.003 bit
+   ID 0C break 674.8 us, sync 19227.2 baud, resp 19228.3 baud (20 edge pairs), resp start phase on the commander's grid +0.000 bit
+   ID 00 break 674.9 us, sync 19229.2 baud, resp 19231.4 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 1.1326536279999884, 'id': 1, 'break_bits': 13.948582267222186}
+   ID 0B break 674.9 us, sync 19225.5 baud, resp 19229.3 baud (4 edge pairs), resp start phase on the commander's grid -0.006 bit
+   ID 0C break 674.9 us, sync 19236.1 baud, resp 19218.4 baud (18 edge pairs), resp start phase on the commander's grid +0.006 bit
+   ID 00 break 674.9 us, sync 19228.7 baud, resp 19229.5 baud (8 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame NORESP   {'t': 1.1803378405714233, 'id': 1, 'break_bits': 13.9510211256699}
+   ID 0B break 674.9 us, sync 19227.4 baud, resp 19230.7 baud (4 edge pairs), resp start phase on the commander's grid -0.005 bit
+   ID 0C break 674.8 us, sync 19233.4 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.8 us, sync 19235.3 baud, resp 19230.8 baud (8 edge pairs), resp start phase on the commander's grid +0.001 bit
+   frame NORESP   {'t': 1.2280221473333275, 'id': 1, 'break_bits': 13.949732683974078}
+   ID 0B break 674.9 us, sync 19230.7 baud, resp 19230.8 baud (4 edge pairs), resp start phase on the commander's grid -0.001 bit
+   ID 0C break 674.9 us, sync 19229.1 baud, resp - baud (0 edge pairs), resp start phase on the commander's grid - bit
+   ID 00 break 674.9 us, sync 19232.7 baud, resp 19230.1 baud (8 edge pairs), resp start phase on the commander's grid +0.003 bit
+   frame NORESP   {'t': 1.275654416799993, 'id': 1, 'break_bits': 13.949633153091462}
+   ID 0B break 674.9 us, sync 19227.6 baud, resp 19230.2 baud (4 edge pairs), resp start phase on the commander's grid -0.004 bit
+   ID 0C break 674.9 us, sync 19228.0 baud, resp 19305.0 baud (1 edge pairs), resp start phase on the commander's grid -0.007 bit
+   ID 00 break 674.8 us, sync 19229.2 baud, resp 19229.7 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 1.3233387473333278, 'id': 1, 'break_bits': 13.948281100537292}
+   ID 0B break 674.9 us, sync 19231.6 baud, resp 19230.8 baud (4 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 0C break 674.8 us, sync 19233.8 baud, resp 19230.8 baud (1 edge pairs), resp start phase on the commander's grid +0.001 bit
+   ID 00 break 674.8 us, sync 19228.4 baud, resp 19231.3 baud (8 edge pairs), resp start phase on the commander's grid -0.002 bit
+   frame NORESP   {'t': 1.3710230567999928, 'id': 1, 'break_bits': 13.947238481894185}
+   ID 0B break 674.9 us, sync 19230.2 baud, resp 19232.5 baud (4 edge pairs), resp start phase on the commander's grid +0.002 bit
+   ID 0C break 674.9 us, sync 19228.4 baud, resp 19185.0 baud (1 edge pairs), resp start phase on the commander's grid +0.000 bit
+   frame CHCKsum  {'t': 1.4067991157647017, 'id': 0, 'break_bits': 13.951332404426834}
+
+== summary over OK frames (345)
+M2 break us: 674.7 .. 675.0 (median 674.9, n=345)
+M2 break, in the commander's sync bit times: 12.97 .. 12.99 (median 12.98, n=345)
+M2 delimiter us: 52.9 .. 53.3 (median 53.1, n=345)
+M2 delimiter, in sync bit times: 1.02 .. 1.03 (median 1.02, n=345)
+M3 commander baud (sync): 19221.3 .. 19240.7 (median 19229.9, n=345) ; error vs 19200: 0.156 %
+M4 response fields by ID: bit rate fitted from same-polarity edge pairs inside each byte, and the phase of the
+   response start on the commander's bit grid (near 0 = the commander's own response; off-grid = another node):
+   ID 00: n=115, 19225.5 .. 19233.7, median 19230.6 baud (+0.159 % vs 19200, +0.003 % vs the commander); phase median -0.001 bit (-0.009 .. +0.008)
+   ID 0B: n=115, 19222.6 .. 19245.8, median 19230.8 baud (+0.161 % vs 19200, +0.005 % vs the commander); phase median -0.001 bit (-0.009 .. +0.008)
+   ID 0C: n=84, 19084.0 .. 19305.0, median 19217.7 baud (+0.092 % vs 19200, -0.064 % vs the commander); phase median -0.000 bit (-0.489 .. +0.473)
+   IDs answered by another node (random phase): 0C; n=84 frames, median 19217.7 baud (p10 19185.0, p90 19230.4), +0.092 % vs 19200, -0.064 % vs the commander
+   IDs answered on the commander's grid: 00 0B; n=230 frames, median 19230.7 baud (p10 19228.6, p90 19233.6), +0.160 % vs 19200, +0.004 % vs the commander

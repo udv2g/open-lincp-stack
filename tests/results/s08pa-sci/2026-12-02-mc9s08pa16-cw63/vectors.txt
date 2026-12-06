@@ -1,0 +1,9 @@
+Entry point: 0xC07B (_Startup)
+VECTOR-ALLOCATION SECTION
+    Address     InitValue   InitFunction
+---------------------------------------------------------------------------------------------
+     0xFFC8        0xD80F   LINP_isr_sci1
+     0xFFD8        0xD818   LINP_isr_mtim0
+     0xFFFE        0xC07B   _Startup
+
+*********************************************************************************************

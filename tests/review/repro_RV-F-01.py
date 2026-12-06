@@ -8,7 +8,7 @@ first 5 minutes (first sample at t = 7 s: brk 35163; about 100 breaks per second
 hdr, shrt, ...) are right as 16-bit saturating counters (any non-zero value stays non-zero), but the totals that make 'breaks = frames received + frames sent' checkable
 (INTEGRATION.md section 6, checks 3 and 4) and the decision count are lost after 5 to 10 minutes, so a long soak cannot confirm them.
 Expected: the totals brk, rx_ok, tx_ok (and dec_n) are wider than 16 bits (or wrap-aware with a documented epoch), so that an hour of traffic (360,000 frames) does not saturate them.
-Actual: ports/s12x-xgate/include/linp_shared.h declares them as linp_u16. Static check; exits 1 while any of the four is 16 bits, 0 when all are 32 bits or wider.
+Actual: ports/common/engine/include/linp_shared.h declares them as linp_u16. Static check; exits 1 while any of the four is 16 bits, 0 when all are 32 bits or wider.
 """
 import os
 import re
@@ -16,7 +16,7 @@ import sys
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-hdr = open(os.path.join(ROOT, "ports", "s12x-xgate", "include", "linp_shared.h"), encoding="utf-8").read()
+hdr = open(os.path.join(ROOT, "ports", "common", "engine", "include", "linp_shared.h"), encoding="utf-8").read()
 bad = []
 for name in ("brk", "rx_ok", "tx_ok", "dec_n"):
     m = re.search(r"\b(linp_u16|linp_u32|unsigned long|unsigned short|uint16_t|uint32_t)\s+%s\s*;" % name, hdr)

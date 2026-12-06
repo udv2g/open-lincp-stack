@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+# The S12 SCI lite catalogue's mutants that its run discards for a compiler warning, each rewritten so that it builds under the suite's strict flags and does
+# exactly what the discarded mutant does (C's precedence written out as parentheses; an unused parameter voided; a statement moved below the declarations).
+# Judged by tests/review/grade-steps/g96_judge.py discards, with the port runner's own judge(). R03 to R07 are not here: each breaks a compile-time check
+# (a negative array size), so the build itself refuses them.
+
+[[mutant]]
+id = "C01v"
+of = "C01"
+family = "seam"
+what = "the core's timeout service runs before the interfaces' activity events in the tick (C01, the call below the declarations)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "    l_u8 i;\n    linp_inst_t *p;\n\n    for (i = 0U; i < LINP_LITE_NIFC; i++)\n    {\n        p = linp_lite_p_of(i);"
+new = "    l_u8 i;\n    linp_inst_t *p;\n\n    lite_timeout_tick();\n    for (i = 0U; i < LINP_LITE_NIFC; i++)\n    {\n        p = linp_lite_p_of(i);"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "            linp_lite_tick_ifc(i, p);\n        }\n    }\n    lite_timeout_tick();"
+new = "            linp_lite_tick_ifc(i, p);\n        }\n    }"
+
+[[mutant]]
+id = "H07v"
+of = "H07"
+family = "port"
+what = "the adapter accepts any rate at init (H07, the unused parameter voided)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "(p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+new = "(p == (linp_inst_t *)0) || ((void)baud, 0) ||"
+
+[[mutant]]
+id = "R12v"
+of = "R12"
+family = "operator"
+what = "linp_adapt_lite.c:183 `||` -> `&&`, parenthesised as C binds it"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "if ((ifc >= LINP_LITE_NIFC) || (p == (linp_inst_t *)0) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+new = "if (((ifc >= LINP_LITE_NIFC) && (p == (linp_inst_t *)0)) || (baud != (l_u16)LINP_LITE_BAUD) ||"
+
+[[mutant]]
+id = "R14v"
+of = "R14"
+family = "operator"
+what = "linp_adapt_lite.c:184 `||` -> `&&`, parenthesised as C binds it"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "        (linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)) || ((linp_lite_bound[ifc] != 0U) && (linp_lite_bound[ifc] != (linp_u8)(hw + 1U))))"
+new = "        ((linp_lite_bound[1U - ifc] == (linp_u8)(hw + 1U)) && ((linp_lite_bound[ifc] != 0U) && (linp_lite_bound[ifc] != (linp_u8)(hw + 1U)))))"
+
+[[mutant]]
+id = "R20v"
+of = "R20"
+family = "operator"
+what = "linp_adapt_lite.c:266 `||` -> `&&`, parenthesised as C binds it"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "if ((n < 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U))"
+new = "if (((n < 1U) && (n > 8U)) || (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U))"
+
+[[mutant]]
+id = "R26v"
+of = "R26"
+family = "operator"
+what = "linp_adapt_lite.c:384 first `||` -> `&&`, parenthesised as C binds it"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "if ((ev == LINP_EV_BREAK_OK) || (ev == LINP_EV_SYNC_OK) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+new = "if (((ev == LINP_EV_BREAK_OK) && (ev == LINP_EV_SYNC_OK)) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+
+[[mutant]]
+id = "R27v"
+of = "R27"
+family = "operator"
+what = "linp_adapt_lite.c:384 second `||` -> `&&`, parenthesised as C binds it"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "if ((ev == LINP_EV_BREAK_OK) || (ev == LINP_EV_SYNC_OK) || (ev == LINP_EV_PID_ERROR) || (ev == LINP_EV_WAKEUP))"
+new = "if ((ev == LINP_EV_BREAK_OK) || ((ev == LINP_EV_SYNC_OK) && (ev == LINP_EV_PID_ERROR)) || (ev == LINP_EV_WAKEUP))"
+
+[[mutant]]
+id = "R29v"
+of = "R29"
+family = "operator"
+what = "linp_adapt_lite.c:413 second `&&` -> `||`, parenthesised as C binds it"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+line = 413
+old = "    if ((seen != 0U) && (p->mode != LINP_M_SLEEP) && (p->mode != LINP_M_OFF))"
+new = "    if (((seen != 0U) && (p->mode != LINP_M_SLEEP)) || (p->mode != LINP_M_OFF))"
+
+[[mutant]]
+id = "R20w"
+of = "R20"
+family = "operator"
+what = "linp_adapt_lite.c:266 R20 as it acts: (n < 1U) && (n > 8U) is never true, so the send's length check is gone (R20v still draws an always-false warning)"
+[[mutant.edit]]
+file = "linp_adapt_lite.c"
+old = "if ((n < 1U) || (n > 8U) || (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U))"
+new = "if (linp_lite_op(ifc, LINP_OP_SEND, 0U, n, data) != 0U)"

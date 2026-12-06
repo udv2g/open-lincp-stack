@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The port check's view of the S08PA SCI port (tools/check_port.py, docs/PORT-CONTRACT.md "Running the port check"). The scenario lists are the suite's
+# (tests/ports/s08pa-sci/s08_port_tests.py); the check compares them.
+
+name = "s08pa-sci"
+core = "lite"
+cpu = "hcs08"
+part = "MC9S08PA16"
+suite = "test_port_s08pa_sci"
+suite_module = "s08_port_tests"
+model = "tests/ports/s08pa-sci/sim"
+defines = ["LINP_TARGET_HOST=1", "LINP_BUS_HZ=8000000UL"]
+engine_unit = "linp_engine_s08pa.c"
+isr = "linp_isr_s08pa.c"
+asm_in = ["linp_hal_s08pa.c"]
+part_names = '\bS08PA|MC9S08|\bMTIM0?_|\bSCG_C[0-9]|\bLBKDE\b|\bLBKDIF\b'
+register_names = '\bSCI[0-2]_(?:BD[HL]|C[1-3]|S[12]|D)\b|\bSCG_C[0-9]\b|\bMTIM0_\w+'   # the part header's names a target build uses (L1, L3)
+register_pages = ["0x3000-0x30FF"]        # the high page of the SCIs and the SCG (L1)
+parts = ["MC9S08PA16"]
+instances = ["SCI0", "SCI1"]
+board_hook = "required"
+latencies_us = [0, 25, 100]
+not_on_a_port = ["partial_timeout_from_response_start", "refused_wake_pulse_stays_asleep", "rx_data_bytes_are_events", "sleep_and_wake"]
+
+[[interrupt_model]]
+build = "the port as built (one interrupt level: the I bit)"
+defines = []
+model = "ONE_LEVEL"
+
+[[interrupt_model]]
+build = "on SCI0, with the common counter set"
+defines = ["LINP_S08PA_SCI=0", "LINP_COUNTERS=1"]
+model = "ONE_LEVEL"

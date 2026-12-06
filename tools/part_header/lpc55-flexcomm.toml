@@ -1,0 +1,403 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
+#
+# The facts of the LPC55 FLEXCOMM port's own tables (ports/lpc55-flexcomm/include/linp_part_lpc5536.h and linp_regs_lpc553x.h: the host models', written
+# from the LPC553x reference manual) that tools/check_part_header.py compares with the SDK's device header a target build includes (fsl_device_registers.h,
+# which selects LPC55S36.h for the family). The register offsets are members of the header's structures, which this text check does not read; a target
+# build compares the bases and interrupt numbers at compile time (src/linp_hal_flexcomm.c).
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(0)"
+header = "FLEXCOMM0_BASE"
+rm = "FLEXCOMM0"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(0)"
+header = "FLEXCOMM0_IRQn"
+rm = "FLEXCOMM0"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(1)"
+header = "FLEXCOMM1_BASE"
+rm = "FLEXCOMM1"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(1)"
+header = "FLEXCOMM1_IRQn"
+rm = "FLEXCOMM1"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(2)"
+header = "FLEXCOMM2_BASE"
+rm = "FLEXCOMM2"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(2)"
+header = "FLEXCOMM2_IRQn"
+rm = "FLEXCOMM2"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(3)"
+header = "FLEXCOMM3_BASE"
+rm = "FLEXCOMM3"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(3)"
+header = "FLEXCOMM3_IRQn"
+rm = "FLEXCOMM3"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(4)"
+header = "FLEXCOMM4_BASE"
+rm = "FLEXCOMM4"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(4)"
+header = "FLEXCOMM4_IRQn"
+rm = "FLEXCOMM4"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(5)"
+header = "FLEXCOMM5_BASE"
+rm = "FLEXCOMM5"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(5)"
+header = "FLEXCOMM5_IRQn"
+rm = "FLEXCOMM5"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(6)"
+header = "FLEXCOMM6_BASE"
+rm = "FLEXCOMM6"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(6)"
+header = "FLEXCOMM6_IRQn"
+rm = "FLEXCOMM6"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_BASE(7)"
+header = "FLEXCOMM7_BASE"
+rm = "FLEXCOMM7"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_FC_IRQ(7)"
+header = "FLEXCOMM7_IRQn"
+rm = "FLEXCOMM7"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_BASE(0)"
+header = "CTIMER0_BASE"
+rm = "CTIMER0"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_IRQ(0)"
+header = "CTIMER0_IRQn"
+rm = "CTIMER0"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_BASE(1)"
+header = "CTIMER1_BASE"
+rm = "CTIMER1"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_IRQ(1)"
+header = "CTIMER1_IRQn"
+rm = "CTIMER1"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_BASE(2)"
+header = "CTIMER2_BASE"
+rm = "CTIMER2"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_IRQ(2)"
+header = "CTIMER2_IRQn"
+rm = "CTIMER2"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_BASE(3)"
+header = "CTIMER3_BASE"
+rm = "CTIMER3"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_IRQ(3)"
+header = "CTIMER3_IRQn"
+rm = "CTIMER3"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_BASE(4)"
+header = "CTIMER4_BASE"
+rm = "CTIMER4"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_CT_IRQ(4)"
+header = "CTIMER4_IRQn"
+rm = "CTIMER4"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_SYSCON_BASE"
+header = "SYSCON_BASE"
+rm = "SYSCON"
+
+[[fact]]
+kind = "define"
+ours = "LINP_PART_IOCON_BASE"
+header = "IOCON_BASE"
+rm = "IOCON"
+
+[[fact]]
+kind = "define"
+ours = "LINP_NVIC_PRIO_BITS"
+header = "__NVIC_PRIO_BITS"
+rm = "NVIC priority bits"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CFG_ENABLE"
+header = "USART_CFG_ENABLE_MASK"
+rm = "CFG ENABLE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CFG_LINMODE"
+header = "USART_CFG_LINMODE_MASK"
+rm = "CFG LINMODE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CFG_LOOP"
+header = "USART_CFG_LOOP_MASK"
+rm = "CFG LOOP"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CTL_TXBRKEN"
+header = "USART_CTL_TXBRKEN_MASK"
+rm = "CTL TXBRKEN"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_CTL_TXDIS"
+header = "USART_CTL_TXDIS_MASK"
+rm = "CTL TXDIS"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_RXIDLE"
+header = "USART_STAT_RXIDLE_MASK"
+rm = "STAT RXIDLE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_TXIDLE"
+header = "USART_STAT_TXIDLE_MASK"
+rm = "STAT TXIDLE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_DELTACTS"
+header = "USART_STAT_DELTACTS_MASK"
+rm = "STAT DELTACTS"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_TXDISSTAT"
+header = "USART_STAT_TXDISSTAT_MASK"
+rm = "STAT TXDISSTAT"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_RXBRK"
+header = "USART_STAT_RXBRK_MASK"
+rm = "STAT RXBRK"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_DELTARXBRK"
+header = "USART_STAT_DELTARXBRK_MASK"
+rm = "STAT DELTARXBRK"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_START"
+header = "USART_STAT_START_MASK"
+rm = "STAT START"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_FRAMERRINT"
+header = "USART_STAT_FRAMERRINT_MASK"
+rm = "STAT FRAMERRINT"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_PARITYERRINT"
+header = "USART_STAT_PARITYERRINT_MASK"
+rm = "STAT PARITYERRINT"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_RXNOISEINT"
+header = "USART_STAT_RXNOISEINT_MASK"
+rm = "STAT RXNOISEINT"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_STAT_ABERR"
+header = "USART_STAT_ABERR_MASK"
+rm = "STAT ABERR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOCFG_ENABLETX"
+header = "USART_FIFOCFG_ENABLETX_MASK"
+rm = "FIFOCFG ENABLETX"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOCFG_ENABLERX"
+header = "USART_FIFOCFG_ENABLERX_MASK"
+rm = "FIFOCFG ENABLERX"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOCFG_EMPTYTX"
+header = "USART_FIFOCFG_EMPTYTX_MASK"
+rm = "FIFOCFG EMPTYTX"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOCFG_EMPTYRX"
+header = "USART_FIFOCFG_EMPTYRX_MASK"
+rm = "FIFOCFG EMPTYRX"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOSTAT_TXERR"
+header = "USART_FIFOSTAT_TXERR_MASK"
+rm = "FIFOSTAT TXERR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOSTAT_RXERR"
+header = "USART_FIFOSTAT_RXERR_MASK"
+rm = "FIFOSTAT RXERR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOSTAT_TXEMPTY"
+header = "USART_FIFOSTAT_TXEMPTY_MASK"
+rm = "FIFOSTAT TXEMPTY"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOSTAT_TXNOTFULL"
+header = "USART_FIFOSTAT_TXNOTFULL_MASK"
+rm = "FIFOSTAT TXNOTFULL"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOSTAT_RXNOTEMPTY"
+header = "USART_FIFOSTAT_RXNOTEMPTY_MASK"
+rm = "FIFOSTAT RXNOTEMPTY"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOSTAT_RXFULL"
+header = "USART_FIFOSTAT_RXFULL_MASK"
+rm = "FIFOSTAT RXFULL"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOTRIG_RXLVLENA"
+header = "USART_FIFOTRIG_RXLVLENA_MASK"
+rm = "FIFOTRIG RXLVLENA"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFORD_FRAMERR"
+header = "USART_FIFORD_FRAMERR_MASK"
+rm = "FIFORD FRAMERR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFORD_PARITYERR"
+header = "USART_FIFORD_PARITYERR_MASK"
+rm = "FIFORD PARITYERR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFORD_RXNOISE"
+header = "USART_FIFORD_RXNOISE_MASK"
+rm = "FIFORD RXNOISE"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_INTEN_DELTARXBRK"
+header = "USART_INTENSET_DELTARXBRKEN_MASK"
+rm = "INTENSET DELTARXBRKEN"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOINT_TXERR"
+header = "USART_FIFOINTENSET_TXERR_MASK"
+rm = "FIFOINTENSET TXERR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOINT_RXERR"
+header = "USART_FIFOINTENSET_RXERR_MASK"
+rm = "FIFOINTENSET RXERR"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOINT_TXLVL"
+header = "USART_FIFOINTENSET_TXLVL_MASK"
+rm = "FIFOINTENSET TXLVL"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_FIFOINT_RXLVL"
+header = "USART_FIFOINTENSET_RXLVL_MASK"
+rm = "FIFOINTENSET RXLVL"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_TCR_CEN"
+header = "CTIMER_TCR_CEN_MASK"
+rm = "TCR CEN"
+
+[[fact]]
+kind = "mask"
+ours = "LINP_TCR_CRST"
+header = "CTIMER_TCR_CRST_MASK"
+rm = "TCR CRST"

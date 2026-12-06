@@ -8,4 +8,4 @@ out/
 *.s19
 *.map
 .venv/
-.claude/worktrees/
+*.local.json

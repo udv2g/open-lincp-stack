@@ -1,0 +1,35 @@
+core         RAM     0  code  2363  const     8  other     0
+tables       RAM    78  code     0  const   350  other     0
+port         RAM   134  code  2760  const     0  other     0
+application  RAM     0  code    71  const     0  other     0
+toolchain    RAM     0  code    31  const    55  other     0
+LIN (core, tables, port): RAM 212 of the budget's 962 (750 free); code and constants 5481
+  RAM lite_cfg.c.o           lite_buf_LI0               26  .data (RAM)
+  RAM lite_cfg.c.o           lite_buf_LI1               26  .data (RAM)
+  RAM lite_cfg.c.o           lite_flg_LI0                3  .bss (RAM)
+  RAM lite_cfg.c.o           lite_st_LI0                10  .bss (RAM)
+  RAM lite_cfg.c.o           lite_flg_LI1                3  .bss (RAM)
+  RAM lite_cfg.c.o           lite_st_LI1                10  .bss (RAM)
+  RAM linp_data_s12l.c.o     linp_sci0                  66  .common (RAM)
+  RAM linp_data_s12l.c.o     linp_sci1                  66  .common (RAM)
+  RAM linp_adapt_lite_s12l.c.o linp_lite_bound             2  .bss (RAM)
+segments: .vectSeg263 4, .vectSeg264 2, .vectSeg265 2, RAM 468, ROM_C000 5700
+  register _OCPD        map 0x006C  table 0x006C  agree
+  register _SCI0BD      map 0x00C8  table 0x00C8  agree
+  register _SCI1BD      map 0x00D0  table 0x00D0  agree
+  register _SCI2BD      map 0x00E8  table 0x00E8  agree
+  register _TC0         map 0x0050  table 0x0050  agree
+  register _TC1         map 0x0052  table 0x0052  agree
+  register _TC2         map 0x0054  table 0x0054  agree
+  register _TC3         map 0x0056  table 0x0056  agree
+  register _TC4         map 0x0058  table 0x0058  agree
+  register _TC5         map 0x005A  table 0x005A  agree
+  register _TC6         map 0x005C  table 0x005C  agree
+  register _TC7         map 0x005E  table 0x005E  agree
+  register _TCNT        map 0x0044  table 0x0044  agree
+  register _TFLG1       map 0x004E  table 0x004E  agree
+  register _TIE         map 0x004C  table 0x004C  agree
+  register _TIOS        map 0x0040  table 0x0040  agree
+registers: 16 of the port's table found in the map, 0 disagree; missing: none
+SCI registers at base + the S12SCIV5 offset: 18 in the map, 0 disagree
+mapping (OBJECT-DEPENDENCIES): 0 problems

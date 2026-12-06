@@ -22,6 +22,37 @@ from support import TempDir, compilers, run  # noqa: E402
 PORT = csw.PORT
 
 
+# the shared engine beside PORT (ports/common: engine/include, engine/src, and hal for the S12SCIV5 sequences); functions of PORT, which a mutation harness redirects
+def engine_inc():
+    return os.path.join(csw.common_of(PORT), "engine", "include")
+
+
+def engine_src():
+    return os.path.join(csw.common_of(PORT), "engine", "src")
+
+
+STANDIN = os.path.join(HERE, "standin")          # derivative.h of our own for the host compiles of the target branch (the reference manual's addresses)
+
+
+def xg_incs():
+    return ["-I", os.path.join(PORT, "include"), "-I", engine_inc(), "-I", os.path.join(csw.common_of(PORT), "hal"), "-I", STANDIN]
+
+
+def copy_port(d):
+    """a scratch copy of the XGATE port and the shared engine beside it, laid out as ports/ is; returns the port directory of the copy"""
+    shutil.copytree(PORT, os.path.join(d, "ports", "s12x-xgate"))
+    shutil.copytree(csw.common_of(PORT), os.path.join(d, "ports", "common"))
+    return os.path.join(d, "ports", "s12x-xgate")
+
+
+def header_of(p, fname):
+    """a header of the port's build in a copy: the port's own include/, else the shared engine's, else ports/common/hal"""
+    for inc in csw.inc_dirs(p):
+        if os.path.exists(os.path.join(inc, fname)):
+            return os.path.join(inc, fname)
+    raise AssertionError("no header %s in %s" % (fname, p))
+
+
 def optional_build_output(variable, name):
     """Path of a file a vendor toolchain wrote (a compiler listing, a linker map), or None: the environment variable `variable` if it names an existing file,
     else the newest build/<tool>/<run>/<config>/<name> under the repository root (build/ is not tracked)."""
@@ -44,9 +75,9 @@ class PortSingleWriter(unittest.TestCase):
 
     def test_the_check_finds_a_violation(self):
         with TempDir() as d:
-            shutil.copytree(PORT, os.path.join(d, "p"))
-            eng = os.path.join(d, "p", "src", "linp_engine.c")
-            cpu = os.path.join(d, "p", "src", "linp_cpu.c")
+            p = copy_port(d)
+            eng = csw.src_path(p, "linp_engine.c")
+            cpu = csw.src_path(p, "linp_cpu.c")
             with open(eng) as fh:
                 e = fh.read()
             with open(cpu) as fh:
@@ -55,30 +86,29 @@ class PortSingleWriter(unittest.TestCase):
                 fh.write(e.replace("p->evt_head = nx;", "p->evt_head = nx;\n    p->cmd_head = 0U;"))
             with open(cpu, "w") as fh:
                 fh.write(c.replace("sh->cmd_head = nx;", "sh->cmd_head = nx;\n    sh->mode = 1U;"))
-            problems, _, _ = csw.check(os.path.join(d, "p"))
+            problems, _, _ = csw.check(p)
             text = "\n".join(problems)
             self.assertIn("cmd_head is W:CPU and is written from the XG side", text)
             self.assertIn("mode is W:XG and is written from the CPU side", text)
 
     def test_an_untagged_field_is_refused(self):
         with TempDir() as d:
-            shutil.copytree(PORT, os.path.join(d, "p"))
-            h = os.path.join(d, "p", "include", "linp_shared.h")
+            p = copy_port(d)
+            h = header_of(p, "linp_shared.h")
             with open(h) as fh:
                 t = fh.read()
             with open(h, "w") as fh:
                 fh.write(t.replace("volatile linp_u8 fseq;                 /* W:XG", "volatile linp_u8 fseq;                 /*"))
-            problems, _, _ = csw.check(os.path.join(d, "p"))
+            problems, _, _ = csw.check(p)
             self.assertTrue(any("fseq has no W: tag" in p for p in problems), problems)
 
 
     def mutated(self, edits, extra_head=None):
         """check() on a copy of the port with `edits` = [(file, old, new)] applied (src/ for a .c file, include/ for a header); returns the problems"""
         with TempDir() as d:
-            p = os.path.join(d, "p")
-            shutil.copytree(PORT, p)
+            p = copy_port(d)
             for fname, old, new in edits:
-                path = os.path.join(p, "include" if fname.endswith(".h") else "src", fname)
+                path = header_of(p, fname) if fname.endswith(".h") else csw.src_path(p, fname)
                 with open(path) as fh:
                     text = fh.read()
                 self.assertIn(old, text, "the text this test edits is not in %s any more" % fname)
@@ -133,7 +163,7 @@ class PortXgateSubset(unittest.TestCase):
     HELPERS = ("linp_pid_make", "linp_pid_check", "linp_checksum", "linp_engine_sci", "linp_engine_cmd", "linp_engine_tick")
 
     def test_the_engine_stays_in_the_subset(self):
-        for f in (os.path.join(PORT, "include", "linp_proto.h"), os.path.join(PORT, "src", "linp_engine.c")):
+        for f in (os.path.join(engine_inc(), "linp_proto.h"), os.path.join(engine_src(), "linp_engine.c")):
             problems, funcs = cxs.check(f, extra_defined=self.HELPERS)
             self.assertEqual(problems, [], f)
             self.assertGreater(len(funcs), 2)
@@ -237,7 +267,7 @@ class PortEngineStrictC(unittest.TestCase):
         obj = os.path.join(d, "engine.o")
         flags = ["-std=c90", "-pedantic-errors", "-Wall", "-Wextra", "-Wconversion", "-Wshadow", "-Wstrict-prototypes", "-Wmissing-prototypes", "-Wundef",
                  "-Wcast-qual", "-Wdeclaration-after-statement", "-Werror", "-Wno-int-to-pointer-cast", "-Wno-unknown-pragmas", "-O1", "-DLINP_TARGET_S12X=1"] + list(extra)   # the register casts are 16-bit addresses on the part; the CodeWarrior pragmas (CODE_SEG, DATA_SEG, push, pop) are its own
-        r = run([cc] + flags + ["-I", os.path.join(PORT, "include"), "-c", os.path.join(PORT, "src", "linp_engine.c"), "-o", obj])
+        r = run([cc] + flags + xg_incs() + ["-c", os.path.join(engine_src(), "linp_engine.c"), "-o", obj])
         self.assertEqual(r.returncode, 0, r.stderr[:3000])
         return obj
 
@@ -326,7 +356,7 @@ class PortConfiguration(unittest.TestCase):
         cc = compilers()[0]
         with TempDir() as d:
             flags = ["-std=c90", "-pedantic-errors", "-Wall", "-Wextra", "-Werror", "-Wno-int-to-pointer-cast", "-Wno-unknown-pragmas", "-O1", "-DLINP_TARGET_S12X=1", "-D" + define]
-            return run([cc] + flags + ["-I", os.path.join(PORT, "include"), "-c", os.path.join(PORT, "src", "linp_engine.c"), "-o", os.path.join(d, "e.o")])
+            return run([cc] + flags + xg_incs() + ["-c", os.path.join(engine_src(), "linp_engine.c"), "-o", os.path.join(d, "e.o")])
 
     @unittest.skipUnless(compilers(), "no C compiler found")
     def test_a_ring_depth_that_is_not_a_power_of_two_does_not_compile(self):
@@ -346,33 +376,78 @@ class PortConfiguration(unittest.TestCase):
 
     def test_the_s12x_register_addresses_are_the_manuals(self):
         """MC9S12XE reference manual, register map (appendix E): ECT TCNT 0x0044; PIT 0x0340..0x0349; INT_XGPRIO 0x0126, INT_CFADDR 0x0127, INT_CFDATA0 0x0128; XGMCTL 0x0380,
-        XGIF 0x0388..0x0396 (XGIF_0F_00 at 0x0396), XGSWT 0x0398; the SCI bases 0x00C8 (SCI0), 0x00D0 (SCI1), 0x00B8 (SCI2)"""
-        with open(os.path.join(PORT, "include", "linp_hal.h")) as fh:
-            hal = fh.read()
-        hal = hal[hal.index("/* ---- the S12X ---- */"):]                         # the macros of the part, not the host's
-        with open(os.path.join(PORT, "src", "linp_cpu.c")) as fh:
+        XGIF 0x0388..0x0396 (XGIF_0F_00 at 0x0396), XGSWT 0x0398; the SCI bases 0x00C8 (SCI0), 0x00D0 (SCI1), 0x00B8 (SCI2). A target build takes these from the part
+        header by name (docs/PORT-CONTRACT.md PH1); the host's stand-in derivative.h and the shared engine's XGATE defaults (the host models') hold them as the manual gives them."""
+        with open(os.path.join(STANDIN, "derivative.h")) as fh:
+            standin = fh.read()
+        with open(os.path.join(engine_src(), "linp_cpu.c")) as fh:
             cpu = fh.read()
-        want = {
-            "LINP_TIME16": "0x0044U", "LINP_XGSWT_REG": "0x0398U", "LINP_PITTF_REG": "0x0345U", "LINP_XGMCTL_REG": "0x0380U", "LINP_INT_XGPRIO_REG": "0x0126U",
-            "LINP_INT_CFADDR_REG": "0x0127U", "LINP_INT_CFDATA_REG": "0x0128U", "LINP_XGIF_CLEAR": "0x0396U",
-        }
+        want = {"ECT_TCNT": "0x0044U", "XGSWT": "0x0398U", "PITTF": "0x0345U", "XGMCTL": "0x0380U", "INT_XGPRIO": "0x0126U", "INT_CFADDR": "0x0127U", "INT_CFDATA0": "0x0128U",
+                "XGIF_0F_00": "0x0396U", "XGIF_7F_70": "0x0388U", "PITCFLMT": "0x0340U", "PITMTLD0": "0x0346U", "PITMUX": "0x0343U", "PITLD0": "0x0348U", "PITINTE": "0x0344U",
+                "PITCE": "0x0342U", "SCI0BDH": "0x00C8U", "SCI1BDH": "0x00D0U", "SCI2BDH": "0x00B8U", "SCI0SR1": "0x00CCU"}
         for name, addr in want.items():
-            m = re.search(r"#define %s\b[^\n]*" % name, hal)
+            m = re.search(r"#define %s\b[^\n]*" % name, standin)
             self.assertIsNotNone(m, name)
             self.assertIn(addr, m.group(0), "%s: %s" % (name, m.group(0)))
-        # the PIT registers named by their comments in LINP_PIT0_SETUP
-        pit = hal[hal.index("#define LINP_PIT0_SETUP"):]
-        for reg, addr in (("PITCFLMT", "0x0340U"), ("PITMTLD0", "0x0346U"), ("PITMUX", "0x0343U"), ("PITLD0 high", "0x0348U"), ("PITLD0 low", "0x0349U"), ("PITTF", "0x0345U"),
-                          ("PITINTE", "0x0344U"), ("PITCE", "0x0342U")):
-            line = next((l for l in pit.splitlines() if "/* " + reg in l), None)
-            self.assertIsNotNone(line, reg)
-            self.assertIn(addr, line, "%s: %s" % (reg, line))
-        # XGMCTL bits: XGE bit 7, XGIE bit 0 (RM 10.3.1.1)
-        self.assertRegex(hal, r"#define LINP_XGATE_RUNNING\(\) \(\(LINP_XGMCTL_REG & 0x0080U\) != 0U\)")
-        self.assertRegex(hal, r"#define LINP_XGIE_SET\(\) \(\(LINP_XGMCTL_REG & 0x0001U\) != 0U\)")
-        # the SCI register blocks
+        for name, bit in (("XGMCTL_XGE_MASK", "0x0080U"), ("XGMCTL_XGIE_MASK", "0x0001U"), ("PITTF_PTF0_MASK", "0x01U"), ("PITCFLMT_PITE_MASK", "0x80U")):
+            self.assertRegex(standin, r"#define %s %s" % (name, bit))
         self.assertIn("(s == 0U) ? 0x00C8U : ((s == 1U) ? 0x00D0U : 0x00B8U)", cpu)
 
+    def test_the_target_branch_takes_every_register_from_the_part_header(self):
+        """PH1 (docs/PORT-CONTRACT.md): the target branch includes derivative.h and reaches no register by a literal address; an instance the part lacks stops the build"""
+        with open(os.path.join(PORT, "include", "linp_hal.h")) as fh:
+            hal = fh.read()
+        target = hal[hal.index('#include "derivative.h"'):hal.index("/* The XGATE channel numbers")]
+        self.assertEqual(re.findall(r"\b0x0[0-9A-Fa-f]{3}U\b(?!\s*\))", re.sub(r"0x0(?:101|100)U", "", target)), [], "a literal address in the target branch")
+        for n in range(3):
+            self.assertIn("#if LINP_SCI%d_ENABLED && !defined(SCI%dCR2)" % (n, n), target)
+            self.assertIn("#define LINP_XG_SCI%d_BASE ((linp_u16)&SCI%dBDH)" % (n, n), target)
+        self.assertIn("#define LINP_SCI_BASE_OF(s)", target)             # the SCI bases too, which the shared default (the host models') gives otherwise
+        with open(os.path.join(engine_src(), "linp_cpu.c")) as fh:
+            self.assertIn("#ifndef LINP_SCI_BASE_OF", fh.read())
+
+
+@unittest.skipUnless(compilers(), "no C compiler found")
+class PortTargetPartHeader(unittest.TestCase):
+    """the target branch on the host against the stand-in derivative.h: the full part preprocesses in every unit; a part without an enabled SCI, the XGATE, PIT, the
+    ECT or the interrupt router stops each unit with the #error that names it"""
+
+    UNITS = ("linp_engine.c", "linp_xgate_threads.c", "linp_isr_s12x.c")
+
+    def preprocess(self, d, unit, drop=None, defines=()):
+        inc = os.path.join(d, "standin")
+        os.makedirs(inc, exist_ok=True)
+        with open(os.path.join(STANDIN, "derivative.h")) as fh:
+            text = fh.read()
+        if drop:
+            text = "\n".join(l for l in text.splitlines() if "STANDIN-%s */" % drop not in l)
+        with open(os.path.join(inc, "derivative.h"), "w") as fh:
+            fh.write(text)
+        src = os.path.join(engine_src(), unit) if unit == "linp_engine.c" else os.path.join(PORT, "src", unit)
+        incs = ["-I", os.path.join(PORT, "include"), "-I", engine_inc(), "-I", os.path.join(csw.common_of(PORT), "hal"), "-I", inc]
+        return run([compilers()[0], "-E", "-DLINP_TARGET_S12X=1"] + ["-D" + x for x in defines] + incs + [src])
+
+    def test_the_full_part(self):
+        with TempDir() as d:
+            for unit in self.UNITS:
+                with self.subTest(unit):
+                    r = self.preprocess(d, unit)
+                    self.assertEqual(r.returncode, 0, r.stderr[:1500])
+
+    def test_a_part_without_a_module_the_port_needs(self):
+        for drop, defines, message in (("SCI2", (), "SCI2 is not on the part that derivative.h selects"), ("SCI0", (), "SCI0 is not on the part"),
+                                       ("XGATE", (), "the XGATE (XGMCTL, XGSWT, XGIF_0F_00) is not on the part"), ("PIT", (), "PIT channel 0, the port's tick"),
+                                       ("ECT", (), "the ECT's TCNT"), ("INT", (), "the interrupt router")):
+            with self.subTest(drop):
+                with TempDir() as d:
+                    r = self.preprocess(d, "linp_engine.c", drop, defines)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertIn(message, r.stderr)
+
+    def test_a_part_without_sci2_builds_without_it(self):
+        with TempDir() as d:
+            r = self.preprocess(d, "linp_engine.c", "SCI2", ["LINP_SCI2_ENABLED=0"])
+            self.assertEqual(r.returncode, 0, r.stderr[:1500])
 
 if __name__ == "__main__":
     unittest.main()

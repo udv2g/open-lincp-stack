@@ -27,8 +27,11 @@ typedef unsigned long tport_u32;
 /* The number of UARTs this port can drive. The `hardware` number of every interface in your generated configuration (the TOML file's `hardware = N`) must be below it. */
 #define TPORT_INSTANCES 3U
 
-/* TODO 1: the clock that feeds the UART's baud-rate generator, in Hz. */
-#define TPORT_CLOCK_HZ 48000000UL
+/* TODO 1: the clock that feeds the UART's baud-rate generator, in Hz. The application defines it (its clock set-up is its own); the port gives no default,
+   because a default that is not the board's clock is a wrong baud rate no build stops (docs/PORT-CONTRACT.md, K4). */
+#ifndef TPORT_CLOCK_HZ
+#error "TPORT_CLOCK_HZ: define the UART's clock in Hz (the port gives no default)"
+#endif
 
 /* ---- TODO 2: the register map ----------------------------------------------------------------------------------------------------------------------------------------------- */
 

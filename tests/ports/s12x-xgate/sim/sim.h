@@ -32,6 +32,8 @@ sim_config_t *sim_config(void);
 void sim_set_testpoint(void (*fn)(unsigned n));
 void sim_set_xgate_enabled(int on);
 void sim_set_addr_skew(unsigned long skew);  /* moves the shared blocks by `skew` bytes for the port's alignment test: with 1 every block is at an odd address and LIN_DRV_Init refuses */
+#define SIM_HAS_INJECT_DOMINANT 1                    /* port_bench.c compiles the dominant-level kinds of idle_window_from_transition only against a model that has it (ports/s12-sci has its own) */
+void sim_inject_dominant(unsigned sci, unsigned long after_us, unsigned long length_us);   /* a dominant level only this SCI's receiver sees; reported at 10 bit times (break detect) */
 void sim_set_xgie(int on);                  /* XGMCTL.XGIE: with 0 the XGATE's interrupts to the CPU are not delivered (the flags stay set) */
 void sim_cpu_busy_until(vb_time_t t);       /* the CPU takes no hand-off interrupt before this time (an interrupt of the same level is running) */
 void sim_run_xgate_now(void);               /* run every XGATE thread that is requested, now (for a test point) */

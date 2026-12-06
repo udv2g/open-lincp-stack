@@ -16,7 +16,7 @@ none of it imports `lingen` or reads `tests/refmodel.py`.
 | `cacc.py` | builds and runs the C accessor test (clang or gcc, `-std=c99 -O1 -Wall -Wextra`, ASan+UBSan on one case in four) | |
 | `exhaustive_layouts.py` | every scalar layout: frame sizes 1..8, widths 1..16, every offset (3,676 layouts, 62 LDFs), five values each through the write macros of the commander interface and random bytes read through the macros of the responder interface; whole buffer compared after every step | 2 minutes |
 | `validator_matrix.py` | part 2: 208 rows, V-01 .. V-23 and the nine canonical `unsupported` strings, each with the marker that fixes the expected `file:line` | 5 s |
-| `real_ldfs.py` | part 3: the generator over real-world `J3068*.ldf` files (read-only; the directory is `LINTOOLS_APP_DIR`, optional, or the first argument; prints SKIP without it) with 11 configurations each | 5 s |
+| `real_ldfs.py` | part 3: the generator over real-world `*.ldf` files (read-only; the directory is `LINTOOLS_APP_DIR`, optional, or the first argument; prints SKIP without it) with 11 configurations each | 5 s |
 | `mutate_generator.py` | how many deliberate bugs in a scratch copy of `src/lingen` does `prop_generator.py` catch | 43 mutants, about 15 minutes with three processes |
 
 ```

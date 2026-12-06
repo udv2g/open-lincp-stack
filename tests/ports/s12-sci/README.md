@@ -17,9 +17,24 @@ python3 -I tests/ports/s12-sci/check_layering.py                                
 
 (The files are not named `test_*.py` and a hyphenated directory is no package, so `tests/test_port_s12_sci.py` is a six-line entry that imports their classes: `python3 -I -m unittest discover -s tests` finds this suite through it, as it finds the XGATE port's through `tests/test_port_s12x_xgate.py`.)
 
+## The lite build (`ports/s12-sci/lite/`)
+
+```sh
+python3 -I -m unittest discover -s tests -p 'test_port_s12_sci_lite.py'          # the lite build's suite (sci_lite_tests.py), about 10 minutes
+python3 -I tools/check_port.py s12-sci --spec tests/ports/s12-sci/portspec-lite.toml   # the port check of the lite build (portspec.toml is the open-core build's)
+```
+
+`sci_lite_tests.py` builds the lite bench's programs with `c/lite_secc_hybrid.c` as the driver: every interface of the lite core whose hardware instance is an SCI
+of the build runs on the port (the shared engine in direct-call form, the shared lite adapter once per SCI, the build's seam layer and interrupt routines) over the
+register model of `sim/` for an MC9S12G96 at 24 MHz, every other interface on the bench's seam driver model. The pair program with its commander on the port (on
+SCI2, SCI0, SCI1), the dual-commander program with both commanders on the port (SCI0 and SCI1, SCI1 and SCI0, SCI2 and SCI0), engine latencies 0, 25 and 100 us,
+both first-header settings, the sweeps, the register model's TIM channel as the tick instead of the bench's timer, the sanitizers; `NOT_ON_A_PORT` says which
+scenarios do not apply and why. The driver checks the shared tick in every run: each interface on the port gets its activity events, and the core's timeout
+service runs once per tick, after them. `ports/s12-sci/LITE.md` section 7 is the plan.
+
 ## What the host tests are
 
-The sources under test are the real ones, compiled for the host with `-DLINP_TARGET_HOST` and the part's define (`LINP_PART_XET256` or `LINP_PART_G96`): the **byte engine, the CPU side and the seam of `ports/s12x-xgate/`** through the wrappers of `ports/s12-sci/src/`, the port's own `linp_hal_s12sci.c` and `linp_isr_s12sci.c`. They are linked with
+The sources under test are the real ones, compiled for the host with `-DLINP_TARGET_HOST` and the part's define (`LINP_PART_XET256` or `LINP_PART_G96`): the **byte engine, the CPU side and the seam of `ports/common/engine/`** through the wrappers of `ports/s12-sci/src/`, the port's own `linp_hal_s12sci.c` and `linp_isr_s12sci.c`. They are linked with
 
 * the **bench** of `tests/bench/` (its scenario programs, unmodified), whose virtual LIN bus `vbus.c` is built *without* its own driver model (`-DVB_EXTERNAL_DRIVER`) and with the external-node hook, its own 500 us timer silenced (the models raise the tick); and
 * the **register-level models** of `tests/ports/s12-sci/sim/` (`sim.c`): the **S12SCIV5** (registers and flags the port touches, status-then-data clearing, break detect after 10 zero bits, bit-error detect, overrun, the break and wake-up byte shapes; the model of both parts, as their chapters 20 are the same), the **interrupt module of each part** (S12XINTV2: `INT_CFADDR`/`INT_CFDATA`, RQST and levels, the CPU takes a request above its processing level when I is clear, an RTI pass at level 1 holds off what is at or below it; S12SINTV1: no registers at all, served in vector order, a touch of `INT_CFDATA` stops the run), the **tick timer of each part** (the PIT's channels 0 and 1 with auto-reload and merging flags; the TIM's output compare with `TCn`, `TFLG1` clearing by writing 1, `OCPD`, wrap-around matches) and the CPU's I bit. `linp_hal_s12sci.c` runs **as it is** over a register bus (`linp_host_bus_*`) that refuses a register the part does not have.

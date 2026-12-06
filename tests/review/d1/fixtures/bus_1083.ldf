@@ -4,7 +4,7 @@
  *
  * Audit fixture: tests/fixtures/bus.ldf with the declared time base 1.083 ms (an application's timer tick of 1.0833 ms) and the delays scaled
  * to whole ticks (10 or 12), so that the commander ticks at the declared time base and no time_base_ms is needed.
- * Test fixture written for this repository (not derived from any standard's example or any existing LDF).
+ * Test fixture written for this repository.
  * Two nodes (a commander "Cmdr" and a responder "Resp") plus a third node "Spare", six frames, signals of
  * 1, 3, 4, 8, 12 and 16 bits, one 3-byte array, two schedules.
  */

@@ -17,13 +17,15 @@ Tags: **[RM]** the reference manual, **[HOST]** shown by the host models, **[PAR
 ## 1. What you get
 
 ```
-ports/s12x-xgate/include/   linp_config.h  linp_shared.h  linp_hal.h  linp_sci_v5.h  linp_proto.h  linp_engine.h  linp_diag.h
-ports/s12x-xgate/src/       CPU side (HC12 compiler):  linp_cpu.c  linp_seam.c  linp_data.c  linp_isr_s12x.c
-                            XGATE side (XGATE compiler): linp_engine.c  linp_xgate_threads.c
+ports/s12x-xgate/include/     linp_hal.h
+ports/common/engine/include/  linp_config.h  linp_shared.h  linp_proto.h  linp_engine.h  linp_diag.h   (the shared byte engine, ../common/)
+ports/common/hal/             linp_sci_v5.h
+ports/s12x-xgate/src/         CPU side (HC12 compiler):  linp_isr_s12x.c          XGATE side (XGATE compiler): linp_xgate_threads.c
+ports/common/engine/src/      CPU side (HC12 compiler):  linp_cpu.c  linp_seam.c  linp_data.c     XGATE side (XGATE compiler): linp_engine.c
 ```
 
 * `linp_cpu.c`: the 17 `LIN_DRV_*` functions the core calls (success is 0), the hand-off from the engine to the core's callback, the tick, the node-state variable and the
-  diagnostics (`LINP_DiagGet`, `LINP_DiagTrace`, `LINP_DiagClear`; `include/linp_diag.h`).
+  diagnostics (`LINP_DiagGet`, `LINP_DiagTrace`, `LINP_DiagClear`; `ports/common/engine/include/linp_diag.h`).
 * `linp_seam.c`: `LIN_ProcessParity`, `LIN_MakeChecksumByte`, `LIN_AutoBaudCapture`, the three symbols of the contract that are not `LIN_DRV_*` functions.
 * `linp_data.c`: the shared objects `linp_glob` and `linp_sci0` to `linp_sci2`, in the section `SHARED_NEAR_DATA`.
 * `linp_isr_s12x.c`: the five CPU interrupt routines (`LINP_isr_sci0/1/2`, `LINP_isr_swt0`, `LINP_isr_tick`) that run the XGATE-to-CPU legs.
@@ -43,11 +45,19 @@ ports/s12x-xgate/src/       CPU side (HC12 compiler):  linp_cpu.c  linp_seam.c  
    `LINP_TICK_US`. The engine reads none of the core's tables (it holds no pointer to any), so the generator's `data_section` is **not needed** for this port; only the
    port's own blocks are shared with the XGATE.
 3. **The port, CPU side**, with your HC12 options (a banked-flash XET256 build: `-CpuHCS12XE -Mb -MapFLASH -D__MAP_FLASH__ -DS12X -D__FAR_DATA`, and `-Dinline=` as for the core):
-   `linp_cpu.c linp_seam.c linp_data.c linp_isr_s12x.c`, include directory `ports/s12x-xgate/include`.
-4. **The port, XGATE side**, with the XGATE compiler (`-CPUXG2 -F2`): `linp_engine.c` and `linp_xgate_threads.c`, include directory `ports/s12x-xgate/include`. In a CodeWarrior project a
+   `linp_cpu.c linp_seam.c linp_data.c linp_isr_s12x.c`, include directories `ports/s12x-xgate/include`, `ports/common/engine/include`, `ports/common/hal`, in that order.
+4. **The port, XGATE side**, with the XGATE compiler (`-CPUXG2 -F2`): `linp_engine.c` and `linp_xgate_threads.c`, the same include directories. In a CodeWarrior project a
    file ends in `.cxgate` to be compiled by the XGATE compiler: two one-line wrappers (`#include "linp_engine.c"`, `#include "linp_xgate_threads.c"`) keep the port's sources
    untouched. **Give both compilers the same `-D` options**: the structure layout is checked at compile time on both sides (`LINP_CHECK_SIZE`), and a different SCI mask would not link.
-5. **Per-build definitions.** `include/linp_config.h` lists every one with its default; set them before the port's header is included, or with `-D`:
+   **The part's header** (both sides). A target build includes your project's `derivative.h` (`#include "derivative.h"`, which includes the toolchain's header of the part:
+   `mc9s12xet256.h` for the MC9S12XET256, used where CodeWarrior installs it, `lib/hc12c/include`). Put your project's directory that holds it on the include path of
+   **both** compilers. The port reaches every register by the header's name (`SCI0BDH` and the SCI sets, `ECT_TCNT`, `XGMCTL`, `XGSWT`, `XGIF_0F_00`, `PITCFLMT` and
+   the PIT registers, `INT_XGPRIO`, `INT_CFADDR`, `INT_CFDATA0`). The part you select there decides which SCIs exist: an enabled SCI the part does not have stops the
+   build with `LINP_SCIn_ENABLED: SCIn is not on the part that derivative.h selects`, and so does a part without the XGATE, PIT channel 0, the ECT's TCNT or the
+   interrupt router. Link the part's device source with it (`mc9s12xet256.c` in `lib/hc12c/src`, as a project made by the toolchain's wizard does): it
+   defines the register objects the header declares, and without it the linker makes them at no fixed address (L1823). The port's own offsets, bits and XGATE channel numbers are the reference manual's (the host models use them); `tools/check_part_header.py` compares
+   them with the header (`tools/part_header/s12x-xgate.toml`).
+5. **Per-build definitions.** `ports/common/engine/include/linp_config.h` lists every one with its default; set them before the port's header is included, or with `-D`:
 
    | macro | value | meaning |
    |---|---|---|
@@ -68,7 +78,7 @@ ports/s12x-xgate/src/       CPU side (HC12 compiler):  linp_cpu.c  linp_seam.c  
    stays unusable but safe, profile LP-11.10) when `XGMCTL.XGE` is clear, when `XGMCTL.XGIE` is clear (the XGATE's interrupts to the CPU: without them the engine runs and counts and the CPU never hears
    an event or a tick; bit 0 of `XGMCTL`, [RM] XGATE chapter) and when a shared block is at an odd address. **Set both enables**; `XGMCTL = 0xFBC1` (XGE, XGFRZ, XGIE) does.
    Whether `XGFRZ` (freeze in debug) is wanted is yours: PIT0 keeps running when the XGATE is halted, and the port counts the PIT time-outs that merged because of it (`tick_merged`).
-   The port routes its channels itself, in the first `LIN_DRV_Init`, which also clears its blocks and starts PIT0.
+   The port routes its channels itself, in the first `LIN_DRV_Init` that succeeds, which also clears its blocks and starts PIT0; an Init that fails touches none of them (section 10).
 
 ## 3. Vectors, channels, priorities
 
@@ -129,7 +139,7 @@ module statistics give them. They move with the compiler, its options and your L
   A build with every generated table mutable in RAM does not fit a part with much less.
 * **Flash.** The port's CPU side is banked code; the near (non-banked) flash the port adds is its five routines, 44 bytes.
 * **The XGATE compiler's layout and reach** (every structure of even size, 16-bit members at even offsets, hot fields in the first 26 bytes of a structure) are why the layout looks as it does:
-  [`../../docs/compilers.md`](../../docs/compilers.md) section 4. Do not add a field to `include/linp_shared.h` without reading the comment there.
+  [`../../docs/compilers.md`](../../docs/compilers.md) section 4. Do not add a field to `ports/common/engine/include/linp_shared.h` without reading the comment there.
 
 ## 6. Diagnostics and bring-up checks
 
@@ -138,7 +148,7 @@ an entry is `{TCNT, tick low byte, kind|SCI<<4, a, b}`; `TCNT` is the ECT counte
 Print them through whatever console you have.
 
 * The frame totals `brk`, `rx_ok`, `tx_ok` and `dec_n` are 32 bit (`unsigned long`: print with `%lu`); every other counter saturates at 65535.
-* All are zeroed once, by the first `LIN_DRV_Init` after a reset, and are **cumulative from then on**: a `LIN_DRV_Deinit` and `LIN_DRV_Init` pair does not clear them, so a criterion is a
+* All are zeroed once, by the first `LIN_DRV_Init` that succeeds after a reset, and are **cumulative from then on**: a `LIN_DRV_Deinit` and `LIN_DRV_Init` pair does not clear them, so a criterion is a
   **delta over a window**, not an absolute value after a re-initialisation.
 * `orphan` counts a byte that arrives with no frame in progress (the rest of a frame in progress when a responder was initialised, up to 10 bytes): it reads non-zero from boot and is zero from the formed
   link on. `dec_max` is a maximum since boot, and the first frames can arrive while the application still holds interrupts off, so read it after the link has formed.
@@ -194,3 +204,45 @@ C4200 and C4001, structure layout, the reach of a load or store, the relocation 
   are the two places), the generator's debug-name table, and a retained-RAM hook for the core's `DEV_ASSERT` (the stub header makes it a no-op; the host builds run it live with `LIN_STUB_LIVE_ASSERT=1`
   and no assertion fires under the port).
 * **The engine in CPU interrupts instead of on the XGATE** is the other port, `ports/s12-sci/`, which also serves parts without an XGATE (MC9S12G).
+
+## 10. The three port tests of spec revision 7 [HOST]
+
+Spec revision 7 gives a port three tests: `T:port_uninitialised_instance_safe` (LP-11.10), `T:commander_break_length` (LP-2.3) and `T:idle_window_from_transition` (LP-8.3, LP-11.9). All three run
+on the host models (`tests/ports/s12x-xgate/c/port_bench.c`, `port_own.py`); none has run on a part.
+
+**`T:port_uninitialised_instance_safe`.** LP-11.10 asks that every `LIN_DRV_*` call on an instance whose `LIN_DRV_Init` failed or was never called returns an error and has no other effect (no
+hardware, ring or counter). Every refusal of `LIN_DRV_Init` (null pointers, an instance the part or the build does not have, `XGE` or `XGIE` off, blocks at an odd address, an instance not on a bus on
+the host, a baud rate no divisor gives within the tolerance) is decided before the one-time setup, and the setup (blocks cleared, tick and trigger channels routed, PIT0 started) runs only for the
+first Init that is going to succeed. `LIN_DRV_Deinit`, `EnableIRQ` and `DisableIRQ` return `LIN_ERROR` on an instance that is not initialised (or already shut down), `InstallCallback` returns no
+callback and stores none, and `GetCurrentNodeState` says `UNINIT`; every other call already refused. The core is not affected: it installs its callback after a successful Init only and calls neither
+`Deinit` nor the interrupt calls on such an instance; an application that silences the SCI with `(void)LIN_DRV_Deinit(sci)` (section 4) ignores the result. The scenario runs the whole `LIN_DRV_*` list
+on a cold port, beside running instances and after failed Inits, and checks that the instance's block is unchanged byte for byte, that no thread ran and that no register or the PIT was touched.
+
+**`T:commander_break_length`: a known deviation.** A commander's break SHOULD be 13 nominal bit times or more (677.08 us at 19200 bit/s) and at most 26.6. The S12 SCI sends 13 of **its own**
+bit times (`SCISR2.BRK13`, `SCICR2.SBK`; the other choice is 10) and its bit is 16 * SBR / f_bus: at 48 MHz with the divisor 156 that is 52.000 us against 52.083 us nominal, so the break is
+**676.0 us, 12.98 nominal bit times, 1.08 us (0.16 %) short**. This build keeps the 13-bit break: it does not set `LINP_BREAK_BITS`, so it never sets the 9-bit frame around the break
+(the shared S12SCIV5 sequences, `ports/common/hal/linp_sci_v5.h`, also have a 14-bit break, `LINP_BREAK_BITS` 14, which the S12 SCI builds can select; a longer low sent as a byte at a slower
+rate would need a second divisor and its own read-back), so the port records the shortfall as a known deviation (LP-2.3) and does not try to remove it. The scenario derives the figure from the divisor the engine programmed (read back from
+the SCI model) and the bus clock the port was built for, fails only if the break is shorter than the commander's divisor tolerance allows (0.5 %) or longer than 26.6 nominal bit times, and prints the
+numbers. The models' bus carries the nominal bit, so the wire's figure is a scope's: section 6 gives 674 to 675 us on a part; a reading with the edges at 40 % of the supply, as ISO 17987-6 PT-CT 4
+takes them, is not done yet.
+
+**`T:idle_window_from_transition`: `L`, `E`, the tick, and one result that fails.** The test measures from the last transition of the bus, for the eight kinds of last event of ISO 17987-6 PT-CT 64
+and 65 (a complete frame; a wake-up pulse of 5 bit times then recessive; the same then the bus held dominant for 10 s, then a wake-up pulse 1 ms after it ends, which must wake the node; a break and
+sync then recessive, and then dominant; a frame cut off after its third data byte then recessive, and then dominant; a power-up then a wake-up pulse after 100 ms), at 4000, 5000 and 9999 ms and at
+four phases of the 500 us tick, and requires 4 s < t < 10 s. The models have `sim_inject_dominant` for it: a dominant level only the SCI's receiver sees, reported at 10 bit times as the break detector
+does, which the bus model's pulses (delivered at their end) cannot show. For this build:
+
+* **`L` (late):** the delay from the last transition to the event that restarts the idle count, the smallest over the four tick phases (the largest adds up to 0.4 ms of tick phase):
+  a complete frame 0.04 ms after the last byte's end (the stop bit already counted), a pulse of 5 bit times 0.24 ms after its end, a power-up pulse 0.10 ms, a break and sync then recessive 0,
+  a frame cut off after three data bytes 0.61 ms, a bus held dominant 0.65 ms (the break is reported 10 bit times, 0.52 ms, after the level starts). With patch 0008
+  (`patches/0008-idle-through-timeouts.patch`) the core's own header and response timeouts no longer restart the count, so **`L` is at most 0.65 ms**, and the node sleeps at most 1.0 ms after the
+  configured time (`IDLE_L_MAX_US` = 12 ms in the test is a loose bound).
+* **`E` (early):** 0 for these kinds: a held dominant level is measured from its start and the break is reported 0.52 ms after it; a byte is reported at 9.5 bit times. The S12 SCI never reports a pulse at
+  its start (it reports at 9.5 or 10 bit times): for a wake-up pulse of 5 ms (LP-8.5) the break detector fires 4.48 ms before the pulse ends, which is `E` for that case; it is not a kind of the idle test.
+* **The tick source:** PIT0 counts the bus clock, from the same crystal as the baud rate; its accuracy is the crystal's and is **not measured here**. The LP-8.3 margins assume 50 ppm (0.5 ms over 10 s);
+  the board's tolerance is yours to confirm.
+* **Results:** 5000 ms and 4000 ms pass the strict window for every kind and every phase (asleep 0 to 1.0 ms after the configured time, never before it). **9999 ms (0.5 ms short of 10 s)
+  fails the upper bound in two of the 32 combinations, both with the bus held dominant** (the pulse then dominant at tick phase 0; break and sync then dominant at tick phase 250 us): asleep
+  10.000 s after the last transition. Every other combination passes. That is the result LP-8.3 foresees for a configuration whose margin is below the port's `L`; the test records the two
+  combinations (`IDLE_OVER_10S` in `port_own.py`) and fails if they change.

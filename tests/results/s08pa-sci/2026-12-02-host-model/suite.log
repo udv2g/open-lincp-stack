@@ -1,0 +1,292 @@
+test_scenarios (s08_port_tests.LiteResponderOnTheS08pa.test_scenarios) ... ok
+test_scenarios (s08_port_tests.LiteResponderOnTheS08paSanitized.test_scenarios) ... ok
+test_the_port_directory_is_what_its_manifest_ships (s08_model_tests.S08paDesignFacts.test_the_port_directory_is_what_its_manifest_ships)
+The port's directory holds its four documents and the files its manifest names, nothing else (the port's code is checked by ... ok
+test_the_register_facts_of_the_design_are_the_models (s08_model_tests.S08paDesignFacts.test_the_register_facts_of_the_design_are_the_models)
+Each row of the facts table of DESIGN.md section 2 that names a model constant gives the same value as the model's header: the facts are typed once ... ok
+test_address_map (s08_model_tests.S08paModel.test_address_map)
+model case address_map (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_baud_divisors (s08_model_tests.S08paModel.test_baud_divisors)
+model case baud_divisors (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_bdh_latched_by_bdl (s08_model_tests.S08paModel.test_bdh_latched_by_bdl)
+model case bdh_latched_by_bdl (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_break_without_lbkde (s08_model_tests.S08paModel.test_break_without_lbkde)
+model case break_without_lbkde (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_brk13_lengths (s08_model_tests.S08paModel.test_brk13_lengths)
+model case brk13_lengths (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_clock_gates (s08_model_tests.S08paModel.test_clock_gates)
+model case clock_gates (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_cut_frame_conservative (s08_model_tests.S08paModel.test_cut_frame_conservative)
+model case cut_frame_conservative (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_cut_frame_option (s08_model_tests.S08paModel.test_cut_frame_option)
+model case cut_frame_option (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_echo_bit_error (s08_model_tests.S08paModel.test_echo_bit_error)
+model case echo_bit_error (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_echo_readback (s08_model_tests.S08paModel.test_echo_readback)
+model case echo_readback (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_echo_stop_collision (s08_model_tests.S08paModel.test_echo_stop_collision)
+model case echo_stop_collision (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_header_after_lbkdif (s08_model_tests.S08paModel.test_header_after_lbkdif)
+model case header_after_lbkdif (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_irq_lines (s08_model_tests.S08paModel.test_irq_lines)
+model case irq_lines (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_lbkde_inhibits_rdrf (s08_model_tests.S08paModel.test_lbkde_inhibits_rdrf)
+model case lbkde_inhibits_rdrf (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_lbkde_lengths (s08_model_tests.S08paModel.test_lbkde_lengths)
+model case lbkde_lengths (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_lbkde_threshold (s08_model_tests.S08paModel.test_lbkde_threshold)
+model case lbkde_threshold (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_memory_map (s08_model_tests.S08paModel.test_memory_map)
+model case memory_map (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_free_running (s08_model_tests.S08paModel.test_mtim_free_running)
+model case mtim_free_running (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_mod_and_trst (s08_model_tests.S08paModel.test_mtim_mod_and_trst)
+model case mtim_mod_and_trst (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_reset_stopped (s08_model_tests.S08paModel.test_mtim_reset_stopped)
+model case mtim_reset_stopped (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_tick_500us (s08_model_tests.S08paModel.test_mtim_tick_500us)
+model case mtim_tick_500us (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_tof_clear (s08_model_tests.S08paModel.test_mtim_tof_clear)
+model case mtim_tof_clear (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_toie_rule (s08_model_tests.S08paModel.test_mtim_toie_rule)
+model case mtim_toie_rule (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_no_echo (s08_model_tests.S08paModel.test_no_echo)
+model case no_echo (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_raf (s08_model_tests.S08paModel.test_raf)
+model case raf (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_reset_values (s08_model_tests.S08paModel.test_reset_values)
+model case reset_values (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_byte (s08_model_tests.S08paModel.test_rx_byte)
+model case rx_byte (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_framing_error (s08_model_tests.S08paModel.test_rx_framing_error)
+model case rx_framing_error (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_inverted (s08_model_tests.S08paModel.test_rx_inverted)
+model case rx_inverted (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_noise (s08_model_tests.S08paModel.test_rx_noise)
+model case rx_noise (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_overrun (s08_model_tests.S08paModel.test_rx_overrun)
+model case rx_overrun (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_start_glitch (s08_model_tests.S08paModel.test_rx_start_glitch)
+model case rx_start_glitch (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_tolerance (s08_model_tests.S08paModel.test_rx_tolerance)
+model case rx_tolerance (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rxedgif (s08_model_tests.S08paModel.test_rxedgif)
+model case rxedgif (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_sbk_held (s08_model_tests.S08paModel.test_sbk_held)
+model case sbk_held (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_sdid (s08_model_tests.S08paModel.test_sdid)
+model case sdid (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_short_delimiter (s08_model_tests.S08paModel.test_short_delimiter)
+model case short_delimiter (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_status_registers (s08_model_tests.S08paModel.test_status_registers)
+model case status_registers (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_tx_byte (s08_model_tests.S08paModel.test_tx_byte)
+model case tx_byte (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_tx_needs_s1_read (s08_model_tests.S08paModel.test_tx_needs_s1_read)
+model case tx_needs_s1_read (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_txinv_holds_bus (s08_model_tests.S08paModel.test_txinv_holds_bus)
+model case txinv_holds_bus (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_wake_pulse_rx (s08_model_tests.S08paModel.test_wake_pulse_rx)
+model case wake_pulse_rx (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_wake_pulse_tx (s08_model_tests.S08paModel.test_wake_pulse_tx)
+model case wake_pulse_tx (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_the_case_list_is_what_the_program_runs (s08_model_tests.S08paModelHarness.test_the_case_list_is_what_the_program_runs) ... ok
+test_address_map (s08_model_tests.S08paModelSanitized.test_address_map)
+model case address_map (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_baud_divisors (s08_model_tests.S08paModelSanitized.test_baud_divisors)
+model case baud_divisors (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_bdh_latched_by_bdl (s08_model_tests.S08paModelSanitized.test_bdh_latched_by_bdl)
+model case bdh_latched_by_bdl (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_break_without_lbkde (s08_model_tests.S08paModelSanitized.test_break_without_lbkde)
+model case break_without_lbkde (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_brk13_lengths (s08_model_tests.S08paModelSanitized.test_brk13_lengths)
+model case brk13_lengths (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_clock_gates (s08_model_tests.S08paModelSanitized.test_clock_gates)
+model case clock_gates (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_cut_frame_conservative (s08_model_tests.S08paModelSanitized.test_cut_frame_conservative)
+model case cut_frame_conservative (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_cut_frame_option (s08_model_tests.S08paModelSanitized.test_cut_frame_option)
+model case cut_frame_option (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_echo_bit_error (s08_model_tests.S08paModelSanitized.test_echo_bit_error)
+model case echo_bit_error (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_echo_readback (s08_model_tests.S08paModelSanitized.test_echo_readback)
+model case echo_readback (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_echo_stop_collision (s08_model_tests.S08paModelSanitized.test_echo_stop_collision)
+model case echo_stop_collision (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_header_after_lbkdif (s08_model_tests.S08paModelSanitized.test_header_after_lbkdif)
+model case header_after_lbkdif (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_irq_lines (s08_model_tests.S08paModelSanitized.test_irq_lines)
+model case irq_lines (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_lbkde_inhibits_rdrf (s08_model_tests.S08paModelSanitized.test_lbkde_inhibits_rdrf)
+model case lbkde_inhibits_rdrf (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_lbkde_lengths (s08_model_tests.S08paModelSanitized.test_lbkde_lengths)
+model case lbkde_lengths (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_lbkde_threshold (s08_model_tests.S08paModelSanitized.test_lbkde_threshold)
+model case lbkde_threshold (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_memory_map (s08_model_tests.S08paModelSanitized.test_memory_map)
+model case memory_map (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_free_running (s08_model_tests.S08paModelSanitized.test_mtim_free_running)
+model case mtim_free_running (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_mod_and_trst (s08_model_tests.S08paModelSanitized.test_mtim_mod_and_trst)
+model case mtim_mod_and_trst (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_reset_stopped (s08_model_tests.S08paModelSanitized.test_mtim_reset_stopped)
+model case mtim_reset_stopped (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_tick_500us (s08_model_tests.S08paModelSanitized.test_mtim_tick_500us)
+model case mtim_tick_500us (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_tof_clear (s08_model_tests.S08paModelSanitized.test_mtim_tof_clear)
+model case mtim_tof_clear (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_mtim_toie_rule (s08_model_tests.S08paModelSanitized.test_mtim_toie_rule)
+model case mtim_toie_rule (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_no_echo (s08_model_tests.S08paModelSanitized.test_no_echo)
+model case no_echo (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_raf (s08_model_tests.S08paModelSanitized.test_raf)
+model case raf (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_reset_values (s08_model_tests.S08paModelSanitized.test_reset_values)
+model case reset_values (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_byte (s08_model_tests.S08paModelSanitized.test_rx_byte)
+model case rx_byte (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_framing_error (s08_model_tests.S08paModelSanitized.test_rx_framing_error)
+model case rx_framing_error (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_inverted (s08_model_tests.S08paModelSanitized.test_rx_inverted)
+model case rx_inverted (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_noise (s08_model_tests.S08paModelSanitized.test_rx_noise)
+model case rx_noise (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_overrun (s08_model_tests.S08paModelSanitized.test_rx_overrun)
+model case rx_overrun (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_start_glitch (s08_model_tests.S08paModelSanitized.test_rx_start_glitch)
+model case rx_start_glitch (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rx_tolerance (s08_model_tests.S08paModelSanitized.test_rx_tolerance)
+model case rx_tolerance (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_rxedgif (s08_model_tests.S08paModelSanitized.test_rxedgif)
+model case rxedgif (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_sbk_held (s08_model_tests.S08paModelSanitized.test_sbk_held)
+model case sbk_held (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_sdid (s08_model_tests.S08paModelSanitized.test_sdid)
+model case sdid (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_short_delimiter (s08_model_tests.S08paModelSanitized.test_short_delimiter)
+model case short_delimiter (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_status_registers (s08_model_tests.S08paModelSanitized.test_status_registers)
+model case status_registers (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_tx_byte (s08_model_tests.S08paModelSanitized.test_tx_byte)
+model case tx_byte (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_tx_needs_s1_read (s08_model_tests.S08paModelSanitized.test_tx_needs_s1_read)
+model case tx_needs_s1_read (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_txinv_holds_bus (s08_model_tests.S08paModelSanitized.test_txinv_holds_bus)
+model case txinv_holds_bus (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_wake_pulse_rx (s08_model_tests.S08paModelSanitized.test_wake_pulse_rx)
+model case wake_pulse_rx (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_wake_pulse_tx (s08_model_tests.S08paModelSanitized.test_wake_pulse_tx)
+model case wake_pulse_tx (tests/ports/s08pa-sci/c/model_tests.c) ... ok
+test_activity_in_idle (s08_port_tests.S08paPortCases.test_activity_in_idle)
+port case activity_in_idle (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_bit_error_in_the_echo (s08_port_tests.S08paPortCases.test_bit_error_in_the_echo)
+port case bit_error_in_the_echo (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_block_size (s08_port_tests.S08paPortCases.test_block_size)
+port case block_size (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_board_inversion_kept (s08_port_tests.S08paPortCases.test_board_inversion_kept)
+port case board_inversion_kept (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_checksum_error (s08_port_tests.S08paPortCases.test_checksum_error)
+port case checksum_error (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_cut_frame_conservative (s08_port_tests.S08paPortCases.test_cut_frame_conservative)
+port case cut_frame_conservative (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_cut_frame_option_a1 (s08_port_tests.S08paPortCases.test_cut_frame_option_a1)
+port case cut_frame_option_a1 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_header_and_window (s08_port_tests.S08paPortCases.test_header_and_window)
+port case header_and_window (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_ignored_frame_is_hidden (s08_port_tests.S08paPortCases.test_ignored_frame_is_hidden)
+port case ignored_frame_is_hidden (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_init_refusals (s08_port_tests.S08paPortCases.test_init_refusals)
+port case init_refusals (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_init_registers (s08_port_tests.S08paPortCases.test_init_registers)
+port case init_registers (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_no_echo (s08_port_tests.S08paPortCases.test_no_echo)
+port case no_echo (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_overrun_runs_on (s08_port_tests.S08paPortCases.test_overrun_runs_on)
+port case overrun_runs_on (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_receive_frame (s08_port_tests.S08paPortCases.test_receive_frame)
+port case receive_frame (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_send_with_readback (s08_port_tests.S08paPortCases.test_send_with_readback)
+port case send_with_readback (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_short_low_is_no_break (s08_port_tests.S08paPortCases.test_short_low_is_no_break)
+port case short_low_is_no_break (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_sleep_and_wake_threshold (s08_port_tests.S08paPortCases.test_sleep_and_wake_threshold)
+port case sleep_and_wake_threshold (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_stray_flag_in_window (s08_port_tests.S08paPortCases.test_stray_flag_in_window)
+port case stray_flag_in_window (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_tick (s08_port_tests.S08paPortCases.test_tick)
+port case tick (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_touches_only_its_registers (s08_port_tests.S08paPortCases.test_touches_only_its_registers)
+port case touches_only_its_registers (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_break_d0 (s08_port_tests.S08paPortCases.test_wake_pulse_meets_break_d0)
+port case wake_pulse_meets_break_d0 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_break_d4 (s08_port_tests.S08paPortCases.test_wake_pulse_meets_break_d4)
+port case wake_pulse_meets_break_d4 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_break_d8_5 (s08_port_tests.S08paPortCases.test_wake_pulse_meets_break_d8_5)
+port case wake_pulse_meets_break_d8_5 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_pulse_restart (s08_port_tests.S08paPortCases.test_wake_pulse_meets_pulse_restart)
+port case wake_pulse_meets_pulse_restart (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_out (s08_port_tests.S08paPortCases.test_wake_pulse_out)
+port case wake_pulse_out (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_then_break_d9 (s08_port_tests.S08paPortCases.test_wake_pulse_then_break_d9)
+port case wake_pulse_then_break_d9 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_activity_in_idle (s08_port_tests.S08paPortCasesSanitized.test_activity_in_idle)
+port case activity_in_idle (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_bit_error_in_the_echo (s08_port_tests.S08paPortCasesSanitized.test_bit_error_in_the_echo)
+port case bit_error_in_the_echo (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_block_size (s08_port_tests.S08paPortCasesSanitized.test_block_size)
+port case block_size (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_board_inversion_kept (s08_port_tests.S08paPortCasesSanitized.test_board_inversion_kept)
+port case board_inversion_kept (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_checksum_error (s08_port_tests.S08paPortCasesSanitized.test_checksum_error)
+port case checksum_error (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_cut_frame_conservative (s08_port_tests.S08paPortCasesSanitized.test_cut_frame_conservative)
+port case cut_frame_conservative (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_cut_frame_option_a1 (s08_port_tests.S08paPortCasesSanitized.test_cut_frame_option_a1)
+port case cut_frame_option_a1 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_header_and_window (s08_port_tests.S08paPortCasesSanitized.test_header_and_window)
+port case header_and_window (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_ignored_frame_is_hidden (s08_port_tests.S08paPortCasesSanitized.test_ignored_frame_is_hidden)
+port case ignored_frame_is_hidden (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_init_refusals (s08_port_tests.S08paPortCasesSanitized.test_init_refusals)
+port case init_refusals (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_init_registers (s08_port_tests.S08paPortCasesSanitized.test_init_registers)
+port case init_registers (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_no_echo (s08_port_tests.S08paPortCasesSanitized.test_no_echo)
+port case no_echo (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_overrun_runs_on (s08_port_tests.S08paPortCasesSanitized.test_overrun_runs_on)
+port case overrun_runs_on (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_receive_frame (s08_port_tests.S08paPortCasesSanitized.test_receive_frame)
+port case receive_frame (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_send_with_readback (s08_port_tests.S08paPortCasesSanitized.test_send_with_readback)
+port case send_with_readback (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_short_low_is_no_break (s08_port_tests.S08paPortCasesSanitized.test_short_low_is_no_break)
+port case short_low_is_no_break (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_sleep_and_wake_threshold (s08_port_tests.S08paPortCasesSanitized.test_sleep_and_wake_threshold)
+port case sleep_and_wake_threshold (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_stray_flag_in_window (s08_port_tests.S08paPortCasesSanitized.test_stray_flag_in_window)
+port case stray_flag_in_window (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_tick (s08_port_tests.S08paPortCasesSanitized.test_tick)
+port case tick (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_touches_only_its_registers (s08_port_tests.S08paPortCasesSanitized.test_touches_only_its_registers)
+port case touches_only_its_registers (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_break_d0 (s08_port_tests.S08paPortCasesSanitized.test_wake_pulse_meets_break_d0)
+port case wake_pulse_meets_break_d0 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_break_d4 (s08_port_tests.S08paPortCasesSanitized.test_wake_pulse_meets_break_d4)
+port case wake_pulse_meets_break_d4 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_break_d8_5 (s08_port_tests.S08paPortCasesSanitized.test_wake_pulse_meets_break_d8_5)
+port case wake_pulse_meets_break_d8_5 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_meets_pulse_restart (s08_port_tests.S08paPortCasesSanitized.test_wake_pulse_meets_pulse_restart)
+port case wake_pulse_meets_pulse_restart (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_out (s08_port_tests.S08paPortCasesSanitized.test_wake_pulse_out)
+port case wake_pulse_out (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_wake_pulse_then_break_d9 (s08_port_tests.S08paPortCasesSanitized.test_wake_pulse_then_break_d9)
+port case wake_pulse_then_break_d9 (tests/ports/s08pa-sci/c/port_tests.c) ... ok
+test_the_case_list_is_what_the_program_runs (s08_port_tests.S08paPortHarness.test_the_case_list_is_what_the_program_runs) ... ok
+test_the_port_keeps_one_block_of_22_bytes (s08_port_tests.S08paRamBudget.test_the_port_keeps_one_block_of_22_bytes)
+The port's five sources in the shipped configuration put exactly one object in RAM, the engine's block (22 bytes: direct-call, responder, one ... ok
+
+----------------------------------------------------------------------
+Ran 145 tests in 295.850s
+
+OK
+exit 0

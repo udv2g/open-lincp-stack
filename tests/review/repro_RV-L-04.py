@@ -19,7 +19,7 @@ import lc
 
 t = lc.lite()
 s5 = lc.section(t, "## 5.", "## 6.")
-shared = lc.read("ports/s12x-xgate/include/linp_shared.h")
+shared = lc.read("ports/common/engine/include/linp_shared.h")
 print("engine has an ACTIVITY event: %s; engine counts every byte in every mode (field 'activity')" % bool(re.search(r"LINP_EV_ACTIVITY", shared)))
 bit = 8 * 0.0000520833 * 1000
 print("cut-off frame, three data bytes: last transition is ~%.1f ms after PID_OK (3 bytes x 10 bits + response space)" % (3 * 10 * 52.0833e-3 + 4 * 52.0833e-3))

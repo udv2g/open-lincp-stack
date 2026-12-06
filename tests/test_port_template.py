@@ -24,10 +24,11 @@ FIXTURES = support.FIXTURES
 # directories are -isystem (not our code, so no warnings from them) and `inline` is spelled the way a C90 gcc or clang accepts.
 STRICT_C90 = ["-std=c90", "-pedantic", "-Wall", "-Wextra", "-Werror", "-O1"]
 VARIANTS = (("registers in RAM", []), ("memory-mapped", ["-DTPORT_MMIO"]))
+CLOCK = ["-DTPORT_CLOCK_HZ=48000000UL"]  # the application's clock: the template gives no default
 
 
 def template_flags(core, extra=()):
-    return (STRICT_C90 + ["-Dinline=__inline__"] + list(extra) +
+    return (STRICT_C90 + CLOCK + ["-Dinline=__inline__"] + list(extra) +
             ["-isystem", os.path.join(core, "include"), "-isystem", STUBS, "-I", TEMPLATE])
 
 
@@ -151,9 +152,18 @@ class TemplateStrictC90(unittest.TestCase):
             for label, extra in VARIANTS:
                 with self.subTest(cc=cc, variant=label), TempDir() as d:
                     src = write(d, "hal_only.c", '#include "tport_hal.h"\n\nint tport_hal_only_unit;\n')
-                    r = run([cc] + STRICT_C90 + extra + ["-I", TEMPLATE, "-c", src, "-o", os.path.join(d, "x.o")])
+                    r = run([cc] + STRICT_C90 + CLOCK + extra + ["-I", TEMPLATE, "-c", src, "-o", os.path.join(d, "x.o")])
                     self.assertEqual(r.returncode, 0, r.stderr[:2000])
                     self.assertEqual(r.stderr, "")
+
+    def test_the_header_gives_no_default_clock(self):
+        """without TPORT_CLOCK_HZ the build stops with a message that names it (docs/PORT-CONTRACT.md K4: a port written against version 1 gives no default)"""
+        for cc in compilers():
+            with self.subTest(cc=cc), TempDir() as d:
+                src = write(d, "hal_only.c", '#include "tport_hal.h"\n\nint tport_hal_only_unit;\n')
+                r = run([cc] + STRICT_C90 + ["-I", TEMPLATE, "-c", src, "-o", os.path.join(d, "x.o")])
+                self.assertNotEqual(r.returncode, 0, "the header compiled without TPORT_CLOCK_HZ")
+                self.assertIn("TPORT_CLOCK_HZ", r.stderr)
 
     def test_the_port_source_is_strict_c90(self):
         for cc in compilers():
