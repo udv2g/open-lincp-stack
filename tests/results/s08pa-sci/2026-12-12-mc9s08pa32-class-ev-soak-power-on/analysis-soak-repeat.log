@@ -1,0 +1,12 @@
+S1   PASS                 W6 3590.1 s of host clock between the first and last reads (360 reads, 0 torn, longest gap 10.1 s); J3068 sessions started +0, TnoLIN ends +0, renegotiations +0; sch 3 in every read
+S2   PASS                 build ids ['D5EE']; uptime rising in every window; 1997.42 ticks a host second (+0.179 % from 1993.85)
+S3   PASS                 over W6: {'csum': 0, 'fe': 0, 'ovr': 0, 'bit': 0, 'sync': 0, 'short': 0}, headers unanswered 0 (breaks - rx - tx over W6's reads takes [7, 8]: one header in flight at a read; the count between the window's edge reads alone gives -1); tick late: not counted by the port (reads 0xFFFF)
+S4   PASS                 largest spread among the five Op frames in one window 1; their sum over W6 318640 against breaks 318639; other frames {}
+S5   PASS                 EvStatusOp [0] in every read (1351); EvSelectedVersion [2] over W6; decoded EvStatus/EvPresentCurrents in s6 captures: all Deny_V, 0 A; SeStatus changes over W6: none (02 ab 3f 3f 3f 3f ff ff)
+S6   NOT RUN [power-on]   no cycle in the console
+S7   NOT RUN              w3: no capture
+S8   PASS                 block stack at most 290 of 512 from first Op on (75 % = 384); BDM region reads (utc, used, block, difference): [('2026-12-12T21:41:26.482Z', 290, 290, 0), ('2026-12-12T22:32:26.527Z', 290, 290, 0), ('2026-12-12T23:21:01.613Z', 290, 290, 0), ('2026-12-12T23:24:41.614Z', 290, 290, 0), ('2026-12-13T00:20:41.667Z', 290, 290, 0)]
+S9   FAIL                 longest SCI1 receive routine 2443 counts (294.5 us), tick routine 683 counts (82.3 us), FTM2 at bus/2
+S10  PASS                 [{'capture': 's6-f1', 'status': {'NOBREAK': 1, 'OK': 44, 'CUT': 1}, 'dom_V': 1.14, 'rec_V': 9.35, 'm3_max_pct': 0.098, 'frame_bits_max': np.float64(148.6), 'timed': 26, 'C_or_pwm': False}, {'capture': 's6-f2', 'status': {'NOBREAK': 1, 'OK': 44, 'CUT': 1}, 'dom_V': 1.14, 'rec_V': 9.35, 'm3_max_pct': 0.15, 'frame_bits_max': np.float64(149.0), 'timed': 26, 'C_or_pwm': False}]
+S11  PASS                 EvStatusOp 0 in all 1351 reads, decoded EvStatus and EvPresentCurrents Deny_V and 0 A, CP not at C in the captures; the station's contactor commands: not logged (no station console in this run)
+S12  PASS                 after the flip to A: idle sleeps +1, last bus event to sleep 5016 ms (4 000-10 000), console [('2026-12-12T23:19:13.338Z', 'sleep (idle) ms=5016')] [power-on]

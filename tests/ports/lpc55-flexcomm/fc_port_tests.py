@@ -156,6 +156,14 @@ class FcBenchPair(unittest.TestCase):
         self.has_scenario("responder_idle_sleep_window")
         self.sweep("responder_idle_sleep_window", [(0,), (250,), (499,)])
 
+    def test_idle_window_after_cut_frame(self):
+        """T:idle_window_after_cut_frame (LP-8.3, LP-11.9, patch 0008) on the port: after a complete frame, a header cut after its sync byte and a frame cut after its third data byte, the
+        responder sleeps strictly inside 4 s < t < 10 s of the end of the last byte it received, and from its last event (the tick's activity report) never early and at most one tick
+        late. The parameter is the bench's timer phase; the port's tick is its own CTIMER, started at init, so the phase moves nothing here and three values are enough."""
+        for scenario in ("idle_window_complete", "idle_window_cut_header", "idle_window_cut_response"):
+            self.has_scenario(scenario)
+            self.sweep(scenario, [(0,), (250,), (499,)])
+
     def test_timeout_phase_sweep(self):
         """T:timeout_phase_sweep (LP-11.4a): no timeout at any phase of the 500 us tick, response gaps of 0, 4 and 8 bit times, 63 parameter sets"""
         self.has_scenario("timeout_phase")
@@ -179,7 +187,7 @@ def _quick(cls):
     """a class that keeps the scenarios and drops the sweeps and the switch check (they run once, on the pair of the default build)"""
     cls.test_first_header_switch_value_is_checked = None
     cls.test_wake_pulse_thresholds = cls.test_flag_implies_data = cls.test_sch_start_latency = cls.test_timeout_phase_sweep = cls.test_timeout_phase_sweep_with_latency = None
-    cls.test_responder_idle_sleep_window = None
+    cls.test_responder_idle_sleep_window = cls.test_idle_window_after_cut_frame = None
     return cls
 
 

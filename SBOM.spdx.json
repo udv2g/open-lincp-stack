@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "open-lincp-stack-0.1.0",
-  "documentNamespace": "https://github.com/udv2g/open-lincp-stack/spdx/43dbaccc14e1b875a4a4d7569b93cacc45fdb67b1bd65f75bcc653a2a319ee43",
+  "documentNamespace": "https://github.com/udv2g/open-lincp-stack/spdx/63e9ed242e9f695a27041e0f8be0367ca6ee716abf7fe454c5369ae109d54df6",
   "creationInfo": {
-    "created": "2026-12-06T13:51:10Z",
+    "created": "2026-12-13T05:48:17Z",
     "creators": [
       "Organization: Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
       "Tool: open-lincp-stack-export-1"
@@ -32,7 +32,7 @@
       "originator": "Organization: Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "fb172a3b7512e18b86f2b430eff0288ec3538488"
+        "packageVerificationCodeValue": "2e9054b54b477ff63d33b778017f15d01ef6ba16"
       },
       "licenseDeclared": "BSD-3-Clause",
       "licenseConcluded": "BSD-3-Clause",
@@ -68,11 +68,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "5016eb0f53204969dba4a70d6b925ad080d59160"
+          "checksumValue": "4c353720b72ddc23799c59a6a025c5107d556d0a"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "5e772031faf922dcc65cc055626882487753523c6bb55264e4a1fca5677bdaaa"
+          "checksumValue": "9232bc55fdabb7190c50bdaf9304199a0a73b107847cc054bb499309d74f22f6"
         }
       ],
       "fileTypes": [
@@ -158,11 +158,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "716ab408a2de5e675d5d4e4a2be2b23fa52bb8eb"
+          "checksumValue": "3f1ce30b2d9147e8a903fa327d4ce70e8379dbd0"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "447739469757dad6452c8f33dbec5e4726315842450d115501f0a7cd0590447d"
+          "checksumValue": "f09431ab68acf8f86dcb9f92bf5a2f567eca00e693f7ef96704d359cb3af367d"
         }
       ],
       "fileTypes": [
@@ -271,11 +271,33 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "442db3e32a9b17ce88e3ff375c06c25073dcd487"
+          "checksumValue": "e9630876786751d38436b141c013088bef2fc35c"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "3044eda249fde670b19e397e1ba8a46cc9b926e3322fbf77ffb11c6f6a5a433c"
+          "checksumValue": "d3c37085042d94eb1ca2231fcb09cf32c3b1fdb75538a529101dea19ca3260fd"
+        }
+      ],
+      "fileTypes": [
+        "DOCUMENTATION"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-b7b071afac786cb0",
+      "fileName": "./docs/HOW-THIS-CODE-WAS-WRITTEN.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c568b7d697e977ed583a001df05d1d45ae4405dc"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "773e3000f0e70e46314b2298d60aa0472a54127129b5135659c3dc53cd0888ff"
         }
       ],
       "fileTypes": [
@@ -315,11 +337,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f7705dd509079e3594c39905f2734858df011a82"
+          "checksumValue": "188ad7d22cb02940af7a82423554c0e1b18e7463"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "3ccb64ee7e2faeee1b3f0ff64e375b99e218bd43fedd1e44a0f5ad0c7d865518"
+          "checksumValue": "7a5810c0d5b1c5e16d2593a33f9981c34f0795fee39da5d545a45fb601d0f215"
         }
       ],
       "fileTypes": [
@@ -821,11 +843,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "dfafc213d1abd2f9dfcb88427339a61c503b3135"
+          "checksumValue": "5eb57028ea629e54a19a8f052b9ff7212df740e0"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "58f7359b0cb2c8e19e1f272c3898e8f1d818dd153be310bceb3343bb44e23969"
+          "checksumValue": "a1e60bd00a3d9466fa9ff9c306a65f1814fff6e5315ebe2359da95316d72883c"
         }
       ],
       "fileTypes": [
@@ -1073,11 +1095,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "03b8fe077071fb3225b20c9eea5260935ca9b73b"
+          "checksumValue": "727bb32d5617bf9b539530c5a31017219b658e96"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "0be58339e493de808be6cc7e56602dafa310b65039781ef0057b95dc838e2e22"
+          "checksumValue": "9fa7d50cca150a9e0141d874ccbe55d92c91ba3797a509a845d3ba76e02b1d3b"
         }
       ],
       "fileTypes": [
@@ -1096,11 +1118,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a7104c209a09189c836da48b02ea5f43e0a92f71"
+          "checksumValue": "ed96ba98a4b25877fc81ef2d2648a06faaad19ec"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "a369a425b3246026ecdf03181ba58660e23454e08fdaec9373551706e765166c"
+          "checksumValue": "6dce61994868760364d7ed023a862cdc5893063f2edd12b32e9d0d3bb8ef3065"
         }
       ],
       "fileTypes": [
@@ -1140,11 +1162,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "60e60d49fc4a10f8d9f7605cf9652e5d7ec45dc0"
+          "checksumValue": "51810c78fd36350354190d52254192afa141f6da"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "b8c948e65c7dcca6f13f27cd295812ffaa67cb25fd0689acd90dbddaf4d8ddba"
+          "checksumValue": "2415e9a2ae6a4fce94144ef56842beb12b1cbb9049c82bb8c74951899cf750ce"
         }
       ],
       "fileTypes": [
@@ -1294,11 +1316,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "7aa196bec6db4039a6dfe88a3ede153ebef2e33f"
+          "checksumValue": "03abfbcca8df40d13787c66aeed5afd9f3f27a84"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "0949449caf87af8fe498538dc57687658c35a2b037eef107052fd1431f3ad73c"
+          "checksumValue": "83a120a46352f9555f81241591291c5ab957d616d29aef8cc1e41d819b113044"
         }
       ],
       "fileTypes": [
@@ -1338,11 +1360,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "92a56617e50bf08438d51f51cbaf093789d29c88"
+          "checksumValue": "494f18510b6d9fca95b485717b1f20cc7ed660d5"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "ab7bb531f1aabe2981fdc60296979ebc122ef80557e11f94ef7940ed6e62415d"
+          "checksumValue": "af498f4e71f96e9836e0eed86719a93e3cf6e653bdf0f88c5d2cb89da9e0f170"
         }
       ],
       "fileTypes": [
@@ -1404,11 +1426,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "57582585232c7d1b1a9fb234f74feb2d47712eae"
+          "checksumValue": "5a1de7727463efa5dfbe94c6277416b097eaab9b"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "5c0369fb4f62b9ec8e18175187ae8caa0305705bd83052eb974dacec9ee4f5c2"
+          "checksumValue": "6b9c85e4dc9d6a837b09e52c5796fe1a3ffcae32087b0331854b3a0905e30338"
         }
       ],
       "fileTypes": [
@@ -1470,11 +1492,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ce4292ead1636f85d42685dc758b38a2bd067aed"
+          "checksumValue": "c6112e212e424585432c63e1660cac8d45af90e6"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "9b94d119bb8ee9d2b9b57cad6c266f35d6b2204048f5b185dc98c02efee37639"
+          "checksumValue": "a03dc11f01725412901a30129e0f71a0e54d079165dea491ff5241a29fdeb312"
         }
       ],
       "fileTypes": [
@@ -1558,11 +1580,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "8e46ce3e425f5d58c32eab9838dcffc886d0434a"
+          "checksumValue": "300a90365e3cb215adb110094af369a5db96c298"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "13482c049b0cbcf7f7f8cbe7a7d49567b8038a680252a9cda7d3b53926ce08fb"
+          "checksumValue": "7eb514ca2bafcecaa8cd359e62a23b03c9ea4c4749c97493eda2e73fe7a68051"
         }
       ],
       "fileTypes": [
@@ -1668,11 +1690,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "976431bf4d3732927b0099eac949291c44b8fd9f"
+          "checksumValue": "f6d4d60de8675dc74cd9d114cca96f98d72e56ad"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "4b955f7c5e1d8d9a70546d78fb23468d2d3da308edb145a1e79698bac54bb22c"
+          "checksumValue": "6920ca529cf0b23e9a33ca5c0bdacf041f202e208b139f2548e7884cd49b25e3"
         }
       ],
       "fileTypes": [
@@ -1756,11 +1778,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "22ac315dbdff3864f54af1bf485f3a1273dfacbc"
+          "checksumValue": "1d5beeb9ac2e8cf185f53ac1640b6309582645cb"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "dbc0449640e68045024befd81be177ffd2f2d862768d9cc93c55c38433b1de57"
+          "checksumValue": "705e544eb121b3c1ec7dc7d38e298975fd5d3d7dc5fa521d4614e98b01c18da5"
         }
       ],
       "fileTypes": [
@@ -1800,11 +1822,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "e8d218a8d68ffd11364542eac31a2110a4172350"
+          "checksumValue": "63aea4fc735f0c4f0fce11e35dbd5405aac23aa1"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "664f3dd3da4a4620e4049d01d6f41a47cecb2c8b7d49ac1856411067fa83898b"
+          "checksumValue": "457541f0b84022efb3469a08c679860df8e2dd6c20390c0ea1d9bcfe412e34ad"
         }
       ],
       "fileTypes": [
@@ -2020,11 +2042,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "475c5175fafaeaa5212081bed951920b3831f42d"
+          "checksumValue": "ab41cecd6e0bef357e5c132640ce749df498e1c2"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "c93bf6c0288767d3a6b5886297182b15c1b7ec4cf9738138ee2ccc3d15f1891e"
+          "checksumValue": "3e72ab36e469e78fef08a420565f3486ebc9147f428a050ee688e7d7b3c48ac2"
         }
       ],
       "fileTypes": [
@@ -2064,11 +2086,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "3330730888aaca30d81de56741259efd470b7692"
+          "checksumValue": "812f0b53dfc22cc4c5433811b55a080efb97d676"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "4e451fd547d1cb5127000f376415b04553a33da19078f4f5cef5c40032632c66"
+          "checksumValue": "59d2d2f80db7663ce1bb9b5aede012e43c7baac1cf569c6c08ec86b3812cf089"
         }
       ],
       "fileTypes": [
@@ -2108,11 +2130,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "675edf5bdb12bca642ceeead49fcabb320c7f43f"
+          "checksumValue": "e54de44c57eadba21573dd7a73361beae747cacf"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "0dbf89574be711e2a32698475684f2d3cdc64d286e8696b50cf600f7f7a8fb4b"
+          "checksumValue": "55be3ee24c5df58fac031829d764207e234fa2b371b1838fc23c94a564f0399e"
         }
       ],
       "fileTypes": [
@@ -2218,11 +2240,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "32280d08a207227830987c33625e85e7b6dad070"
+          "checksumValue": "1864f8c4b41ee2c9441dc613e135479e3317e7be"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "f49cf1ccab52407407fbe5d791a033bd3383cebbc230b31dc1f40538838378ee"
+          "checksumValue": "038a1f5ffbcf730113e8f89f869f02978dc52dd3c5faa1bde8ffcb2d753b5d6e"
         }
       ],
       "fileTypes": [
@@ -2482,11 +2504,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ff5a6cd53076333b4fc6c5f77c8166f457ac50e9"
+          "checksumValue": "d5774cdcdd30e89384f401c6b1d9fa59478ca3df"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "58b9b30225a2bb22f1e6800c7f0cbe63f681cdb34b36331a2663d1da251badae"
+          "checksumValue": "61b0b3b7e03e7227dbc113c25bd2a8be969e5c545f08c7582fd2a4260bb03660"
         }
       ],
       "fileTypes": [
@@ -2570,11 +2592,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "4e210082cacf78a7ba1bec9bfe6a8598e32a1b1a"
+          "checksumValue": "8f76f7372b3803efc1b6e30c179f7c5602320226"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "31ff32e7f56d01398ee4d4adeff39f048fbbdfacab354c48dbf1211bc24fcde2"
+          "checksumValue": "ca8e56c9b523439714987be48d5ccef92c4cd4ddaace430780060ec95ec3454c"
         }
       ],
       "fileTypes": [
@@ -3431,11 +3453,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "7fc2fc3cee617e8cee8f1aeb9cbe181ba370dc18"
+          "checksumValue": "64ca9c7f08d8f05700c0c91e7d9b79d52c7a2548"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "f0dcf3e6283b87a61592edb89bddcca3d5839234a3abd2ceeaf4119d637691b8"
+          "checksumValue": "7012e0a711e1701454e019e3203fae85e6e9ade3941d7a09b151fee69e043250"
         }
       ],
       "fileTypes": [
@@ -3453,11 +3475,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "5df8139e22306a730cbe1586f6e71c3ff56cccc7"
+          "checksumValue": "164636fca395160f3f0487a80eb31b71f8a87717"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "365b10dfc72df9bcd5e0c5280f69c6e2e77c569d667e8709b0a7701f0f905171"
+          "checksumValue": "245b8921d98c78525bb35c9dec4f4f1f0fd7678f9ebe72901d45fdb05d29b139"
         }
       ],
       "fileTypes": [
@@ -3475,11 +3497,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "5d3b759a7a25329121533dd075595f82eab18e39"
+          "checksumValue": "76e41c8bafe63d4759e0a4ee9ebae0611bdd51f5"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "8467f22e902e97d6b3d5b6219bad49a4e174e4fd5f5d34e58a428cbdce966aa4"
+          "checksumValue": "0adde4404fa95b7d0a5f90ba82fed4017f459c71800eed9010d48c108b3cbc4a"
         }
       ],
       "fileTypes": [
@@ -3938,11 +3960,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "e8d0c59b7db23f5e42e3aef29d9d11ba7ef4fd3d"
+          "checksumValue": "67235e8aaf1296bdd5f87e0ef17ea3c121a48b55"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "f3a2b0bd13a74e5cace766ab27f643490fb51748fea3b88b31d0681882896a61"
+          "checksumValue": "ff92f51725fa9b0397150a8455d7242278dc9a2910f60fac7c2ed8c4b2c5a401"
         }
       ],
       "fileTypes": [
@@ -4114,11 +4136,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ca4c578844819032b11e8d4219088830f9baba95"
+          "checksumValue": "2958a0bc743ebfdf0699c62fb78c31d6d8831f76"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "a52b8af228334709e3e6418c87ee1929ba182ca65482ba7717e6e10517b37b64"
+          "checksumValue": "e31b34036e737cf2fe4688f3bd463e723db1bb623e14b897034b81316a0f5d22"
         }
       ],
       "fileTypes": [
@@ -4488,11 +4510,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c23f6be213066305322f730a5b5d77902c99aa13"
+          "checksumValue": "1925c9670ac215c259271ab3eddab6eb0db079fe"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "1c01fb52ca415f7399570b0c4ecd232a02e1d633c4fc94c26a18ac7b17c33279"
+          "checksumValue": "c9a2cf459902e8fde263bfe15c19b465ffd86e7e5e53325c1e7330804705f418"
         }
       ],
       "fileTypes": [
@@ -4620,11 +4642,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "bd34568a0b193c16cd29873f99eb0a3ae04f927f"
+          "checksumValue": "d43e493d559c2f31fff8f8b60a6bea8587355d3b"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "03c0125bf7789fcde3111c4b5ba11dbd229b38beb5d61b7bd0a298c10b44b387"
+          "checksumValue": "409fb4b74a23f4e73dc15a8cce4f467a763b5f1ac672515b66cff6d88dcecd56"
         }
       ],
       "fileTypes": [
@@ -4752,11 +4774,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "6c5b66a5999f919d9e4d42d2add19f49c70e1226"
+          "checksumValue": "7838af7206851d59bdf7c5e862e0a24aaad1b41d"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "5ea059889ec07cc2229115035ef15d8e25e9a826c67af4a53534f77cdf7ba47d"
+          "checksumValue": "5d92c517fc473a335596750bf4b097677b968394cc33550bec018486c7b07799"
         }
       ],
       "fileTypes": [
@@ -4928,11 +4950,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "169c1ab5212935cd6d104d8a5c9f1de25f7bd1e3"
+          "checksumValue": "d7d57c103cac346f30fe3e73ad4699e7b2556c5c"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "4e55c7e4bddac19599d0e20135432ed2f3cf977565a99da6f183b56515020112"
+          "checksumValue": "ad56d13ebe0c1260c0c091ba6751462f017b7a44e01055366ddfd3a4dc7f95f4"
         }
       ],
       "fileTypes": [
@@ -5038,11 +5060,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ec58f69e258c71e413cb8a011ba4dd2b8babc2b3"
+          "checksumValue": "bcad6ae9be7bf91fd66a343f3d35ceb92af92197"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "f296e7aeef1f1fec12f63c7c32d014b2f0b14a2e7721e5d765f6a7f30218e56f"
+          "checksumValue": "96761e8f0f366dda686220289199c300b8b2c62fad30ccf0cfbb641e183c5a9b"
         }
       ],
       "fileTypes": [
@@ -5060,11 +5082,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a52073bbf1231ac3cfef017627028214ca58047b"
+          "checksumValue": "1c98b1e67958aab7f81b2f98733ba5b1699d7cc1"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "5a6cb662cb59080145bc48ae2bb90ead173d39fbe94b42dd3a895911c73a45df"
+          "checksumValue": "08f6a17dd27309eb960c8ee3a270c562c8d54fd8b20419d62ee83233069b0b53"
         }
       ],
       "fileTypes": [
@@ -5808,11 +5830,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "6a489a5065529fbe2869fe1d1d00f695abf80e1d"
+          "checksumValue": "6bcf99bf967b8977682903bce08c8c5ad8850a76"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "44dddcb0bebf113433adda7644b7c747e2fb971d0e6b32b3b98af654f5f33427"
+          "checksumValue": "2e343f66b949092f5be8c8c07adc2bab1d09c288bcbee312bacbbf992cbb368a"
         }
       ],
       "fileTypes": [
@@ -5830,11 +5852,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "8f4c2d78063885b5c503204dee898b35c3b1185a"
+          "checksumValue": "7088ad7a83ec7f14e30995ccbddf378cdc5d259c"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "706e70ca80d177459e9c1cded30d9f93fa6847150f80b2d59d1f33b5b75164ca"
+          "checksumValue": "4dd62c620c26a05917d6982f227bb46508927a1cc1386c713b61d43ad9e1f260"
         }
       ],
       "fileTypes": [
@@ -6314,11 +6336,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "58b579fa5d3b4ba5789b643cd7d89d8914ed06c0"
+          "checksumValue": "012e81885b62015fef0f4a96e0aa1af57f3aee34"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "36688d7d44881e89296a6431c0de5e2ca9fa73a2e7edbc331fe58a25eee09f96"
+          "checksumValue": "40d26a169453573ea4e3ff1e67eb186c995c7dfcf4c5cd55ed7f5128219ea489"
         }
       ],
       "fileTypes": [
@@ -7115,11 +7137,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "03ae2f8ca5aa4f97c57e2a10dd777a49eb218f21"
+          "checksumValue": "542acb6ae3375fbadbb861b9a965082ef3e0c981"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "b8d2ed73764f5e88862799e875be647556dee6cefe777b9972f1e4bd004e8a0d"
+          "checksumValue": "8646c3e88b02aabb51d3db1663dd8f32b3566af0fb0a922c6031d72192c99244"
         }
       ],
       "fileTypes": [
@@ -7137,11 +7159,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "eaa21e9ea9dcd8a9ac19d5abacd5e56c82295f33"
+          "checksumValue": "6085770939583f503f2ae1e45a3587fa28201d94"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "73eac7104c51ce13b64a47ba046f91e0abe6d15571907b69d242b36504b18ed8"
+          "checksumValue": "1227b822d27f9d6ea2b4dcf08cf0710aebead11c4598b376a75dbb378a8b30f2"
         }
       ],
       "fileTypes": [
@@ -7824,11 +7846,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "95f3a7203a733d061f7fbc6e61738b49bd7a0dd9"
+          "checksumValue": "a5222b52c9cfbc1e6344b9ea458e193f76e97002"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "740b9aa03f69ac308c9002e6867f9478a34b749430661ead2c91dcc35bb13b95"
+          "checksumValue": "389246be867e298d577807d4bd0f2941c51da70e232c2d87cf183ea93c632a36"
         }
       ],
       "fileTypes": [
@@ -7846,11 +7868,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c1707fdab1ac4b7e29f79ac241c3f9ccbd0b7f92"
+          "checksumValue": "8ddc810f3076b3b21f5cc8354dce8899a99ffd10"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "bbe4c305aa077d34e63fae758ce9d27738dcc6653aa7ec53586af3fb09f64594"
+          "checksumValue": "b1ee10b4503df5a3627c970593c7e04f763d387aec04306e634000bfac367abe"
         }
       ],
       "fileTypes": [
@@ -8370,6 +8392,97 @@
       "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
     },
     {
+      "SPDXID": "SPDXRef-File-7d06274c1f90a4ad",
+      "fileName": "./tests/results/lpc55-flexcomm/2026-12-10-lpc5536-responder-soak/RECORD.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d24cfebfab95bddbd8ca94fb0290c84c171a9594"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "474db3e0f4d8ea116efdd2e3ce80193782644e3440b70ca789d8bce46884f3fd"
+        }
+      ],
+      "fileTypes": [
+        "DOCUMENTATION"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-991ef8d97d400445",
+      "fileName": "./tests/results/lpc55-flexcomm/2026-12-10-lpc5536-responder-soak/SHA256SUMS",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bfbb3e6c3787c7822b2a13374eca1e0b37a7a165"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d3436946e03919c1d7bd09e3367d3d89467a6610b9ac33fe1421e6e2f98eec41"
+        }
+      ],
+      "fileTypes": [
+        "TEXT"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-eaa5ed774cee90aa",
+      "fileName": "./tests/results/lpc55-flexcomm/2026-12-10-lpc5536-responder-soak/scope-decode.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7e272fa037b1442523f43dc3bce3b87e022628da"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5412096ab0317e6206da503973b3cf3dc5fb9c9f2978f2df0bf3775e87fe30ce"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0a202acc767ead5c",
+      "fileName": "./tests/results/lpc55-flexcomm/2026-12-10-lpc5536-responder-soak/soak_console.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1afdf11bd98cecf36237055295980839e0ba1587"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "05cade0494c310a4b042bb69a5de085bc36035e5a37ac6036da540b2666c75c6"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
       "SPDXID": "SPDXRef-File-2daeb2de401bb56c",
       "fileName": "./tests/results/s08pa-sci/.gitattributes",
       "checksums": [
@@ -8856,11 +8969,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "4df9739182b43e04d17541bc741e2f1b826ee087"
+          "checksumValue": "b12c00f68651063d0423d81c3b5bdffd71c363dd"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "55213ed688e8b31567c0f917c5a4b14282074aae7364eff3779cb94d3617c385"
+          "checksumValue": "a7fc0ce047d5be5fddeea4f64d1b362d34f9784f346f51d2ab112a51270d0e8c"
         }
       ],
       "fileTypes": [
@@ -8878,11 +8991,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "b7258bff2325d47d1e7df18a0849828ad9b96b9b"
+          "checksumValue": "67ff57aa0f2b0d13431a2767061f19f528fceeb2"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "24d5af910e5fe51cab600ce841b407a7874f6224abbec8d57a9d2e12bd522939"
+          "checksumValue": "a1f3e9803fac9004061c7c38b60075c943bc415a320a82adc99699ba57cf4d72"
         }
       ],
       "fileTypes": [
@@ -9033,16 +9146,566 @@
       "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
     },
     {
+      "SPDXID": "SPDXRef-File-8c6ab286cdbbc000",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/RECORD.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "45556a492312c6871dee16aa22788fc0003c5352"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2828da45667ff2973c6cc071a87f37b80e416b82f12b8e7ae1a389d39cabd53d"
+        }
+      ],
+      "fileTypes": [
+        "DOCUMENTATION"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-4fbe092b4030998f",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/SHA256SUMS",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ba8c63e4d80f4f7d811797221a196674a7bbe705"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3ddbb9c1f98cdcfce65037de0154a807dc831e0c8701194c513593256d314d6c"
+        }
+      ],
+      "fileTypes": [
+        "TEXT"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-9633add488a3b2c7",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/analysis-10min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "610fb46d7b4b120bc5d4b2c7d2fe50d3af99aa01"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f2c80d5e7e96d80b257bb7688de7a8e6f9f16f85f47ba12af291b5b586375376"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-08e23bfa1f67a3c9",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/analysis-soak.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bb4ec0b7c29026baa7f8383e43b63967584abdd2"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c40801984e7c5367327a89bb58acbe6f212b47fceb8491e05ac7108737bd2f3d"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-6f948c9e676c4919",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/block-series.csv",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "23da9fb9f6bd85d20a6c78cfdffd715304b6792b"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "797d3b5392424cc4fa1ae62c75d4a798be76544e8ee2b7356494abae9550f067"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0d25332dd29a60e3",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/frames-op-1min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a24e2e5a45bf5c93b3f122a668add679689127ba"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8077b62474a35dd1321309e71464456ab64fd49d7100c5e4bfe77f372e4d3749"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-6a908c20ef04d477",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/frames-op-30min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "280fdd5140395adba151ae19b9ac1b9a095394c7"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2257bc623083ff7eb8f8f3cb43a623512c605f121ac0987be67aa893a29dc7c1"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-583c530710e603b2",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/frames-op-58min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "02a0564e0a677da01adf349a06161e3c311eb4e6"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c2123c80e5df5e2f7de03558a4b2e3e5a9175fdcfc39f2b91b77c92a22c41d34"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-70003d8c3b37337b",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/frames-op-5min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b9e41ac3e5fc8f2f23a13b0cb85aa2474936471f"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d8c34e513f1fa4c0c66d5ae6aaa0ae04573d036d4b1728a5ccc5fc063177c9e4"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f1d60064dbd304e7",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/frames-op-9min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6f2178a64a8711f52cdd4a30042b1b188d878e15"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5feb7a8b0d730f3f563ebbb9f0a5fde6eb916f016936b79f60db10bd8b573b97"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-e26f82ca2dff8f67",
+      "fileName": "./tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/frames-wake-cycle3.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9dbb2bd97a5ae84fbcca9a323cf56c909b2f04e0"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e677c2655a94da09e4f05c99d69f0a7d0e8770ca6f7fbf7117006d01851bdb3f"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-48a0713db08f1cc7",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/RECORD.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "cab1ed19b00d8cf8539c553752084d016b564e52"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7f23424f16136fe85a8c3fd970e4f8e18a8891f136a5d6299784a1cb408f774d"
+        }
+      ],
+      "fileTypes": [
+        "DOCUMENTATION"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-64157523cd17c855",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/SHA256SUMS",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "efdaa04751adba6df948a76d38f91b35b4e81075"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "81d88d7ddd9d0a7c5f441d632ca7ce06d597af87c22d5e1f13cb8f08f497d44a"
+        }
+      ],
+      "fileTypes": [
+        "TEXT"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-2dc5693221e59d28",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/analysis-10min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6bfd0cefb13e08b45f7a047283d772d739a28a0c"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e82008dcb2a3ffbce3f6cba770eb883dbd8ebddf2102c74598d71f364971977"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-bd591264bdf2eaa2",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/analysis-soak-repeat.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e0f48846d114eb18d80b4fadcfac02259731c366"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4c5a7da177a7570087293cf099d9eed2a6dd99ba4f90ecb45399c805852e210f"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-bf51477d03a3aed3",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/analysis-soak.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3cf3d1dea57b2697308382fd219f9722ab1a4a91"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "abb13c4dcb977d3b5c376107eb95d4b971fd9a164ead2c7186c57730f3ad3808"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f56121658feb2d8c",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/block-series.csv",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b45a637fc2991090b6015f3aee54d7f9fb96cff3"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "87d975fd952927d8c18d75150d7f5fe8b9c4fbe48cce199481954bce19d728f0"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-ee0fefa95e27938d",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/frames-op-12min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8adf63e202453f280a409d6d5c428cc22cb28787"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "990793d3745cd63630a472ad778de5a61e30c02f4bbfaddec4060a9e92905a0f"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-64a8da00aa4f9de3",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/frames-op-16min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "469f028a2f28d551b8c433b172b0baa8fc4179c8"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0d2a7687af8132fa4b7b4f374365a1774d9970da060213f574d47e17a71df9a6"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-3042038541dda3fe",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/frames-op-20min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "85ac95abead5810356bc06b47f84da53023d1397"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cb93bfcb01e7047dcbcd8f6e032a2c8a98f32a98d3e4813c9b97659c8b4c227f"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-6efa757a613e995f",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/frames-op-41min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c3659fc29f4ea2d587760a90c76f61f8e95e53fa"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "51ac8af9ad03d2cf1e9739aaec58fa6d10f06ee8d096c549b5508726e2ab1462"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-baeb58665a4a5580",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/frames-op-69min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9274144ef0d75a6bd6d6e7814ad8c422c64a87be"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "693d9739078746d126037bc4ecdd947e73619a07d9905d6537a49b80405bf6d5"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-412c50a689463070",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/frames-repeat-30min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b176bde5bd8f65bcc42416741cedaac00b201cf8"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa16dd80cf42365ba758b5bf6353f4cd1bca210be2365a82ba326f2147bedfdb"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0ef8e9ccbfda7577",
+      "fileName": "./tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/frames-repeat-58min.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a6274494e1735b10467374873f42226d7b57ab4d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7986fd9c3d7c1832eac40fdbf9133cbaa1ae225b0106fd1cf0eca568f4e0e103"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
       "SPDXID": "SPDXRef-File-e30b866a9562d3d3",
       "fileName": "./tests/results/s12-sci/2026-12-02-mc9s12g96-cw52-lite/RECORD.md",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "cee190fab1bb2ae952d04db97d042edc1d8bdead"
+          "checksumValue": "69b3293e86ce42c1fe2fb65fc2ae685744d411a7"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "e73fc2723f3bbcb3d3d28180bd06ecc6a5060bef32ca39c263acc37db3da585c"
+          "checksumValue": "da3e1256c613315a38df4f40e0f3cb1f14192a83f8f1e11b7a1826876272ea9c"
         }
       ],
       "fileTypes": [
@@ -9060,11 +9723,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c3af4e7bf772cd3c631421924548a77c4d29b02c"
+          "checksumValue": "a67d28789093eaca2e04db0b97197bcd0adb4202"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "2e98d931a5202224e8c63ca751125bbc50b8fb56e6cb7471b90279ea6d9e7ec5"
+          "checksumValue": "659ea51067683f41055c62b994c4f2d43d77655a578880997067a2e9219014f1"
         }
       ],
       "fileTypes": [
@@ -9312,11 +9975,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "682a5dd17ed9616c611253b61118fb8db3598cc2"
+          "checksumValue": "d63ecbb0b4d0f2cf56ccdb2b725b317add6a511b"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "3f8bd5f5d7e78746c7038fa57f23604e1da97b4cf7aadc20c4bd116d00ab43d8"
+          "checksumValue": "b2fec6882f31af96c3aad02797c0911ae435903055d309547a3fd9bd6ce7eb29"
         }
       ],
       "fileTypes": [
@@ -9334,11 +9997,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "49aa8f920a4f57ed8b052fd0644cc7e0d652ac46"
+          "checksumValue": "2be47f3acd350d4c61f2770457c7b9e7ca13c500"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "9d90a7ed27d3804bd4e9098977fc1e7ccc5b2ade1aa194fe14cb9875d2998fa5"
+          "checksumValue": "cb108b4739d6bf70f8b66bb70bcd10d5204bb6171242e8941558ac71b657e139"
         }
       ],
       "fileTypes": [
@@ -9426,11 +10089,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ef31fb180ee8da8914fb10e30ad89fae5f6cee31"
+          "checksumValue": "31bcfce45fe7c1f6dfafcc8a1c05db2002824d64"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "5c2e53b5ce08ef65768834254035ace0a047ed879c633c96ae7bb5b3cdbae777"
+          "checksumValue": "c9e42deb28b4690bf212cfbdcef44409d570475fa4674aed28ed86fad798b4b5"
         }
       ],
       "fileTypes": [
@@ -9448,11 +10111,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "3d134a67ac188f55cc984d9472c49a7461689234"
+          "checksumValue": "41232cbbf57c888055ec7ce8696eb9c2d287635d"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "3d26102874d898461896760aa5c8506507d405dbc1dee7bc30e84b0f5436273d"
+          "checksumValue": "2aebc3d408ccac774e014aa8b6b98d16cbdc8683a4914c2514d10cf00797478b"
         }
       ],
       "fileTypes": [
@@ -9522,6 +10185,143 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "1d7c77d2d30c83d0cc14da28eaf2faebce04b7e854cfc2d24dab3c4afb43603b"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-37bbbf0a57f2b48e",
+      "fileName": "./tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/RECORD.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b71771f9ba282de2b827c357c996c74a2ae21739"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cd89db003d61b4061d97101dbb3af3685111e14a7831e7bca1b39a9056e89f0e"
+        }
+      ],
+      "fileTypes": [
+        "DOCUMENTATION"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-cf41e5bb1f04a81b",
+      "fileName": "./tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/SHA256SUMS",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "78eec07a4d8188d1f6521b4527339c8239fb04aa"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bf094e52293f3b48c88c571747b9d1a9daf08cbedf84c201f289b82007c3ffb3"
+        }
+      ],
+      "fileTypes": [
+        "TEXT"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f53ffb96fe27a639",
+      "fileName": "./tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/edges.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "961c1b21fdce43a2fbe737ac53c17b12a53ae0cd"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3a15739b7f6d203878fa3e8c64e30abff611611905cf3d11ff7f5690531e4045"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-367562e1bda4432d",
+      "fileName": "./tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/peer_console.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "690660205fc62624f886aabbd92d3840edcbe455"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f3c52f83c7043032cb1378af595b9329c7eef6693eb5d58ceeb6c631a14fff43"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-2d7d5ed7b0fd2b71",
+      "fileName": "./tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/scope-decode.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d904575521755d5add9db8b6a2d92205bf60ad57"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6252913996a558425528024ae81f532b72f0d7075befc80d96a94f4eecc31bc0"
+        }
+      ],
+      "fileTypes": [
+        "OTHER"
+      ],
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "BSD-3-Clause",
+      "comment": "no SPDX header; covered by the repository LICENSE (BSD-3-Clause)"
+    },
+    {
+      "SPDXID": "SPDXRef-File-7252157a8fed81af",
+      "fileName": "./tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/soak-blocks.log",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b8829f0363c4f0aba568d76ab31492dae8d2e445"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b315584c587ef5e8d5ed579b4798587fff45a928a8f5220abd35300e1a45eb8a"
         }
       ],
       "fileTypes": [
@@ -9813,11 +10613,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "77121d692b8bacf74248afb2dccf2f5b9258b3e5"
+          "checksumValue": "89c530c8dddea72e6dde15857988ed365cee103d"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "391d34fd3281c3e7c08312a37ee68954eee2ed517c29d1c932386be5e732ba75"
+          "checksumValue": "bc8134f1c9d6b28cf4fd2aca98728de2e7fdbde4cc68f02ee9b39bb6b9d84fe6"
         }
       ],
       "fileTypes": [
@@ -10886,6 +11686,28 @@
       "licenseConcluded": "BSD-3-Clause"
     },
     {
+      "SPDXID": "SPDXRef-File-f4dd686a4f1a3443",
+      "fileName": "./tests/review/export-delta/test_findings_records.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fdaf158e83e3b7e9d2b9ecca2d09121ca14cd54d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ee446460e0778e3d4fcd849d3d7c91501ef637ac1deb86fde23e72cf8c63f3e9"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
       "SPDXID": "SPDXRef-File-990880f22bf147dd",
       "fileName": "./tests/review/g96-checklist/test_findings.py",
       "checksums": [
@@ -11684,11 +12506,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "b456c056b837cc717985f76e662d0b9afbf53646"
+          "checksumValue": "4685ef2ad48e0c279d598e835503efe7ec792a87"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "cb307e6cfcb1deeb5aec22e31b3dd9debf7977e051ec5a33fecce17fb5de6ed3"
+          "checksumValue": "99777f81f638fdb94ea24535dfeed6227cebb02d12f6949a9e45e337fbc05013"
         }
       ],
       "fileTypes": [
@@ -11822,6 +12644,28 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "4fc041aa824c475422f274aa07af3653c00166a5b709282204d1cfd1bc3f0808"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-80111dc6b5ae1ea4",
+      "fileName": "./tests/review/port-contract-v1/test_findings.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a4f5917f5a258a6b8512d9dba1c43633e38ec179"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3af61b0f88dd2fd810e8b9e6fc8ec9afe47221de8c5c6fa6c5f3d0be3f225f86"
         }
       ],
       "fileTypes": [
@@ -16873,6 +17717,204 @@
       "licenseConcluded": "BSD-3-Clause"
     },
     {
+      "SPDXID": "SPDXRef-File-2eaa168e2d5d3579",
+      "fileName": "./tests/review/tier1-fixes/README.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "70ec4ffe87ff9b2af5255c660591167a2f32fae6"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7d3983b3a5b0fc719e08e55e789ef892a63ddc2d5e4c0ed0981e709bba9b0c99"
+        }
+      ],
+      "fileTypes": [
+        "DOCUMENTATION"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-c7f3a72c1a3d8bc6",
+      "fileName": "./tests/review/tier1-fixes/mask_c2705.c",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f459c35d8b674ebe92826fa4236396dada182061"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cc5e9cb41f7824c7baa03d11c389dd28937da6df5474c0954da6f7f3ad5f5c03"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-a9b855a607396d07",
+      "fileName": "./tests/review/tier1-fixes/repro_brk_char_count.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b0abf1098f01fec6fb6b2c1aa8a66e1c241429c5"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1b59efdde7a6b0aae464b634ceeb343ccef0cb232f29d20d4fe16fdee802b79d"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-2fdf0fcdb95ea749",
+      "fileName": "./tests/review/tier1-fixes/repro_g96_clock.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b60e77c990f7cc1193650152a18e960be2624805"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e394ba285e31a8b5a121269affd0e0182d0a83e3ff5f9e43f0dddf905d30258"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-18c4382a03afcbe4",
+      "fileName": "./tests/review/tier1-fixes/repro_idle_window.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "af56cbef7b0f50162b36162786d010eed27dbffd"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0293cb2cf6f8d84882cf384d3f6706c4b464f3ddc4fb0fa5c25d30e1a55dd05e"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-013e9d5dca92434a",
+      "fileName": "./tests/review/tier1-fixes/repro_lone_break.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7892884437b4b7ee91f2daf43df9bc5aff5b9275"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6879dfebb644ca25883ec35d42285b9e0d189eeed5f048696905320b572fba61"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-7e3f01c299909915",
+      "fileName": "./tests/review/tier1-fixes/repro_lr152.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "94c38bd6e4d27839ab76f2138a9066f52e7c9a86"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "721aa1d7690cb06a79c0ac5a8bb4fd021f70b102f53ed55f994c0edb78509b2f"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-efbf6721ce05bd7f",
+      "fileName": "./tests/review/tier1-fixes/repro_tick.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9ad41dbfe187b6909abbe01678a9d327dbf70728"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "14ff3b5c1f81d69fd7ba202b83c834f0d8997965542bdf0295a9922f552f4c7f"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "SPDXID": "SPDXRef-File-41a2feaa35185382",
+      "fileName": "./tests/review/tier1-fixes/test_findings.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e4f1646afb7fa12a671cadee12079ee7d7444478"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0b7d22ef459c1ee360b2a6c774b911646b4422c41ffa17655751c5247d5d527c"
+        }
+      ],
+      "fileTypes": [
+        "SOURCE"
+      ],
+      "licenseInfoInFiles": [
+        "BSD-3-Clause"
+      ],
+      "copyrightText": "Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
       "SPDXID": "SPDXRef-File-1a286cf5e9957f0f",
       "fileName": "./tests/scenario.py",
       "checksums": [
@@ -17296,11 +18338,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f613366fa0c63b1f7e54edc307be38ff7774f0ac"
+          "checksumValue": "996951fa671b581875d594e55717061ce54c3675"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "fa0460ad8e288aff52f322e6827a3cb2c5f4b6166f9dbe568d9411e6430b2cec"
+          "checksumValue": "306f1e687dbae69c66fbd24245997f3db4592a4c0dee47ea5532c76f6697f8c1"
         }
       ],
       "fileTypes": [
@@ -17648,11 +18690,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "3470fd1ba50cca26fbe921175f8eb9e005274834"
+          "checksumValue": "6b121b4156747d4ea40e4cd9ba63d325de325e33"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "625c9c2a154e326d31c20c5444c5dadceb3071641fe82cd0e39bd260bbcb5ffc"
+          "checksumValue": "7b5d42ced868a2b20efa8e5108acb13cb4ca1928e5ea9ab55a516ff7c676b910"
         }
       ],
       "fileTypes": [
@@ -18634,6 +19676,11 @@
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-c793fceca4ef2a56"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-b7b071afac786cb0"
     },
     {
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
@@ -20453,6 +21500,26 @@
     {
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-7d06274c1f90a4ad"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-991ef8d97d400445"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-eaa5ed774cee90aa"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0a202acc767ead5c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-2daeb2de401bb56c"
     },
     {
@@ -20598,6 +21665,126 @@
     {
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-8c6ab286cdbbc000"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-4fbe092b4030998f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-9633add488a3b2c7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-08e23bfa1f67a3c9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-6f948c9e676c4919"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0d25332dd29a60e3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-6a908c20ef04d477"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-583c530710e603b2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-70003d8c3b37337b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f1d60064dbd304e7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-e26f82ca2dff8f67"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-48a0713db08f1cc7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-64157523cd17c855"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-2dc5693221e59d28"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-bd591264bdf2eaa2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-bf51477d03a3aed3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f56121658feb2d8c"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-ee0fefa95e27938d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-64a8da00aa4f9de3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-3042038541dda3fe"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-6efa757a613e995f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-baeb58665a4a5580"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-412c50a689463070"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0ef8e9ccbfda7577"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-e30b866a9562d3d3"
     },
     {
@@ -20704,6 +21891,36 @@
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-b597a02f24bab331"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-37bbbf0a57f2b48e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-cf41e5bb1f04a81b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f53ffb96fe27a639"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-367562e1bda4432d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-2d7d5ed7b0fd2b71"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-7252157a8fed81af"
     },
     {
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
@@ -21013,6 +22230,11 @@
     {
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f4dd686a4f1a3443"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-990880f22bf147dd"
     },
     {
@@ -21224,6 +22446,11 @@
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-2a0c628fb11e7f91"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-80111dc6b5ae1ea4"
     },
     {
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
@@ -22369,6 +23596,51 @@
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-f383522a484ab192"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-2eaa168e2d5d3579"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-c7f3a72c1a3d8bc6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-a9b855a607396d07"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-2fdf0fcdb95ea749"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-18c4382a03afcbe4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-013e9d5dca92434a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-7e3f01c299909915"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-efbf6721ce05bd7f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-open-lincp-stack",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-41a2feaa35185382"
     },
     {
       "spdxElementId": "SPDXRef-Package-open-lincp-stack",

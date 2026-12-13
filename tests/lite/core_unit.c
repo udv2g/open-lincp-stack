@@ -480,6 +480,24 @@ static void t_errors_and_response_error(void)
     ev(0U, LITE_EV_CHECKSUM_ERROR, 2U, 0U, NULL);
     CHECK((l_ifc_read_status(LI0) & ERROR_IN_RESPONSE) != 0U);
     CHECK(!lite_flg_tst(0U, 0U, 0x02U));
+    /* an error that names a frame the commander knows but takes no part in (id 9, LITE_DIR_IGNORE), while it is in another frame: no status bit, and the frame in
+       progress goes on (LP-11.3). The seeded mutant LR152 (`||` made `&&` in error_frame) counts it against the ignored frame; its out-of-bounds read of the frame
+       table for an id the node does not know is what the sanitized bench saw, until the bench's globals moved past the redzone. */
+    fresh();
+    l_sch_set(LI0, SCHED_S, 2U);
+    (void)l_sch_tick(LI0);
+    header_events(0U, 2U);
+    {
+        l_u8 st0 = (l_u8)lin_lld_get_state(LI0);
+
+        (void)l_ifc_read_status(LI0);
+        ev(0U, LITE_EV_CHECKSUM_ERROR, 9U, 0U, NULL);
+        CHECK_EQ(l_ifc_read_status(LI0) & ERROR_IN_RESPONSE, 0U);
+        CHECK_EQ((l_u8)lin_lld_get_state(LI0), st0);
+        ev(0U, LITE_EV_FRAME_ERROR, 50U, 0U, NULL);                       /* and one the node does not know at all */
+        CHECK_EQ(l_ifc_read_status(LI0) & ERROR_IN_RESPONSE, 0U);
+        CHECK_EQ((l_u8)lin_lld_get_state(LI0), st0);
+    }
     /* the go-to-sleep frame with an error does not put a responder to sleep */
     fresh();
     header_events(1U, 60U);

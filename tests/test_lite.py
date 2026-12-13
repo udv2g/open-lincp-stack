@@ -28,6 +28,15 @@ class LiteCoreUnit(unittest.TestCase):
                     r = run([cc] + STRICT + includes(os.path.join(LITE, "include"), MINI) + ["-c", src, "-o", os.path.join(d, "o.o")])
                     self.assertEqual(r.returncode, 0, "%s %s:\n%s" % (cc, src, r.stderr[:3000]))
 
+    def test_no_complement_of_a_constant_is_cast_to_a_byte(self):
+        """the HC12 compiler's C2705 ("Possible loss of data"): with a 16-bit int, `(l_u8)~K` of a constant K is 0xFFxx cast to a byte, which it reports
+        (lite_core.c, every lite build until it was written `(l_u8)(0xFFU ^ K)`); a complement of a byte variable is not reported"""
+        import re
+        with open(os.path.join(LITE, "src", "lite_core.c"), encoding="utf-8") as fh:
+            text = re.sub(r"/\*.*?\*/", "", fh.read(), flags=re.S)
+        hits = [l.strip() for l in text.splitlines() if re.search(r"\(l_u8\)\s*~\s*\(?\s*(?:[A-Z][A-Z0-9_]*|0[xX][0-9A-Fa-f]+[uU]?|[0-9]+[uU]?)\b", l)]
+        self.assertEqual(hits, [])
+
     def test_unit_tests_against_a_mock_port_with_sanitizers(self):
         for cc in compilers():
             with TempDir() as d:

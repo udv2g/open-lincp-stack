@@ -274,6 +274,7 @@ const linp_fc_trace_t *linp_fc_trace(linp_u16 *count); /* what was recorded */
 #define LINP_TEST_BIND(sci, st) linp_host_bind((sci), (st))
 #define LINP_TEST_BIND_CB(sci, cb) linp_host_bind_cb((sci), (cb))
 #define LINP_TEST_NOTE_EVENT(sci, ev) linp_host_note_event((sci), (ev))
+#define LINP_TEST_NOTE_ACTIVITY(sci) linp_host_note_activity(sci)      /* the bench counts the tick's activity report as a byte's event, not as a timeout */
 #define LINP_ENGINE_ENTER() linp_host_engine_enter()
 #define LINP_ENGINE_LEAVE() linp_host_engine_leave()
 #define LINP_TEST_VREG(p) linp_host_vreg_access((unsigned)(p)->sci)       /* the engine's registers and sequences are used from the engine only: the model counts any other use */
@@ -290,6 +291,7 @@ void linp_fc_host_reset(void);                /* the host build's vb_reset(): th
 #define LINP_TEST_BIND(sci, st) ((void)0)
 #define LINP_TEST_BIND_CB(sci, cb) ((void)0)
 #define LINP_TEST_NOTE_EVENT(sci, ev) ((void)0)
+#define LINP_TEST_NOTE_ACTIVITY(sci) ((void)0)
 #define LINP_ENGINE_ENTER() ((void)0)
 #define LINP_ENGINE_LEAVE() ((void)0)
 #define LINP_TEST_VREG(p) ((void)0)

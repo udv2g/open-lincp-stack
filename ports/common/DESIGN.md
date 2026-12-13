@@ -508,6 +508,8 @@ target images of the 2026-11-22 build record, and the S12X/XGATE and S12 SCI tar
   `LINP_SCI_BASE_OF` joined them later: `linp_cpu.c` gives the XGATE port's SCI bases only when its hardware layer has not (a target build takes them from the part header).
   `LINP_BREAK_BITS` and `LINP_SCI_BREAK_14` joined them later: `hal/linp_sci_v5.h` gives the 14-bit break sequences (and its own `LINP_SCI_SEQ_PUT`) only when
   the S12 SCI port's configuration sets `LINP_BREAK_BITS` 14; unset (the XGATE port) or 13, its sequences are today's text.
+  `LINP_TEST_NOTE_ACTIVITY` joined them later: a host build's test hook that `linp_cpu.c` defines as `((void)0)` unless the hardware layer has (the LPC55 port's host
+  build notes the CPU side's activity report to the bench with it); a target build expands it to nothing.
   So the host preprocessor, run with `-undef` and the target's own macro set, sees what the target compiler sees.
 
 ### 12.3 The identity check

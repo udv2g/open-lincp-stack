@@ -160,42 +160,38 @@ static void listener_byte(uart_t *u, l_u8 v, int idx)
     switch (u->ph)
     {
         case U_SYNC:
-            if (idx == 0)
+            /* U_SYNC and U_PID: the first byte received after the break is the sync field, the next the PID, whatever their place in the frame on the wire
+               (a UART has nothing else to go by; the built-in driver model of tests/bench/vbus.c does the same, RV-LC-40). */
+            if (v == 0x55U)
             {
-                if (v == 0x55U)
+                u->ph = U_PID;
+                emit(u, LIN_SYNC_OK, LITE_ID_NONE, 0U, (const l_u8 *)0);
+                if (vb_ext_baudrate_adjusted_events())
                 {
-                    u->ph = U_PID;
-                    emit(u, LIN_SYNC_OK, LITE_ID_NONE, 0U, (const l_u8 *)0);
-                    if (vb_ext_baudrate_adjusted_events())
-                    {
-                        emit(u, LIN_BAUDRATE_ADJUSTED, LITE_ID_NONE, 0U, (const l_u8 *)0);
-                    }
+                    emit(u, LIN_BAUDRATE_ADJUSTED, LITE_ID_NONE, 0U, (const l_u8 *)0);
                 }
-                else
-                {
-                    u->ph = U_IDLE;
-                    emit(u, LIN_SYNC_ERROR, LITE_ID_NONE, 0U, (const l_u8 *)0);
-                }
+            }
+            else
+            {
+                u->ph = U_IDLE;
+                emit(u, LIN_SYNC_ERROR, LITE_ID_NONE, 0U, (const l_u8 *)0);
             }
             break;
         case U_PID:
-            if (idx == 1)
+            if (parity_pid((l_u8)(v & 0x3FU)) != v)
             {
-                if (parity_pid((l_u8)(v & 0x3FU)) != v)
+                u->ph = U_IDLE;
+                emit(u, LIN_PID_ERROR, LITE_ID_NONE, 0U, (const l_u8 *)0);
+            }
+            else
+            {
+                u->id = (l_u8)(v & 0x3FU);
+                u->pid = v;
+                u->ph = U_AWAIT;
+                emit(u, LIN_PID_OK, u->id, 0U, (const l_u8 *)0);
+                if (u->ph == U_AWAIT)
                 {
-                    u->ph = U_IDLE;
-                    emit(u, LIN_PID_ERROR, LITE_ID_NONE, 0U, (const l_u8 *)0);
-                }
-                else
-                {
-                    u->id = (l_u8)(v & 0x3FU);
-                    u->pid = v;
-                    u->ph = U_AWAIT;
-                    emit(u, LIN_PID_OK, u->id, 0U, (const l_u8 *)0);
-                    if (u->ph == U_AWAIT)
-                    {
-                        u->ph = U_IDLE;   /* the core made no call: no response expected */
-                    }
+                    u->ph = U_IDLE;   /* the core made no call: no response expected */
                 }
             }
             break;

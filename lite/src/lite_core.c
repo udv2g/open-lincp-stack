@@ -928,7 +928,7 @@ l_u8 l_sch_tick(l_ifc_handle iii)
     if ((sent != 0U) || ((s->c.pend & LITE_P_ACT) != 0U))
     {
         s->c.status = (l_u8)(s->c.status | BUS_ACTIVITY_SET);
-        s->c.pend = (l_u8)(s->c.pend & (l_u8)~LITE_P_ACT);
+        s->c.pend = (l_u8)(s->c.pend & (l_u8)(0xFFU ^ LITE_P_ACT));
     }
     return next_entry(c, s);
 }

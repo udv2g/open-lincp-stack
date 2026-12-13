@@ -9,9 +9,13 @@ PA32 or PA60), built on the shared port skeleton: the byte engine of `../common/
 board that carries the part). Checked against port contract version 1 ([`../../docs/PORT-CONTRACT.md`](../../docs/PORT-CONTRACT.md)).
 
 **Status: builds** ([record](../../tests/results/s08pa-sci/2026-12-02-mc9s08pa16-cw63/RECORD.md)), **host-simulated**
-([record](../../tests/results/s08pa-sci/2026-12-02-host-model/RECORD.md)); run on a part once ([record](../../tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/RECORD.md): a bench image with the port,
-as the responder of a LIN-CP evaluation board, five power-ups at room temperature); not yet **tested** here: no hour of traffic, no sleep and wake, and the
-image of this tree has not run. The build record is the port, the lite core and a one-responder configuration compiled with the HC08 compiler and the
+([record](../../tests/results/s08pa-sci/2026-12-02-host-model/RECORD.md)); run on a part three times: first ([record](../../tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/RECORD.md): a bench image with the port,
+as the responder of a LIN-CP evaluation board, five power-ups at room temperature); then a bench image as a J3068 EV under an EVSE controller
+([record](../../tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/RECORD.md): version 2, Init, an hour in Op answering every header with every error counter at 0, then three sleep-and-wake cycles,
+on a part started from the debugger; the record's verdict is FAIL on one line as written, torn counter reads by the bench's own reader, not the part); and a repeat of that run with four changes, among them a start by a power cycle and the
+idle-sleep line ([record](../../tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/RECORD.md): FAIL on one line as written, the SCI1 receive
+routine's longest run of 294.5 µs against a 250 µs line, its cause still open). It is not yet **tested**
+here: both hour records are FAIL as written, the 2026-12-11 run's part was started from the debugger, and the image of this tree has not run. The build record is the port, the lite core and a one-responder configuration compiled with the HC08 compiler and the
 toolchain's own MC9S08PA16 header and linked with its start-up, device source and run-time library, with no message from a port file and the vectors
 read back from the image. The host record is the port's suite on a register-level model of the part's SCI and MTIM0 (`tests/ports/s08pa-sci/`): every
 scenario of the lite bench with the responder on the port, at three interrupt latencies, and the port's own cases on the model's bit-level line.

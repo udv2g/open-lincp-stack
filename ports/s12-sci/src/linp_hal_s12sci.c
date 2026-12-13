@@ -6,7 +6,7 @@
  * the CPU interrupt level of the LIN vectors, and the doorbell. One function set per part, chosen by LINP_PART_*; the constants (addresses, vectors) are the part table
  * (include/linp_part_*.h). The host tests do not compile this file: tests/ports/s12-sci/sim/ provides the same functions as models.
  *
- * Written from the MC9S12XE reference manual (INT 6, PIT 18) and the MC9S12G reference manual (INT 6, TIM 23); no vendor source.
+ * Written from the MC9S12XE reference manual (INT 6, PIT 18) and the MC9S12G reference manual (INT 6, TIM 23).
  */
 #include "linp_s12sci_config.h"
 #include "linp_config.h"

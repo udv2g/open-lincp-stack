@@ -45,7 +45,7 @@ same options (`-CpuHCS12XE -Mb -MapFLASH -D__MAP_FLASH__ -DS12X -D__FAR_DATA -Di
    | macro | value | meaning |
    |---|---|---|
    | `LINP_PART_XET256` or `LINP_PART_G96` | exactly one | the part; `#error` otherwise |
-   | `LINP_BUS_HZ` | the bus clock in Hz (48 MHz is typical on an XET256 board, 24 MHz on a G96) | one definition from the place that sets the clock; the part's limit is checked (`#error`) and `LIN_DRV_Init` refuses a divisor that misses 19.2 kbit/s by more than 0.5 % (commander) or 1.5 % (responder) |
+   | `LINP_BUS_HZ` | the bus clock in Hz (48 MHz is typical on an XET256 board, 24 MHz on a G96); **required on a G96** (no default: the build stops with an `#error` that names it); an XET256 build that leaves it out gets 48 MHz | one definition from the place that sets the clock; the part's limit is checked (`#error`) and `LIN_DRV_Init` refuses a divisor that misses 19.2 kbit/s by more than 0.5 % (commander) or 1.5 % (responder) |
    | `LINP_SCI0_ENABLED`, `LINP_SCI1_ENABLED`, `LINP_SCI2_ENABLED` | 1 for each SCI that carries a LIN interface | the generator's `hardware` index is the SCI number. A disabled SCI costs nothing |
    | `LINP_SCI_IRQ_LEVEL`, `LINP_TICK_IRQ_LEVEL` | 1 (default) | the CPU interrupt level of the LIN SCIs and of the tick: **XET256 only**; section 4 |
    | `LINP_RTI_IRQ_LEVEL` | 1 (default) | the level the application's periodic interrupt (the one that calls `l_sch_tick`, where the core runs) has; only a raised build uses it |

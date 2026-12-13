@@ -394,9 +394,6 @@ class IdentityListedChanges(unittest.TestCase):
         self.assertIn("s08pa-sci:field build", {c for c, _, _ in units})
         self.assertIn("linp_engine_s08pa.c", {os.path.basename(s) for _, s, _ in units})
 
-    # Expected to fail: identity.py has no level-1 recorder for the S12 SCI lite build (no s12l_builds beside s08pa_builds), so level 1 does not compare the
-    # tokens of that build's units; a change of the shared engine that alters only that build is not caught at level 1.
-    @unittest.expectedFailure
     def test_level1_builds_the_s12_sci_lite_direct_call_units(self):
         """the S12 SCI lite build is the one host build of the shared engine in direct-call form with the bit-error flag (RV-PC2-05): level 1 records its units"""
         builds = getattr(identity, "s12l_builds", None)

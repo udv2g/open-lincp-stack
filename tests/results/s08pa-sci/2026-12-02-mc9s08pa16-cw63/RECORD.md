@@ -12,6 +12,9 @@ Verdict: PASS
   `ports/s08pa-sci/MANIFEST.toml`), the lite core (`lite/src/lite_core.c`, `lite/include/*.h`), the generated configuration, a 30-byte probe `main`,
   the probe's linker parameter file and a derivative header that includes the toolchain's part header. `files.txt` lists the port's and the lite
   core's files of the send set with their size and sha256 (the probe's own files and the generated configuration are not published).
+  In the tree of 2026-12-11, 17 of its 21 files match: `ports/common/engine/src/linp_adapt_lite.c` changed after this build, and on 2026-12-11
+  `lite/src/lite_core.c` (one byte mask written as `0xFFU ^` a constant instead of the complement of the constant, which the HC12 compiler reported as
+  C2705; the same value), `ports/common/engine/include/linp_config.h` and `ports/common/engine/src/linp_engine.c` (comments only).
 - Patches applied to the core: none (the lite core has none).
 - Generated configuration: `tests/fixtures/bus.ldf` with one responder, interface LI0 on hardware 1 (SCI1); the generated `lite_cfg.c`, `lite_cfg.h` and
   `lin_app_names.h` were sent with it.

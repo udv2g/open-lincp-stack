@@ -65,7 +65,10 @@ Everything needed is in the repository except these, all optional:
 | `RV-S08-` | the S08PA SCI port: host claims and the contract sweep | `s08pa-sci/` |
 | `RV-G96-` | the S12 SCI lite build on the MC9S12G96 | `s12-sci-lite/` |
 | `RV-HRR-` | the 14-bit break and the masked wake-up pulse of the S12 SCI lite build, and the S08PA checklist | `s12-sci-break14/` |
+| `RV_XE_` | the second such review: what a run's record and logs show against the pages that cite them (the record index, a cycle count, the runs on a part, lab names, a source comment) | `export-delta/` |
 | `RV_XD_` | the public tree against its previous published version: reference numbers of unpublished documents, checkable claims, line anchors, cited records, private wording | `export-delta/` |
+| `RV-T1R-` | the review of the Tier 1 fixes: the LPC55 tick catch-up, the idle-window scenarios on a ring build, the G96 bus clock, the bench driver model, the lite core's mask, LR152. Rows `RV-T1R-01` to `-04` are open: the four tests of its `test_findings.py` fail on this tree | `tier1-fixes/` |
+| `RV-PK1-` | port contract version 1 and its checks. Rows `RV-PK1-01` to `-04` are fixed: the five tests of its `test_findings.py` pass on this tree | `port-contract-v1/` |
 
 The families from `RV-LPCM-` down have no rows in `docs/reviews/DEFECTS.md`: each one's rows are the tests of its directory's `test_findings.py`, whose docstrings state the
 expected and the actual behaviour, with two exceptions: `RV-LPCM-01` (the kill rate against the floor) is checked by `lpc55-mutations/run_mutants.py floor`, and the `RV-LC-` rows are the

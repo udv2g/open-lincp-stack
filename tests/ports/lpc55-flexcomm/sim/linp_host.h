@@ -32,6 +32,7 @@ int linp_host_instance_ok(unsigned sci);
 void linp_host_bind(unsigned sci, lin_state_t *st);
 void linp_host_bind_cb(unsigned sci, lin_callback_t cb);
 void linp_host_note_event(unsigned sci, unsigned ev);
+void linp_host_note_activity(unsigned sci);        /* the CPU side's activity report (LIN_NO_EVENT, no timeout flag): vb_events_t.idle_bytes */
 unsigned linp_host_spin_ns(unsigned ns);                /* the HAL polls a register in a bounded wait: this much time passes (the models let a pending flag arrive; the counter reads later) */
 unsigned linp_host_fhl(void);                     /* 1: a node woken by a break loses the header that follows (the bench's first-header model) */
 

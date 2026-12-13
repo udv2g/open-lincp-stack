@@ -437,7 +437,12 @@ EQUIVALENT = {"S08", "S18", "S32", "S46", "S50",
               "linp_hal_flexcomm.c `>` -> `>=` in `if (dt > (uint32_t)diagc[slot].brk_wait_max)`",
               "linp_hal_flexcomm.c `>` -> `>=` in `diagc[slot].brk_wait_max = (dt > 65535UL) ? (linp_u16)65535U : (linp_u16)dt;`",
               "linp_hal_flexcomm.c `<` -> `<=` in `if ((fc_clock(fc) == 0UL) && (slot < LINP_NSLOTS))                             /* source, `",
-              "linp_hal_flexcomm.c `>=` -> `>` in `if (slot >= LINP_NSLOTS)`"}
+              "linp_hal_flexcomm.c `>=` -> `>` in `if (slot >= LINP_NSLOTS)`",
+              # R23 and R25 of the 131-site draw (2026-12-04), ruled by the review of the Tier 1 fixes (RV-T1R; not drawn at 133 sites): the divisor the shared CPU side
+              # posts is 1 to 0x1FFF (LIN_DRV_Init refuses 0, linp_cpu.c), so `sbr > 0` and `sbr >= 0` choose the same arm; linp_hal_irq_route_sci is called only with
+              # channel_of(instance), 0 to 2 (linp_cpu.c LINP_IRQ_ROUTE_SCI), so `slot < 3` and `slot <= 3` agree.
+              "linp_hal_flexcomm.c `>` -> `>=` in `FCW(base, LINP_FC_BRG, (sbr > 0UL) ? (sbr - 1UL) : 0UL);`",
+              "linp_hal_flexcomm.c `<` -> `<=` in `if (slot < LINP_NSLOTS)`"}
 MODEL = set()
 # NOT_A_KILL = mutants the suite kills only outside the port's contract, which the floor does not count as killed (the reason of each follows). S28 (DEINIT keeps a pending bit
 # error) is killed only by reading the virtual ASR1 of a switched-off slot: after DEINIT the engine reads nothing until the next INIT, and INIT clears the pending bit error itself.

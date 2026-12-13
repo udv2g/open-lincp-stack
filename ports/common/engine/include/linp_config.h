@@ -24,7 +24,11 @@
 #endif
 
 /* Bus clock in Hz. The LIN baud divisor is derived from it (48 MHz: divisor 156; 24 MHz would give 78). The
-   application must define it from the one place that sets the clock: a second, different number is a wrong baud rate. */
+   application must define it from the one place that sets the clock: a second, different number is a wrong baud rate.
+   The default, 48 MHz, is for the S12XE/XET256 builds (the XGATE port and the S12 SCI port on the XET256): the part can run a 48 MHz bus. An application
+   that runs its S12X at another bus clock (24 MHz, say) must define LINP_BUS_HZ: with this default it builds, and every bit is off by the ratio. The other
+   ports never take this default: the S12 SCI port's G96 builds (full and lite) and the S08PA stop with an #error that names the clock, and the LPC55
+   defines it from LINP_FC_HZ (12 MHz by default, the clock it selects itself) (docs/PORT-CONTRACT.md K4). */
 #ifndef LINP_BUS_HZ
 #define LINP_BUS_HZ 48000000UL
 #endif

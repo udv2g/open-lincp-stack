@@ -19,13 +19,17 @@ The records, by port:
 | `lpc55-flexcomm/2026-11-22-lpc5536-arm-none-eabi-gcc-14.2/` | the target build again, with the files it used listed in `sources.sha256` |
 | `lpc55-flexcomm/2026-11-23-lpc5536-commander-soak/` | a 10-minute commander soak with the board's break, delimiter and bit time measured on the wire |
 | `lpc55-flexcomm/2026-11-30-lpc5536-arm-none-eabi-gcc-14.2/` | the target build on the part header, on the repository's stand-in and on the SDK's header |
+| `lpc55-flexcomm/2026-12-10-lpc5536-responder-soak/` | a 10-minute responder soak under a second EVSE controller as master: version 2, Init complete and Op, with the board's response levels and timing on the wire |
 | `s08pa-sci/2026-12-01-mc9s08pa32-class-responder/` | the S08PA port on a PA32-class part as a LIN-CP responder |
 | `s08pa-sci/2026-12-02-host-model/` | the S08PA port's suite on the host model of the MC9S08PA16 |
 | `s08pa-sci/2026-12-02-mc9s08pa16-cw63/` | the S08PA port's target build for the MC9S08PA16 |
+| `s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/` | a bench image of the S08PA port on a PA32-class part as a J3068 EV under an EVSE controller: a 10-minute scenario set and a one-hour soak with three sleep-and-wake cycles, on a part started from the debugger; verdict FAIL on one line as written (torn counter reads by the bench's own reader) |
+| `s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/` | that run repeated with four changes, among them a start by a power cycle and the idle-sleep line; verdict FAIL on one line as written (the SCI1 receive routine's 294.5 µs against 250 µs, cause open) |
 | `s12-sci/2026-12-02-mc9s12g96-cw52-lite/` | the S12 SCI port's lite build for the MC9S12G96 |
 | `s12-sci/2026-12-04-host-model/` | the S12 SCI port's suites (the open-core build and the lite build) on the host models |
 | `s12-sci/2026-12-04-mc9s12g96-cw52-lite/` | the lite build for the MC9S12G96 again, after the break-length option |
 | `s12-sci/2026-12-04-mc9s12g96-cw52-lite-2/` | the second lite build of that day, after a change of the shared lite adapter |
+| `s12-sci/2026-12-11-mc9s12g96-commander-soak/` | a bench image of the lite build on an MC9S12G96 as the LIN commander on a J3068 pilot wire: a 62-minute soak with four (three captured) sleep-and-wake cycles; verdict FAIL on one line as written (the break delimiter at the mid level of a slow wire) |
 
 ## Where and how it is named
 

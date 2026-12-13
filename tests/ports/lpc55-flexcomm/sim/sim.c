@@ -2364,6 +2364,11 @@ void linp_host_note_event(unsigned sci, unsigned ev)
     vb_ext_note_event(sci, (lin_event_id_t)ev);
 }
 
+void linp_host_note_activity(unsigned sci)
+{
+    vb_ext_note_idle_byte(sci);                                    /* as the built-in driver model counts a byte's event (LP-11.9): apart from count[LIN_NO_EVENT], the timeouts */
+}
+
 static unsigned long u32v(const linp_u32 *c)
 {
     return ((unsigned long)c->hi << 16) | (unsigned long)c->lo;

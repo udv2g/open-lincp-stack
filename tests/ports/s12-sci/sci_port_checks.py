@@ -111,6 +111,11 @@ class ConfigurationErrors(unittest.TestCase):
         self.compile([], "define LINP_PART_XET256 or LINP_PART_G96")
         self.compile(["LINP_PART_XET256=1", "LINP_PART_G96=1"], "exactly one part per build")
 
+    def test_a_g96_build_names_its_bus_clock(self):
+        """docs/PORT-CONTRACT.md K4: a G96 build gives no default bus clock, the build stops with a message that names it; an XET256 build keeps the engine's 48 MHz"""
+        self.compile(["LINP_PART_G96=1"], "LINP_BUS_HZ: name the G96's bus clock")
+        self.compile(["LINP_PART_XET256=1"])
+
     def test_a_bus_clock_above_the_parts_limit_does_not(self):
         self.compile(["LINP_PART_G96=1", "LINP_BUS_HZ=48000000UL"], "above the part's bus clock limit")     # a G96 at the XET256's 48 MHz
         self.compile(["LINP_PART_XET256=1", "LINP_BUS_HZ=64000000UL"], "above the part's bus clock limit")

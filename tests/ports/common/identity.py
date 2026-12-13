@@ -10,7 +10,9 @@ Level 1, tokens: every translation unit of every configuration. The configuratio
 process per tree, the test classes of the three port suites (every class that names a `toml`) are built with that tree's own helper (portbuild.py,
 sci_build.py, fc_build.py) and the eleven configurations of fc_port_target.CONFIGS with target_build.py, with the helpers' `run` replaced by a recorder, so
 nothing is compiled and every compile command (flags, include path, source) is what that tree's helper gives. The S08PA port's host builds (S08PA_BUILDS: the
-lite core's direct-call form, one instance, the break window) are its units with the flags of its field build, of its portspec's builds and of its suite. The integrator builds (the XGATE port, the S12
+lite core's direct-call form, one instance, the break window) are its units with the flags of its field build, of its portspec's builds and of its suite. The S12
+SCI port's lite build (S12L: s12l_builds, the direct-call form with the bit-error flag and the two-interface adapter) is recorded through its suite's own helper
+and driver (tests/ports/s12-sci/sci_lite_tests.py), one configuration per fixture, layout and break length. The integrator builds (the XGATE port, the S12
 SCI port for the XET256 at one level and raised, and for the G96) are preprocessed with `-undef` and without `__GNUC__`, with the include path of that tree's
 integration guide. Each unit of the port (a port source, a wrapper, a register model) is preprocessed with the host compiler (`-E -P`) in both trees and the C
 token sequences are compared. Pass: equal for every unit.
@@ -165,8 +167,60 @@ def record(tree, out_json, work):
     s08 = s08pa_builds(tree)
     for name, src, args in s08:
         rec.append({"config": name, "cc": "cc", "args": args, "src": src})
+    s12l = s12l_builds(tree, os.path.join(work, "s12l"))
+    for name, src, args in s12l:
+        rec.append({"config": name, "cc": "cc", "args": args, "src": src})
     with open(out_json, "w") as fh:
-        json.dump({"tree": tree, "records": rec, "configs": len(configs) + len(fpt.CONFIGS) + len({n for n, _, _ in s08})}, fh)
+        json.dump({"tree": tree, "records": rec, "configs": len(configs) + len(fpt.CONFIGS) + len({n for n, _, _ in s08}) + len({n for n, _, _ in s12l})}, fh)
+
+
+def s12l_builds(tree, work=None):
+    """(config, src, args) of the units of the S12 SCI port's lite build (ports/s12-sci/lite: the shared engine in direct-call form with the bit-error flag, the
+    two-interface adapter; RV-PC2-05) in every build its suite's classes make, one per fixture, layout and break length: recorded through that tree's lite_support
+    with the suite's own driver, as the port suites' builds are (the generator runs, nothing is compiled); none in a tree without that build. `work` is where the
+    generated configurations go (a scratch directory by default, removed after)."""
+    if not os.path.isfile(os.path.join(tree, "tests", "ports", "s12-sci", "sci_lite_tests.py")):
+        return []
+    for p in (os.path.join(tree, "tests", "ports", "s12-sci"), os.path.join(tree, "tests", "ports", "common"), os.path.join(tree, "tests")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import tempfile
+    import lite_support
+    import sci_lite_tests as slt
+    out = []
+    current = {}
+
+    def recorder(cmd, *a, **kw):
+        if "-c" in cmd and ("-E" not in cmd):
+            src = cmd[cmd.index("-c") + 1]
+            out.append((current["name"], src, [x for x in cmd[1:] if x != src]))
+        return Fake()
+
+    scratch = work or tempfile.mkdtemp()
+    saved = lite_support.run
+    lite_support.run = recorder
+    try:
+        seen = set()
+        for cname in sorted(dir(slt)):
+            cls = getattr(slt, cname)
+            if not (isinstance(cls, type) and hasattr(cls, "layouts") and hasattr(cls, "base")):
+                continue
+            bb = getattr(cls, "break_bits", 13)
+            for label, hw, scis in cls.layouts:
+                key = (cls.base, cls.source, cls.adapt is not None, tuple(sorted(hw.items())), tuple(scis), bool(cls.bench_tick), bb)
+                if key in seen:
+                    continue
+                seen.add(key)
+                current["name"] = "s12-sci lite:%s %s" % (cname, label)
+                d = os.path.join(scratch, "l%03d" % len(seen))
+                os.makedirs(d, exist_ok=True)
+                port_extra = ["-DLINP_BREAK_BITS=%d" % bb] if bb != 13 else []
+                lite_support.build_bench("cc", d, slt.fixture(d, cls.base, hw), cls.source, [], adapt=cls.adapt, driver=slt.driver(scis, cls.bench_tick, port_extra))
+    finally:
+        lite_support.run = saved
+        if work is None:
+            shutil.rmtree(scratch, True)
+    return out
 
 
 S08PA_BUILDS = (                              # the S08PA port's host builds (direct call, ONE_INSTANCE, the break window): its field build, the builds its portspec

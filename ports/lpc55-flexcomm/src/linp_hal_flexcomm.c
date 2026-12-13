@@ -305,8 +305,10 @@ void linp_hal_tick_start(linp_u16 load)
 }
 
 /* The tick is acknowledged by moving MR0 on by one period FROM ITS OWN LAST VALUE (so the average rate is exact however late an interrupt runs) and then clearing the flag; if that
-   leaves the compare in the past (the interrupt ran more than a period late), by whole periods, at most five, so the next match is not a 32-bit counter wrap (358 s at 12 MHz) away. The
-   ticks that this skips are what linp_engine_tick counts as merged. A margin of two counts: a compare the counter is about to reach may be missed by the hardware. */
+   leaves the compare in the past (the interrupt ran more than a period late), by whole periods, at most five more, so the tick keeps its place. The ticks that this skips are what
+   linp_engine_tick counts as merged. If the compare is still in the past after that (the interrupt ran six periods or more late), it is set one period after the counter: the tick
+   loses its place and comes back a period later, never a 32-bit counter wrap later (179 s at 24 MHz, 71.6 min at 1 MHz); the engine then counts one merged tick, not the periods it skipped.
+   A margin of two counts: a compare the counter is about to reach may be missed by the hardware. */
 void linp_hal_tick_ack(void)
 {
     uint32_t mr;
@@ -316,14 +318,14 @@ void linp_hal_tick_ack(void)
     mr = FCR(LINP_CT_BASE, LINP_CT_MR0) + TPT;
     FCW(LINP_CT_BASE, LINP_CT_MR0, mr);
     FCW(LINP_CT_BASE, LINP_CT_IR, LINP_IR_MR(0UL));
-    for (n = 0U; n < 5U; n++)
+    for (n = 0U; n < 6U; n++)
     {
         tc = FCR(LINP_CT_BASE, LINP_CT_TC);
         if (((int32_t)(mr - tc)) > 1)
         {
             break;
         }
-        mr += TPT;
+        mr = (n < 5U) ? (mr + TPT) : (tc + TPT);                                /* past the bound: one period after the counter */
         FCW(LINP_CT_BASE, LINP_CT_MR0, mr);
         FCW(LINP_CT_BASE, LINP_CT_IR, LINP_IR_MR(0UL));
     }

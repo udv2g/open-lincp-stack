@@ -41,7 +41,9 @@ CONDITION_IDS = {
     # the XGATE port's SCI register blocks, which its hardware layer defines from the part header in a target build (linp_cpu.c keeps the default)
     "LINP_SCI_BASE_OF",
     # the S12 SCI port's break length (linp_sci_v5.h): unset or 13 is today's text; 14 selects the 14-bit break sequences (DESIGN.md section 12.2)
-    "LINP_BREAK_BITS", "LINP_SCI_BREAK_14"}
+    "LINP_BREAK_BITS", "LINP_SCI_BREAK_14",
+    # a host build's test hook (linp_cpu.c gives it the empty default; a hardware layer defines it on the host only): the activity report noted to the bench
+    "LINP_TEST_NOTE_ACTIVITY"}
 # files new in the shared engine (section 2.1), scanned with the moved ones
 NEW_FILES = ["ports/common/engine/include/linp_inst_dc.h"]
 COMPILER_MACROS = {"__GNUC__"}

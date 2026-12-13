@@ -1,0 +1,18 @@
+M1   PASS     W5 596.0 s: breaks +52895, rx +21158, tx +31737, unanswered 0; Op frames {'rxSeStatus': 10579, 'rxSeInfoList': 10579, 'txEvStatus': 10578, 'txEvPresentCurrents': 10579, 'txEvInfoList': 10579} (sum 52894); others {}; EV content in captures: all OK (version 2, Deny_V, 0 A); Init ratings: NOT RUN (Init not captured)
+M2   PASS     received SeVersionList 3, SeNomVoltages 2, SeMaxCurrents 2 (the J3068 session's Ver and Init), SeStatus +10579, SeInfoList +10579; checksum errors 0
+M3   PASS     our responses 19229.3-19242.3 bit/s against the station's sync 19228.2-19234.4 (largest difference 0.060 %, 7 frames)
+M4   PASS     response space 6.59 / 5.00 / 7.45 bit (median/min/max); inter-byte 2.00 / 1.00 / 2.01 bit; frame 138.0-148.4 bit against 173.6
+M5   PASS     block stack 290-290 of 512 (75 % = 384); the BDM read is compared in the record
+M6   PASS     bit errors +0 (total 0)
+M7   PASS     breaks 88.75 a second (block) against 88.6 headers a second on CP (0.5 s captures, [45, 44, 45]); sync errors +0
+M8   PASS     1997.12 ticks a host second over W5 (+0.164 % from 1993.85)
+M9   PASS     recessive 9.35-9.35 V, dominant at most 1.14 V; state C or PWM in the captures: {'s5-f1': (False, False), 's5-f2': (False, False), 's5-f3': (False, False)}
+VIO  PASS     at first Op: EvStatusVer 1, EvStatusInit 1, EvSelectedVersion 2; J3068 sessions started +0, TnoLIN ends +0, renegotiations +0 over W5; sch 3 in all 120 reads
+T    RECORDED headers unanswered 0 over W5; TnoLIN ends +0
+  timed s5-t1 id 0x04: station 19229.7, ours 19240.8 bit/s (20 of 45 runs, skew -3.35 us (header 13 of 13, skew -1.83 us)); response space 6.59 bit; inter-byte 2.00 2.00 2.01 2.00 2.01 2.01 2.01 2.00
+  timed s5-t2 id 0x04: station 19233.2, ours 19239.1 bit/s (20 of 43 runs, skew -3.37 us (header 13 of 15, skew -1.81 us)); response space 7.45 bit; inter-byte 2.00 2.00 2.00 2.00 2.00 2.00 2.00 2.00
+  timed s5-t2 id 0x0B: station 19230.9, ours 19230.9 bit/s (22 of 23 runs, skew -1.85 us (header 15 of 17, skew -1.82 us)); response space 5.00 bit; inter-byte 2.00 1.00 1.00 1.00 1.00 1.00 2.00 1.00
+  timed s5-t3 id 0x02: station 19228.2, ours 19229.3 bit/s (37 of 37 runs, skew -1.86 us (header 15 of 15, skew -1.85 us)); response space 5.00 bit; inter-byte 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  timed s5-t3 id 0x03: station 19230.9, ours 19237.4 bit/s (23 of 41 runs, skew -3.43 us (header 13 of 13, skew -1.84 us)); response space 7.40 bit; inter-byte 2.00 2.00 2.00 2.01 2.00 2.00 2.00 2.01
+  timed s5-t4 id 0x0B: station 19234.4, ours 19230.8 bit/s (23 of 25 runs, skew -1.83 us (header 15 of 17, skew -1.81 us)); response space 5.00 bit; inter-byte 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  timed s5-t5 id 0x04: station 19230.8, ours 19242.3 bit/s (20 of 43 runs, skew -3.35 us (header 13 of 13, skew -1.84 us)); response space 6.87 bit; inter-byte 2.00 2.00 2.01 2.01 2.01 2.00 2.01 2.01

@@ -313,7 +313,7 @@ static int the_tick_period_is_what_the_registers_say(void)
 static int a_held_off_tick_is_counted_and_the_rate_comes_back(void)
 {
     /* A 1.2 ms pass at the core's own priority holds the tick interrupt off for two periods. The CTIMER cannot raise two interrupts for one match register: the port moves MR0 on by whole periods
-       (at most five) so the next match is not a counter wrap away, and the engine's counter, which compares time stamps, counts the periods that are gone as merged (tick_merged, part of
+       (one and at most five more; past that, one period after the counter) so the next match is not a counter wrap away, and the engine's counter, which compares time stamps, counts the periods that are gone as merged (tick_merged, part of
        tick_lost: the core's timeouts ran slow by that many; DESIGN.md 5.6). (The engine's lateness detector works on the 16-bit counter: a pass of 1.36 ms or more aliases and is not counted.) */
     linp_diag_t d;
     unsigned long t0;
@@ -332,6 +332,74 @@ static int a_held_off_tick_is_counted_and_the_rate_comes_back(void)
     vb_run_for_us(MS(100));
     dt = (unsigned long)(diag(HW1).tick - t0);
     CHECK(dt >= 199UL && dt <= 201UL);                                                   /* 2000 ticks a second again */
+    return 0;
+}
+
+/* The tick routine held off for `periods2` half periods from the instant of a match (PRIMASK, or code above the LIN priority): returns 0 and the ticks counted from just before the routine
+   runs to 0.4 ms and to 0.7 ms after it, and MR0 less the match it was held off from. */
+static int tick_held_off_from_a_match(unsigned periods2, unsigned long *n04, unsigned long *n07, uint32_t *mr_moved)
+{
+    uint32_t m;
+    vb_time_t at;
+    vb_time_t end;
+    unsigned long t0;
+
+    setup();
+    start_normal();
+    vb_run_for_us(MS(20) + 130UL);                                                       /* off the grid of the ticks: the last match is served */
+    m = sim_ctimer_peek(0x18UL);                                                         /* the next match */
+    at = sim_ctimer_time_of_count(m);
+    CHECK(at > vb_now_ns());
+    end = at + ((vb_time_t)periods2 * (vb_time_t)LINP_TICK_US * 1000ULL) / 2ULL;
+    sim_cpu_busy_until(end);
+    vb_run_for_us((unsigned long)((end - vb_now_ns()) / 1000ULL) - 50UL);                /* to 50 us before the routine can run: it has not run since the match */
+    t0 = diag(HW1).tick;
+    vb_run_for_us(450UL);
+    *n04 = (unsigned long)diag(HW1).tick - t0;
+    *mr_moved = (uint32_t)(sim_ctimer_peek(0x18UL) - m);
+    vb_run_for_us(300UL);
+    *n07 = (unsigned long)diag(HW1).tick - t0;
+    printf("  held off %u.%u periods from a match: %lu tick(s) by 0.4 ms after, %lu by 0.7 ms; MR0 moved %lu counts (%lu periods and %lu counts), MR0 - TC = %ld\n", periods2 / 2U,
+           (periods2 % 2U) * 5U, *n04, *n07, (unsigned long)*mr_moved, (unsigned long)(*mr_moved / (uint32_t)LINP_TC_PER_TICK), (unsigned long)(*mr_moved % (uint32_t)LINP_TC_PER_TICK),
+           (long)(int32_t)(sim_ctimer_peek(0x18UL) - sim_ctimer_peek(0x08UL)));
+    return 0;
+}
+
+static int a_tick_held_off_past_the_catch_up_bound_comes_back_one_period_later(void)
+{
+    /* DESIGN.md 5.6: the acknowledgement moves MR0 on by whole periods, one and at most five more; a routine that runs six periods or more after its match still finds the compare behind the
+       counter, and a compare left there would match only a 32-bit counter wrap later (179 s at 24 MHz, 71.6 min at 1 MHz): no tick, no echo watchdog, no core timeouts until then. Past the
+       bound the port sets the compare one period after the counter. Held off 6.5 periods from a match: one tick when the routine runs, the next one a period later, and the rate is back. */
+    unsigned long n04;
+    unsigned long n07;
+    unsigned long t0;
+    unsigned long dt;
+    uint32_t moved;
+
+    CHECK_EQ(tick_held_off_from_a_match(13U, &n04, &n07, &moved), 0);
+    CHECK_EQ(n04, 1UL);                                                                  /* the routine that was held off, and nothing else yet */
+    CHECK_EQ(n07, 2UL);                                                                  /* the next tick a period after it, not a counter wrap */
+    CHECK((int32_t)(sim_ctimer_peek(0x18UL) - sim_ctimer_peek(0x08UL)) > 0);              /* the compare is ahead of the counter */
+    CHECK((uint32_t)(sim_ctimer_peek(0x18UL) - sim_ctimer_peek(0x08UL)) <= (uint32_t)LINP_TC_PER_TICK);
+    t0 = diag(HW1).tick;
+    vb_run_for_us(MS(100));
+    dt = (unsigned long)(diag(HW1).tick - t0);
+    CHECK(dt >= 199UL && dt <= 201UL);                                                   /* 2000 ticks a second again */
+    return 0;
+}
+
+static int a_tick_held_off_within_the_catch_up_bound_keeps_its_place(void)
+{
+    /* The control of the case above: held off 2.5 periods from a match, the compare moves on by whole periods from its own last value (three of them), so the tick keeps its place on the
+       grid and the next one comes at the grid's next point, half a period after the routine ran. A port that always set the compare from the counter would fail this. */
+    unsigned long n04;
+    unsigned long n07;
+    uint32_t moved;
+
+    CHECK_EQ(tick_held_off_from_a_match(5U, &n04, &n07, &moved), 0);
+    CHECK_EQ(n04, 2UL);                                                                  /* the routine that was held off, then the grid's next point 0.25 ms later */
+    CHECK_EQ(n07, 2UL);                                                                  /* and the one after that is 0.75 ms after the routine */
+    CHECK_EQ((unsigned long)moved, 4UL * (unsigned long)LINP_TC_PER_TICK);                /* whole periods from the match it was held off from: three by the routine, one by the next tick */
     return 0;
 }
 
@@ -1572,6 +1640,8 @@ static const scenario_t scenarios[] = {
     { "diag_part", diag_part, 0U },
     { "the_tick_period_is_what_the_registers_say", the_tick_period_is_what_the_registers_say, 0U },
     { "a_held_off_tick_is_counted_and_the_rate_comes_back", a_held_off_tick_is_counted_and_the_rate_comes_back, 0U },
+    { "a_tick_held_off_past_the_catch_up_bound_comes_back_one_period_later", a_tick_held_off_past_the_catch_up_bound_comes_back_one_period_later, 0U },
+    { "a_tick_held_off_within_the_catch_up_bound_keeps_its_place", a_tick_held_off_within_the_catch_up_bound_keeps_its_place, 0U },
     { "the_timer_rate_that_is_not_500_us_is_visible", the_timer_rate_that_is_not_500_us_is_visible, 0U },
     { "callbacks_run_in_the_expected_interrupts", callbacks_run_in_the_expected_interrupts, 0U },
     { "the_engine_is_never_entered_from_a_preemptible_context", the_engine_is_never_entered_from_a_preemptible_context, 0U },

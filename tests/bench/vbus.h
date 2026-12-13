@@ -139,6 +139,9 @@ typedef struct
     vb_time_t idle_byte_last_ns;
 } vb_events_t;
 const vb_events_t *vb_events(unsigned hw);
+/* 1 when hardware instance `hw` is an external node (vbus_ext.h: a port's register models, the lite core's seam driver), 0 when it is the built-in driver model. A port's
+   engine reports bus activity once per tick that saw a byte (its CPU side's LIN_NO_EVENT, which its models note in idle_bytes), not at the end of each byte as the model does. */
+int vb_is_external(unsigned hw);
 
 #endif /* VBUS_H */
 

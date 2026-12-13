@@ -443,45 +443,42 @@ static void listener_byte(unsigned hw, l_u8 v, int idx)
 {
     vport_t *p = &ports[hw];
 
+    /* PH_SYNC and PH_PID: a UART-based driver takes the first byte it receives after the break as the sync field, and the next as the PID, whatever their place in
+       the frame on the wire (RV-LC-40, RV-LC-38). Before, a node whose sync or PID was lost waited for byte 0 or 1 of a frame for ever, ignoring every byte that came:
+       no event for them, and a commander stuck there refused every header after it. */
     switch (p->phase)
     {
         case PH_SYNC:
-            if (idx == 0)
+            if (v == 0x55U)
             {
-                if (v == 0x55U)
+                set_phase(p, PH_PID);
+                emit(hw, LIN_SYNC_OK, 0U);
+                if (baud_adjust_events)
                 {
-                    set_phase(p, PH_PID);
-                    emit(hw, LIN_SYNC_OK, 0U);
-                    if (baud_adjust_events)
-                    {
-                        emit(hw, LIN_BAUDRATE_ADJUSTED, 0U);
-                    }
+                    emit(hw, LIN_BAUDRATE_ADJUSTED, 0U);
                 }
-                else
-                {
-                    set_phase(p, PH_IDLE);
-                    emit(hw, LIN_SYNC_ERROR, 0U);
-                }
+            }
+            else
+            {
+                set_phase(p, PH_IDLE);
+                emit(hw, LIN_SYNC_ERROR, 0U);
             }
             break;
         case PH_PID:
-            if (idx == 1)
+            if (parity_pid((l_u8)(v & 0x3FU)) != v)
             {
-                if (parity_pid((l_u8)(v & 0x3FU)) != v)
+                set_phase(p, PH_IDLE);
+                emit(hw, LIN_PID_ERROR, (l_u8)(v & 0x3FU));
+            }
+            else
+            {
+                p->id = (l_u8)(v & 0x3FU);
+                p->pid = v;
+                set_phase(p, PH_AWAIT);
+                emit(hw, LIN_PID_OK, p->id);
+                if (p->phase == PH_AWAIT)
                 {
-                    set_phase(p, PH_IDLE);
-                    emit(hw, LIN_PID_ERROR, (l_u8)(v & 0x3FU));
-                }
-                else
-                {
-                    p->id = (l_u8)(v & 0x3FU);
-                    p->pid = v;
-                    set_phase(p, PH_AWAIT);
-                    emit(hw, LIN_PID_OK, p->id);
-                    if (p->phase == PH_AWAIT)
-                    {
-                        set_phase(p, PH_IDLE); /* the core made no call: no response expected */
-                    }
+                    set_phase(p, PH_IDLE); /* the core made no call: no response expected */
                 }
             }
             break;
@@ -1425,6 +1422,11 @@ void vb_ext_register(unsigned hw, const vb_ext_ops_t *ops, void *ctx)
         ports[hw].ext = ops;
         ports[hw].ext_ctx = ctx;
     }
+}
+
+int vb_is_external(unsigned hw)
+{
+    return ((hw < MAX_PORTS) && (ports[hw].ext != NULL)) ? 1 : 0;
 }
 
 int vb_ext_bus_of(unsigned hw)

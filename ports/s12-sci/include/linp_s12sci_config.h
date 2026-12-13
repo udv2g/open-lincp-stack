@@ -7,7 +7,8 @@
  * in force before ports/common/engine/include/linp_config.h gives its defaults (those use #ifndef). The firmware sets, with -D or before the wrapper is compiled:
  *
  *   LINP_PART_XET256 | LINP_PART_G96     the part (exactly one; ports/s12-sci/DESIGN.md section 1.3)
- *   LINP_BUS_HZ                          the bus clock (one definition: the firmware's MCU_BUS_FREQ); the divisor is computed from it
+ *   LINP_BUS_HZ                          the bus clock (one definition: the firmware's MCU_BUS_FREQ); the divisor is computed from it. Required on a G96
+ *                                        (#error); an XET256 build that leaves it out gets the engine's 48 MHz
  *   LINP_SCI0_ENABLED .. LINP_SCI2_ENABLED   which SCIs carry a LIN interface (the generator's `hardware` index is the SCI number)
  *   LINP_SCI_IRQ_LEVEL, LINP_TICK_IRQ_LEVEL  CPU interrupt level of the LIN SCIs and of the timeout tick (S12XET256 only; default 1 = the RTI's)
  *
@@ -21,6 +22,13 @@
 #undef LINP_ENGINE_ON_XGATE
 #endif
 #define LINP_ENGINE_ON_XGATE 0
+
+/* The bus clock. A G96 build gives no default: a default that is not the board's clock is a wrong baud rate that no build stops (docs/PORT-CONTRACT.md K4), and the
+   engine's 48 MHz is above the G96's bus limit. The application names the clock it sets up, for example 24000000UL (a 24 MHz bus from the PLL on a 12 MHz crystal).
+   An XET256 build keeps the engine's 48 MHz default (ports/common/engine/include/linp_config.h). */
+#if defined(LINP_PART_G96) && !defined(LINP_BUS_HZ)
+#error "LINP_BUS_HZ: name the G96's bus clock the application sets up (for example 24000000UL); a G96 build gives no default"
+#endif
 
 /* The SCI block version of the part's HAL (linp_hal.h): 5 = S12SCIV5. */
 #ifndef LINP_SCI_VERSION

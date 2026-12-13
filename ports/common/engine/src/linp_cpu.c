@@ -63,6 +63,12 @@ typedef char linp_chk_tcnt[((LINP_TCNT_PER_TICK) == ((LINP_TICK_US) * 24UL)) ? 1
 #define LINP_INIT_REFUSED_BLOCKS() ((shared_even == 0U) || !LINP_XGIE_SET())
 #endif
 
+/* A host build's hook (its HAL header defines it; nothing on a part): the activity report below, noted to the bench as an event for a byte (LP-11.9), apart from the timer service's
+   timeouts, so that a scenario that asks for the node's last event sees it. */
+#ifndef LINP_TEST_NOTE_ACTIVITY
+#define LINP_TEST_NOTE_ACTIVITY(sci) ((void)0)
+#endif
+
 #if LINP_ENGINE_ON_XGATE
 #define LINP_NSCI 3U
 #else
@@ -733,6 +739,7 @@ void LIN_DRV_TimeoutService(uint32_t instance)
     {
         c->act_seen = act;
         st->timeoutCounterFlag = false;
+        LINP_TEST_NOTE_ACTIVITY(instance);
         emit(instance, c, LIN_NO_EVENT, c->cur_id, 0U);                /* no event, no flag: the core restarts its idle count and does nothing else */
     }
     if ((c->armed != 0U) && ((st->currentNodeState == LIN_NODE_STATE_RECV_DATA) || (st->currentNodeState == LIN_NODE_STATE_SEND_DATA)) &&

@@ -62,7 +62,7 @@ ports/common/engine/src/      CPU side (HC12 compiler):  linp_cpu.c  linp_seam.c
    | macro | value | meaning |
    |---|---|---|
    | `LINP_SCI0_ENABLED`, `LINP_SCI1_ENABLED`, `LINP_SCI2_ENABLED` | 1 for each SCI that carries a LIN interface, else 0 | the generator's `hardware` index is the SCI number. An SCI that is not enabled costs nothing: no block, no thread, no vector |
-   | `LINP_BUS_HZ` | the bus clock in Hz (48000000UL by default) | define it from the one place that sets the clock; a second number is a wrong baud rate. `LIN_DRV_Init` computes the divisor (156 at 48 MHz, 78 at 24 MHz) and refuses an instance whose divisor misses 19.2 kbit/s by more than 0.5 % (commander) or 1.5 % (responder) |
+   | `LINP_BUS_HZ` | the bus clock in Hz (48000000UL by default: the part can run a 48 MHz bus) | define it from the one place that sets the clock; a second number is a wrong baud rate, and so is the default on a board whose bus is not 48 MHz (an S12X run at 24 MHz must define it). `LIN_DRV_Init` computes the divisor (156 at 48 MHz, 78 at 24 MHz) and refuses an instance whose divisor misses 19.2 kbit/s by more than 0.5 % (commander) or 1.5 % (responder) |
    | `LINP_TICK_US` | 500 | the PIT0 tick; must equal `TIME_OUT_UNIT_US` |
    | `LINP_FIRST_HEADER_LOST` | 0 (default) or 1 | what a sleeping node does with the header that follows the break that woke it: 0 processes it, 1 loses it (both conformant, ISO 17987-2 5.3.2; the bench runs both) |
    | `LINP_XG_TRACE` | 1 (default) or 0 | the engine's own trace ring; 0 makes the XGATE code about 270 bytes smaller (section 5) |

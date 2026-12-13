@@ -960,6 +960,41 @@ static int lost_sync_byte_returns_to_idle(void)
     return 0;
 }
 
+static int a_lost_sync_of_another_header_costs_the_commander_no_slot(void)
+{
+    /* RV-LC-40, RV-LC-38: after a break, the next byte a node receives is the sync field, whatever its place in the frame. Another node's header at 20 ms, between the
+       commander's slots, loses its sync byte at every node (the PID still arrives): each node takes the PID as the sync field, reports a sync error and is idle again, so
+       the commander's next slot (CmdB, 22 ms) and the one after it go out. The model used to wait for the frame's byte 0 for ever: the commander stayed in its header
+       state, refused every header after it, and its schedule ran on with no slot on the bus (for good at U = 1 ms; at 0.5 ms until the core's frame timeout). */
+    vb_fault_t drop_sync = { 0, 2, -1, 0, 0U, 0xFFU, VB_FAULT_DROP, 0xFFFFFFFFU, 1 };   /* frame 2 (the other node's header): its sync, at every node */
+    static const l_u8 ids[5] = { 1U, 16U, 55U, 2U, 40U };                    /* CmdA (2 ms), RespA (12 ms), the other header (20 ms), CmdB (22 ms), SpareA (32 ms) */
+    unsigned long n;
+
+    setup();
+    l_sch_set(LI0, LI0_Normal, 0U);
+    vb_run_for_us(MS(20));                                                   /* CmdA and RespA are over */
+    CHECK_EQ(vb_frame_count(0U), 2UL);
+    CHECK(vb_add_fault(&drop_sync) >= 0);
+    vb_script_frame(0U, 0UL, 55U, NULL, 0U);                                  /* from 20 ms to 21.8 ms */
+    vb_run_for_us(MS(25));
+    CHECK_EQ(count_of(HW0, LIN_SYNC_ERROR), 1UL);                             /* the PID, taken as the sync field */
+    CHECK_EQ(count_of(HW1, LIN_SYNC_ERROR), 1UL);
+    CHECK(vb_frame_count(0U) >= 5UL);
+    for (n = 0UL; (n < 5UL) && (n < vb_frame_count(0U)); n++)
+    {
+        printf("  frame %lu: id %u at %llu us\n", n, (unsigned)vb_frame(0U, n)->id, (unsigned long long)(vb_frame(0U, n)->break_start_ns / 1000ULL));
+        if (n != 2UL)
+        {
+            CHECK_EQ((unsigned long)vb_frame(0U, n)->id, (unsigned long)ids[n]);
+        }
+    }
+    if (vb_frame_count(0U) >= 5UL)
+    {
+        CHECK(vb_frame(0U, 3UL)->break_start_ns < 23000000ULL);                  /* CmdB in its own slot at 22 ms */
+    }
+    return 0;
+}
+
 /* ---- RV-D2-07..13: the model checks itself, the core's tables, the status word --------------------------------------- */
 static int two_publishers_arbitration(void)
 {
@@ -1735,7 +1770,9 @@ static int responder_idle_sleep_window(void)
      idle_window_cut_response  a frame cut off after its third data byte: id 1 (CmdA, eight data bytes) with three data bytes, the checksum never arrives
    Origin of the standard's measure (ISO 17987-6 PT-CT 64.4 to 64.7: 4 s < t < 10 s from the last transition), the convention of tests/review/d2/idle_cut.c: the END OF THE LAST
    BYTE THE NODE RECEIVED. The dropped PID or checksum is still on the wire in the model, so vb_last_transition_ns() less one byte time (10 bit times) is used; that is up to one bit time
-   (52 us) later than the last edge, so the time measured from it is a lower bound (the upper end of the check is lenient by at most that).
+   (52 us) later than the last edge, so the time measured from it is a lower bound (the upper end of the check is lenient by at most that). The node's last event is the origin itself
+   for the built-in driver model, which reports every byte at its end; a port reports activity once per tick that saw a byte, so its last event comes at a tick after the origin
+   (vb_is_external), and (c) is measured from that event.
    Checks: (a) strictly less than 10 s from that origin, for every frame; (b) strictly more than 4 s from it, for every frame; (c) from the node's last EVENT (the latest event the model
    delivered to it, not counting the timer service's timeouts) never before the configured time and at most one tick (and 0.2 ms) later: the window V-19 relies on; (d) for the cut
    response the response timeout was reported once (LIN_NO_EVENT with the flag), so the scenario covers both mechanisms of the patch, for the cut header none was.
@@ -1808,7 +1845,17 @@ static int idle_window_after(int kind, unsigned long phase)
            (unsigned long long)(t / 1000ULL), (unsigned long long)(((origin + t) > t_event) ? ((origin + t) - t_event) / 1000ULL : 0ULL),
            ((long long)t_event - (long long)origin) / 1000LL);
     CHECK(asleep(LI1));
-    CHECK_EQ(t_event, origin);                                       /* the node's last event is the last byte it received (LP-11.9, RV-B-15), which the origin is the end of */
+    if (!vb_is_external(HW1))
+    {
+        CHECK_EQ(t_event, origin);                                   /* the node's last event is the last byte it received (LP-11.9, RV-B-15), which the origin is the end of */
+    }
+    else
+    {
+        /* a port reports bus activity once per tick that saw a byte (LP-11.9; vb_is_external): its last event is the first tick after the interrupt that served the last byte it
+           received, so never before the origin and at most one tick (and 0.2 ms) after the end of the last byte on the wire (a byte the node was not given included) */
+        CHECK(t_event >= origin);
+        CHECK(t_event <= vb_last_transition_ns(0U) + ((vb_time_t)TIME_OUT_UNIT_US + 200UL) * 1000ULL);
+    }
     CHECK(t < 10000000000ULL);                                       /* (a) PT-CT 64: strict at the upper end */
     CHECK(t > 4000000000ULL);                                        /* (b) and at the lower end, for the cut response too (RV-B-15) */
     CHECK((origin + t) > t_event);
@@ -1962,10 +2009,12 @@ static void responder_trace_phase(const char *name, unsigned long ms, unsigned *
 static int responder_idle_trace(void)
 {
     /* T:responder_idle_trace (patch 0008: "nothing else changes"): the responder's state, status word, event count and the commander's word at every timer tick over a mixed run: normal traffic,
-       a header of another node cut off for the responder (PID lost at its listener), a frame it subscribes to cut off (a data byte lost), the NULL schedule. Shorter than the idle window, so no
+       a header of another node cut off for the responder (its PID and the response after it lost at its listener), a frame it subscribes to cut off (a data byte lost), the NULL schedule. Shorter than the idle window, so no
        node sleeps. tests/test_bench.py (BenchResponderTrace) builds this scenario on a core with patches 0001 to 0007 and on the patched core and compares the traces without the last column (the
        idle count, which differs by design: it is not paused in the waiting states and a response timeout does not reload it, so on the patched core it is never above the other). */
-    vb_fault_t cut_header = { 0, -1, 40, 1, 0U, 0xFFU, VB_FAULT_DROP, 1U << HW1, 1 };   /* id 40 (the spare node's), PID lost at the responder only */
+    vb_fault_t cut_header = { 0, -1, 40, 1, 0U, 0xFFU, VB_FAULT_DROP, 1U << HW1, 1 };   /* id 40 (the spare node's), PID lost at the responder only ... */
+    vb_fault_t cut_header_rest[2] = { { 0, -1, 40, 2, 0U, 0xFFU, VB_FAULT_DROP, 1U << HW1, 1 },      /* ... and its response too: a node takes the first byte it gets */
+                                      { 0, -1, 40, 3, 0U, 0xFFU, VB_FAULT_DROP, 1U << HW1, 1 } };   /* after the sync as the PID, so a header is cut off only if no byte follows */
     vb_fault_t cut_response = { 0, -1, 1, 5, 0U, 0xFFU, VB_FAULT_DROP, 1U << HW1, 1 };  /* id 1 (CmdA), its fourth data byte lost at the responder only */
     unsigned n = 0U;
 
@@ -1973,6 +2022,8 @@ static int responder_idle_trace(void)
     start_normal();
     responder_trace_phase("normal", 120UL, &n);
     CHECK(vb_add_fault(&cut_header) >= 0);
+    CHECK(vb_add_fault(&cut_header_rest[0]) >= 0);
+    CHECK(vb_add_fault(&cut_header_rest[1]) >= 0);
     responder_trace_phase("normal-header-cut", 130UL, &n);
     CHECK(vb_add_fault(&cut_response) >= 0);
     responder_trace_phase("normal-response-cut", 130UL, &n);
@@ -2191,6 +2242,7 @@ static const scenario_t SCENARIOS[] = {
     { "flag_survives_a_later_error", flag_survives_a_later_error, 0U },
     { "commander_signal_write_in_progress", commander_signal_write_in_progress, 0U },
     { "lost_sync_byte_returns_to_idle", lost_sync_byte_returns_to_idle, 0U },
+    { "a_lost_sync_of_another_header_costs_the_commander_no_slot", a_lost_sync_of_another_header_costs_the_commander_no_slot, 0U },
     { "two_publishers_arbitration", two_publishers_arbitration, 0U },
     { "fault_for_one_listener_only", fault_for_one_listener_only, 0U },
     { "fault_slots", fault_slots, 0U },

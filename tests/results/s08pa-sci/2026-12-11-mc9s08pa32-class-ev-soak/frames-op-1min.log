@@ -1,0 +1,55 @@
+levels: dominant 1.14 V, recessive 9.35 V, dominant between -2.00 and 3.25 V (+-0.50 V hysteresis); bit time 50.16 us (19934 baud guess); 1987 edges in 504.0 ms
+ 1   -247.807 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19232 baud 
+ 2   -236.939 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19222 baud 
+ 3   -225.083 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19227 baud 
+ 4   -214.214 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19228 baud 
+ 5   -203.398 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19231 baud 
+ 6   -191.490 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19231 baud 
+ 7   -180.570 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19232 baud 
+ 8   -168.766 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19236 baud 
+ 9   -157.898 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19234 baud 
+10   -147.082 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19231 baud 
+11   -135.122 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19237 baud 
+12   -124.306 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19234 baud 
+13   -112.398 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19229 baud 
+14   -101.530 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19226 baud 
+15    -90.766 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19232 baud 
+16    -78.806 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19233 baud 
+17    -67.781 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19231 baud 
+18    -56.081 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19233 baud 
+19    -45.213 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19230 baud 
+20    -34.397 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19228 baud 
+21    -22.489 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19226 baud 
+22    -11.569 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19236 baud 
+23      0.235 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19227 baud 
+24     11.103 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19226 baud 
+25     21.919 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19235 baud 
+26     33.879 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19231 baud 
+27     44.695 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19232 baud 
+28     56.603 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19227 baud 
+29     67.472 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19233 baud 
+30     78.288 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19228 baud 
+31     90.196 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19231 baud 
+32    101.064 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19235 baud 
+33    112.920 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19232 baud 
+34    123.788 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19233 baud 
+35    134.604 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19229 baud 
+36    146.512 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19232 baud 
+37    157.432 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19230 baud 
+38    169.236 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19234 baud 
+39    180.104 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19230 baud 
+40    190.921 ms  ID 03 PID 03  02 8A 00 00 00 00 FF FF  chk 70 enhanced    OK        19230 baud 
+41    202.881 ms  ID 04 PID C4  02 00 00 00 00 FF FF FF  chk 39 enhanced    OK        19234 baud 
+42    213.853 ms  ID 0B PID 8B  02 00 FF FF FF FF FF FF  chk 72 enhanced    OK        19230 baud 
+43    225.605 ms  ID 0C PID 4C  02 00 FF FF FF FF FF FF  chk B1 enhanced    OK        19228 baud 
+44    236.473 ms  ID 02 PID 42  02 AB 3F 3F 3F 3F FF FF  chk 13 enhanced    OK        19230 baud 
+45    247.237 ms  ID 03 PID 03  02 8A 00 00              chk -              CUT       19227 baud record ends inside the response; checksum not seen
+
+ID   frames  period ms (mean min max)  with data  distinct  status counts   first data
+02       9     56.34   56.32   56.37       9          1     OK=9   02 AB 3F 3F 3F 3F FF FF 
+03       9     56.33   56.32   56.37       9          2     CUT=1 OK=8   02 8A 00 00 00 00 FF FF 
+04       9     56.34   56.32   56.37       9          1     OK=9   02 00 00 00 00 FF FF FF 
+0B       9     56.35   56.21   56.52       9          1     OK=9   02 00 FF FF FF FF FF FF 
+0C       9     56.34   56.32   56.37       9          1     OK=9   02 00 FF FF FF FF FF FF 
+
+45 frames: CUT 1, OK 44

@@ -173,6 +173,7 @@ class LiteCommanderOnThePort(unittest.TestCase):
     latencies = LATENCIES
     break_bits = 13                   # the build's LINP_BREAK_BITS (13: the default, not named); the bus delivers breaks of this length (VB_BREAK_BITS)
     cr1_after_init = 0                # SCICR1 bits the application sets after each accepted init (the hybrid's HYB_CR1_AFTER_INIT); check_run checks they stay
+    counters = None                   # the build's LINP_COUNTERS when not the port's default (1)
 
     def exe(self, d, hw, scis):
         cc = compilers()[0]
@@ -181,6 +182,8 @@ class LiteCommanderOnThePort(unittest.TestCase):
             self.skipTest("no sanitizers")
         toml = fixture(d, self.base, hw)
         port_extra = ["-DLINP_BREAK_BITS=%d" % self.break_bits] if self.break_bits != 13 else []
+        if self.counters is not None:
+            port_extra.append("-DLINP_COUNTERS=%d" % self.counters)
         return lite_support.build_bench(cc, d, toml, self.source, extra, adapt=self.adapt, driver=driver(scis, self.bench_tick, port_extra))
 
     def env(self, **kw):
@@ -337,6 +340,15 @@ class LiteTwoCommandersOnThePortBreak14(LiteTwoCommandersOnThePort):
 
 
 class LiteTwoCommandersOnThePortBreak14TimTick(LiteTwoCommandersOnThePortBreak14):
+    bench_tick = False
+    layouts = LiteTwoCommandersOnThePort.layouts[:1]
+    latencies = LATENCIES[:1]
+
+
+class LiteTwoCommandersOnThePortBreak14Counters2(LiteTwoCommandersOnThePortBreak14):
+    """the G96 soak image's configuration: SCI0 and SCI2, 14-bit breaks, SCICR1.LOOPS set after init, and the engine's full counter block (LINP_COUNTERS 2:
+    the bit-error count, events dropped, bytes with no frame and the longest handler run, timed with the free-running TCNT), on the port's own TIM tick"""
+    counters = 2
     bench_tick = False
     layouts = LiteTwoCommandersOnThePort.layouts[:1]
     latencies = LATENCIES[:1]

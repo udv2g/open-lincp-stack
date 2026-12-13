@@ -9,8 +9,8 @@ How to build this port into an application for an MC9S08PA16 (or a PA32 or PA60,
 
 **Status.** The one status statement is the port's [`README.md`](README.md); section 6 says what each kind of evidence shows and what none has
 shown yet. Tags: **[MEASURED-HOST]** (also **[HOST]**) shown by the host model (it is not the part), **[MEASURED-BUILD]** (also **[BUILD]**) measured in
-a build with the HCS08 toolchain, **[MEASURED-PART]** measured on a part running a bench image that contains the port (section 6: one run, record
-`tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/`), **[RM]** the MC9S08PA16 Reference Manual, Rev. 3, **[INFERRED]** a reading to confirm on a part.
+a build with the HCS08 toolchain, **[MEASURED-PART]** measured on a part running a bench image that contains the port (section 6: three runs, records
+`tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/`, `tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/` and `tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/`), **[RM]** the MC9S08PA16 Reference Manual, Rev. 3, **[INFERRED]** a reading to confirm on a part.
 
 ## 1. What you get
 
@@ -91,7 +91,7 @@ The SCI's routine (the engine, the lite core's events and its decision), MTIM0's
 critical sections (`lite_cs_enter`: the CCR saved and `SEI`; `lite_cs_leave`: `CLI` only if the saved I bit was clear) run at the HCS08's one level. Neither
 routine clears the I bit, and an application routine must not either while the LIN interface is up. The receive routine must start within about one character
 time (521 µs) of `RDRF` or a byte is lost, which the port reports (`LITE_EV_RX_OVERRUN`); the application's longest routine plus the port's longest pass must stay
-below that (`DESIGN.md` section 5). The port's longest pass is measured on a part, not here. The tick routine's pass (MTIM0's routine: the acknowledge, the edge poll and the core's timeout service) delays a byte the same way and is not measured either.
+below that (`DESIGN.md` section 5). The port's longest pass is measured on a part, not here. The tick routine's pass (MTIM0's routine: the acknowledge, the edge poll and the core's timeout service) delays a byte the same way; the bench images timed it on the part at 107.2 µs at most (2026-12-11) and 82.0 µs at most (2026-12-12) (section 6).
 
 MTIM0 is the port's: the port sets it up at the interface's init and its routine drives the lite core's timeout service, for the whole core. An application tick
 belongs on another timer.
@@ -109,7 +109,7 @@ image's vectors, read back from it, name the routines of the manifest's `[[isr]]
 is 22 bytes; `DESIGN.md` section 8 has the whole budget. In the link map the 19 register objects of SCI0, SCI1, MTIM0, `SCG_C1` and `SCG_C3` sit at
 the addresses of the port's own table. With `LINP_S08PA_SCI` 2 every port unit stops with the `#error` of section 3.
 
-[MEASURED-PART] One bench run of a bench image that contains this port (the port's sources, the lite core and a one-responder configuration on SCI1,
+[MEASURED-PART] Three runs on a part. The first is one bench run of a bench image that contains this port (the port's sources, the lite core and a one-responder configuration on SCI1,
 with the common counter set and a serial console, built for `LINP_BUS_HZ` 16588800UL, divisor 54) on a LIN-CP evaluation board whose part reads the
 PA32/PA60 class's device id and whose stored trim sets the internal reference to 32.4 kHz (the image copies it, section 3: 512 x 32.4 kHz = 16 588 800 Hz
 = 864 x 19 200 at `BDIV` 1, so 16 588 800 / (16 x 54) = 19 200.0 bit/s before the clock's own error), answering the board's own commander in place, at room temperature: five power-ups, the commander's schedule only. In it the
@@ -118,31 +118,41 @@ against the commander's 19 229.9 (LP-2.1 allows 1.5 %); the response space had a
 bytes a median of 2.00 bit times (1.97 to 3.03), and the whole frame 147.75 bit times (146.98 to 149.00) against the 173.6 allowed; the echo compare
 counted 0 read-back errors, and the checksum, framing, overrun, sync and short-response counters stayed 0; the console reported 182 to 196 bytes of stack
 used; the line read about 1.1 V dominant and 9.3 V recessive. That run's record is [`tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/`](../../tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/RECORD.md).
-The port's status in `README.md` says "run on a part once" and rests on it, and on nothing more.
+
+[MEASURED-PART] The second and third runs, on 2026-12-11 and 2026-12-12, put a bench image of this port (one responder on SCI1, with a counter block
+and a serial console) on a LIN-CP board with a PA32-class part, as a J3068 EV under an EVSE controller with its own firmware, a commander that is not ours,
+at room temperature. In the first of them the board negotiated version 2, completed Init and held Op for an hour, answering every header with every
+error counter of the port at 0, then ran three sleep-and-wake cycles, on a part started from the debugger; its record's verdict is FAIL on one line as written,
+torn counter reads by the bench's own reader, and its interrupt-time line is not judged ([`tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/`](../../tests/results/s08pa-sci/2026-12-11-mc9s08pa32-class-ev-soak/RECORD.md)).
+The second repeats it with four changes, among them a start by a power cycle and the idle-sleep line: the 10-minute scenario set, the three
+sleep-and-wake cycles and the idle sleep pass, and the wake-up pulse on the wire was not captured in that boot. Its record's verdict is FAIL on one line
+as written: the SCI1 receive routine's longest run from the first Op was 294.5 µs against a line of half a byte time (250 µs), and its cause is open
+([`tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/`](../../tests/results/s08pa-sci/2026-12-12-mc9s08pa32-class-ev-soak-power-on/RECORD.md)).
+The port's status in `README.md` says "run on a part three times" and rests on these three records, and on nothing more.
 
 Each point the host cannot show, and each reading of `DESIGN.md` section 10, against the bench rung that settles it. Rung 2 is the port's image on the part,
-answering a commander that is not ours in place (the run above is its one scenario so far); rung 3 is both nodes ours on one bus, with a soak of 1 to 10 hours.
+answering a commander that is not ours in place (the three runs above are its scenarios so far); rung 3 is both nodes ours on one bus, with a soak of 1 to 10 hours.
 **NOT RUN** means no run has shown it yet.
 
 | point | what settles it | state |
 |---|---|---|
-| instruction time: the response space and the spaces between response bytes on the part | rung 2, the response timing of a published frame | [MEASURED-PART] median 7.27 and 2.00 bit times, the frame 147.75 bit times (the run above); the commander's schedule only |
-| instruction time: the port's longest pass (section 5's budget against one character time) | rung 2 with a timing pin, or a cycle count of the image | **NOT RUN** |
-| instruction time: the tick routine's pass (MTIM0's routine with `lite_timeout_tick()`, against the same character time) | rung 2 with a timing pin, or a cycle count of the image | **NOT RUN** |
-| stack depth | rung 2, the stack read back from the part | [MEASURED-PART] 182 to 196 bytes in the bench image, with its console (the run above); the reservation of section 4 is not yet re-derived from it |
-| the image running on a part | rung 2 | [MEASURED-PART] the bench image of the run above; the image of this tree, and a field build without counters or console, have not run |
+| instruction time: the response space and the spaces between response bytes on the part | rung 2, the response timing of a published frame | [MEASURED-PART] median 7.27 and 2.00 bit times, the frame 147.75 bit times (the first run above); the commander's schedule only |
+| instruction time: the port's longest pass (section 5's budget against one character time) | rung 2 with a timing pin, or a cycle count of the image | **NOT RUN** against section 5's budget; [MEASURED-PART] the bench images timed the SCI1 receive routine on the part: 294.5 µs at most, FAIL as written against the 2026-12-12 record's line of half a byte time (250 µs), its cause open |
+| instruction time: the tick routine's pass (MTIM0's routine with `lite_timeout_tick()`, against the same character time) | rung 2 with a timing pin, or a cycle count of the image | **NOT RUN** against section 5's budget; [MEASURED-PART] the bench images timed the tick routine on the part: 107.2 µs at most (2026-12-11), 82.0 µs at most (2026-12-12) |
+| stack depth | rung 2, the stack read back from the part | [MEASURED-PART] 182 to 196 bytes in the bench image, with its console (the first run above); at most 290 bytes in the 2026-12-11 and 2026-12-12 bench images; the reservation of section 4 is not yet re-derived from it |
+| the image running on a part | rung 2 | [MEASURED-PART] the bench images of the three runs above; the image of this tree, and a field build without counters or console, have not run |
 | a build on SCI0 | a target build with `LINP_S08PA_SCI` 0, then rung 2 on SCI0 | **NOT RUN** (the host cases run on SCI0) |
-| analog behaviour of the line: levels | rung 2, the line's levels | [MEASURED-PART] about 1.1 V dominant, 9.3 V recessive (the run above) |
+| analog behaviour of the line: levels | rung 2, the line's levels | [MEASURED-PART] about 1.1 V dominant, 9.3 V recessive (the first run above); 1.14 V and 9.35 V under the EVSE controller (2026-12-11 and 2026-12-12) |
 | analog behaviour of the line: edge times, the transceiver's dominant timeout | rung 2 with the scope's edge measurement | **NOT RUN** |
 | the bit rate over the board's temperature range | rung 2 or 3 in a chamber | **NOT RUN** (room temperature only; `DESIGN.md` section 3.1) |
-| the wake-up pulse, sleep and wake, a break that meets the pulse (LP-8.5, LP-8.9) | rung 3, both nodes ours | **NOT RUN** |
+| the wake-up pulse, sleep and wake, a break that meets the pulse (LP-8.5, LP-8.9) | rung 3, both nodes ours | **NOT RUN** at rung 3; [MEASURED-PART] at rung 2, under the EVSE controller, three sleep-and-wake cycles in each of the 2026-12-11 run (its part started from the debugger; one wake-up pulse captured, 412.4 µs) and the 2026-12-12 run (its part started by a power cycle; the pulse on the wire not captured) |
 | the tick (500 µs) and the core's timeouts on the part | rung 3, a header with no response and a response cut short | **NOT RUN** |
-| an hour of traffic with every error counter at 0 | rung 3, the soak | **NOT RUN** |
+| an hour of traffic with every error counter at 0 | rung 3, the soak | **NOT RUN** at rung 3; [MEASURED-PART] at rung 2, an hour in Op under the EVSE controller with every error counter of the port at 0, in the 2026-12-11 run and the 2026-12-12 run (both records FAIL as written on another line) |
 | A1: `LBKDE` set during a low already on the line | rung 2's self-loop on an isolated rig (a cut frame, the pulse meeting a break at d = 0) | **NOT RUN** |
 | A2: no `0x00` with `FE` for the rest of a break once `LBKDE` is cleared | rung 2's self-loop (a break with the detector cleared at d = 0, 4 and 8.5 bit times) | **NOT RUN** |
 | A3: `LBKDIF` at 10 bit times with `LBKDE` 0 | rung 2's self-loop (a `0x00` data byte in the frame window) | **NOT RUN** (the port does not depend on it: section 3.7 of the design) |
 | A4: a character lost while `FE` is still set | rung 2's self-loop (a cut frame) | **NOT RUN** (a count only) |
-| A5: a data write without the `SCIx_S1` read first is not sent | not tested on purpose: the port always reads `SCIx_S1` first; every response of the run above was sent | **NOT RUN** |
+| A5: a data write without the `SCIx_S1` read first is not sent | not tested on purpose: the port always reads `SCIx_S1` first; every response of the first run above was sent | **NOT RUN** |
 | A6: the order of a preamble, a break and a byte queued together | not tested: the port never queues two | **NOT RUN** |
 | A7: the edge search after a stop bit read 0 with `LBKDE` 1 | rung 2's self-loop (a break that starts in the pulse's stop bit, d = 9) | **NOT RUN** |
 

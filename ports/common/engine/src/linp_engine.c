@@ -3,7 +3,7 @@
  * Copyright (c) 2026, Systems and Standards Group, Institute of Energy Conversion, University of Delaware
  *
  * linp_engine.c - the LIN byte engine of the S12X port. It runs as XGATE threads (one per SCI, one for the CPU's commands, one for the PIT
- * tick), written from DESIGN.md and from the MC9S12XE reference manual (chapter 20 SCI, 17 PIT, 10 XGATE); no vendor driver was read.
+ * tick), written from DESIGN.md and from the MC9S12XE reference manual (chapter 20 SCI, 17 PIT, 10 XGATE).
  *
  * RESTRICTED C (the XGATE subset, DESIGN.md section 2): unsigned char/short only, no division or multiplication except by powers of two
  * and by the constants of array indexing, no function pointers, no recursion, no switch on sparse values, no struct by value, no library
