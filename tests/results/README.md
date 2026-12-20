@@ -13,6 +13,8 @@ The records, by port:
 | folder | what it records |
 |---|---|
 | `s12x-xgate/2026-10-20-xet256/` | the hour-long soak and the sleep and wake cycles of the XGATE port on an XET256; it also holds `decode_capture.py`, a small decoder of a passive LIN capture written from LIN 2.2A, which a record of another port may reuse |
+| `s12x-xgate/2026-12-20-xet256-commander-soak/` | the port's present files on an XET256 as the J3068 SE, the LIN commander, against a J3068 reference node's EV: Op at version 2 within 2 s and a 63-minute soak with every error counter of the port at 0; no sleep and wake |
+| `s12x-xgate/2026-12-20-xet256-responder-soak/` | the port's present files on an XET256 as the J3068 EV, a LIN responder, under a J3068 reference node's SE: Op at version 2 and a 63-minute soak with every error counter of the port at 0; no sleep and wake |
 | `lpc55-flexcomm/2026-11-10-lpc5536-arm-none-eabi-gcc-14.2/` | the build of the LPC5536 port for the target |
 | `lpc55-flexcomm/2026-11-10-lpc5536-commander/` | the first run of the LPC5536 port on a part, as a commander against an S12X responder |
 | `lpc55-flexcomm/2026-11-10-lpc5536-responder/` | the LPC5536 port on a part as a responder under an S12X master |
@@ -30,6 +32,8 @@ The records, by port:
 | `s12-sci/2026-12-04-mc9s12g96-cw52-lite/` | the lite build for the MC9S12G96 again, after the break-length option |
 | `s12-sci/2026-12-04-mc9s12g96-cw52-lite-2/` | the second lite build of that day, after a change of the shared lite adapter |
 | `s12-sci/2026-12-11-mc9s12g96-commander-soak/` | a bench image of the lite build on an MC9S12G96 as the LIN commander on a J3068 pilot wire: a 62-minute soak with four (three captured) sleep-and-wake cycles; verdict FAIL on one line as written (the break delimiter at the mid level of a slow wire) |
+| `s12-sci/2026-12-20-mc9s12xet256-commander-soak/` | a bench image of the open-core build on an MC9S12XET256 with the engine in CPU interrupts, as the J3068 SE, the LIN commander, against a J3068 reference node's EV: Op at version 2 within 2 s and a 63-minute soak with every error counter of the port at 0; no sleep and wake; verdict FAIL on one line as written (the per-id line names the ids of an earlier round of the bench application) |
+| `s12-sci/2026-12-20-mc9s12xet256-responder-soak/` | the same build as the J3068 EV, a LIN responder, under a J3068 reference node's SE: Op at version 2 and a 63-minute soak with every error counter of the port at 0; no sleep and wake |
 
 ## Where and how it is named
 

@@ -7,9 +7,12 @@ How to build this port into an application for an MC9S12XE part (XET256 as the e
 part are in [`../../docs/platforms/s12-s12x.md`](../../docs/platforms/s12-s12x.md); the general route for any MCU is [`../../docs/PORTING.md`](../../docs/PORTING.md).
 
 **What has been shown.** On the host, the port's real engine runs every bench scenario against register-level models of the SCI, the PIT and the XGATE
-(`tests/ports/s12x-xgate/`). The port and the open core build and link with the HC12 and XGATE compilers of the CodeWarrior for S12(X) 5.2 tool chain, with no message from
-a port file. On an XET256 with a LIN transceiver, against a reference LIN node, it ran an hour with every error counter at 0 (section 6); sleep and wake worked in both
-directions (the record, with the bus captures: [`../../tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md`](../../tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md); an early build of the port). What is not shown is listed in section 7. Status words as in [`../../docs/HARDWARE-MATRIX.md`](../../docs/HARDWARE-MATRIX.md): **tested** means run on a part, **builds**
+(`tests/ports/s12x-xgate/`). The port and the open core build and link with the HC12 and XGATE compilers of the CodeWarrior for S12(X) 5.2 tool chain. The bench build of 2026-12-20, whose
+images ran on a part (section 6), compiled and linked with 0 errors; three of its warnings come from a port file: C4443, "Undefined Macro 'LINP_RAISED' is taken as 0", at lines 69,
+78 and 81 of `linp_engine.c`, where an `#if` tests `defined(LINP_RAISED) && LINP_RAISED` and this port does not define `LINP_RAISED` (C4443: a macro an `#if`
+names is not defined and is read as 0). On an XET256 with a LIN transceiver, against a reference LIN node, it ran an hour with every error counter at 0 (section 6); sleep and wake worked in both
+directions (the record, with the bus captures: [`../../tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md`](../../tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md); an early build of the port). The port's present files ran on an XET256 as a J3068 SE commander and as a J3068 EV responder against a J3068 reference node, each an hour in Op at version 2 with every error counter at 0
+(section 6; [commander](../../tests/results/s12x-xgate/2026-12-20-xet256-commander-soak/RECORD.md), [responder](../../tests/results/s12x-xgate/2026-12-20-xet256-responder-soak/RECORD.md)); they have not run sleep and wake on a part. What is not shown is listed in section 7. Status words as in [`../../docs/HARDWARE-MATRIX.md`](../../docs/HARDWARE-MATRIX.md): **tested** means run on a part, **builds**
 means compiled and linked, **host-simulated** means run against the models only.
 
 Tags: **[RM]** the reference manual, **[HOST]** shown by the host models, **[PART]** measured on a part, **[BUILD]** from a compile or link, **[ASSUMED]** an expectation to confirm.
@@ -77,6 +80,9 @@ ports/common/engine/src/      CPU side (HC12 compiler):  linp_cpu.c  linp_seam.c
 7. **Start-up order.** Your XGATE set-up (vector table base, both initial stacks, `XGMCTL`) runs **before** `l_sys_init()` and `l_ifc_init()`. `LIN_DRV_Init` returns an error (the interface
    stays unusable but safe, profile LP-11.10) when `XGMCTL.XGE` is clear, when `XGMCTL.XGIE` is clear (the XGATE's interrupts to the CPU: without them the engine runs and counts and the CPU never hears
    an event or a tick; bit 0 of `XGMCTL`, [RM] XGATE chapter) and when a shared block is at an odd address. **Set both enables**; `XGMCTL = 0xFBC1` (XGE, XGFRZ, XGIE) does.
+   `XGVBR`, `XGISP74` and `XGISP31` are **one register address**, and `XGISPSEL` picks which of them an access reaches ([RM] XGATE chapter; the part's header defines the three names
+   as the same object). Write each one after its `XGISPSEL` value, with `XGE` clear, and leave `XGISPSEL` at 0 (`XGVBR`). Three plain assignments put all three values into one
+   register: the vector base is then wrong, both stacks stay unset, and the first XGATE request (the port's first command) starts the XGATE at a wrong address.
    Whether `XGFRZ` (freeze in debug) is wanted is yours: PIT0 keeps running when the XGATE is halted, and the port counts the PIT time-outs that merged because of it (`tick_merged`).
    The port routes its channels itself, in the first `LIN_DRV_Init` that succeeds, which also clears its blocks and starts PIT0; an Init that fails touches none of them (section 10).
 
@@ -172,7 +178,14 @@ Print them through whatever console you have.
 * 331 748 valid frames in 3628 s, **every id answered as often as it was asked** (31 595 or 31 596 of each of nine ids, 15 797 or 15 798 of the three that come on every second pass): not one response missing in an hour; every error counter 0 in all 120 samples taken every 30 s; `tick_replayed` 3, `lag_max` 2 ticks.
 * Break 674 to 675 us (13 bit times), bit time 52.00 us (19231 bit/s, +0.16 %); a response started 149 to 206 us after the end of the PID.
 * Sleep: the node reached SLEEP_MODE within 1 s of the go-to-sleep frame, then 11 s of silence; a wake-up from the node itself is one byte `0x80` before the commander's next header and the engine's `wake` counter stays 0 (a node's own pulse is absorbed by design); a wake-up by the commander's break gave `wake` 1 and IDLE, with the header after it processed.
-* Not done on a part: a 10 hour soak, idle sleep by bus silence, `LINP_FIRST_HEADER_LOST` 1.
+
+**Measured on a part, the present files** (an XET256 node with a LIN transceiver on a J3068 pilot wire against a J3068 reference node, 2026-12-20; the records, with the node's block reads and their decode, are [`../../tests/results/s12x-xgate/2026-12-20-xet256-commander-soak/RECORD.md`](../../tests/results/s12x-xgate/2026-12-20-xet256-commander-soak/RECORD.md) and [`../../tests/results/s12x-xgate/2026-12-20-xet256-responder-soak/RECORD.md`](../../tests/results/s12x-xgate/2026-12-20-xet256-responder-soak/RECORD.md)):
+
+* As a J3068 SE, the commander: Op at version 2 2.0 s after its schedule started, held for a 63-minute soak at 88.76 slots a second; as a J3068 EV, a responder: the SE had reached Op at version 2 with it 6 s after its start, held for a 63-minute soak. In both, the engine's `fe, ovr, nf, csum, rdbk, berr, hdr, shrt, orphan, evdrop, stale` and the CPU side's `cmd_drop, tick_lost, tick_merged` were 0 in every one of 379 reads, and the five ids of the Op table each moved within one of each other.
+* `thr_max`, the longest XGATE thread run, 234 ticks (9.8 us) in both roles.
+* The commander's break 675.0 to 675.6 us on the wire (12.96 to 12.97 nominal bit times; section 10).
+* The XGATE set-up of item 7 of section 2: the first image of the bench application wrote `XGVBR`, `XGISP74` and `XGISP31` without `XGISPSEL` and hung at the XGATE's first request; with the set-up fixed, and the port's files unchanged, both runs above passed.
+* Not done on a part: a 10 hour soak, idle sleep by bus silence, `LINP_FIRST_HEADER_LOST` 1, and sleep and wake of the present files (the sleep and wake above is the early build's).
 
 ## 7. What the host models cannot show
 

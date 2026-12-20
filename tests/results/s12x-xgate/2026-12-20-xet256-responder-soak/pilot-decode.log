@@ -1,0 +1,73 @@
+{
+ "samples": 1000000,
+ "dt_us": 0.19999999999999998,
+ "window_ms": 199.99999999999997,
+ "recessive_V": {
+  "median": 9.2,
+  "p1": 7.2,
+  "p99": 9.6,
+  "stdev": 0.362
+ },
+ "dominant_V": {
+  "median": 1.2,
+  "p99": 4.6
+ },
+ "threshold_V": 5.2,
+ "low_pulses": 471,
+ "breaks": 17,
+ "break_us": [
+  677.0,
+  677.4
+ ],
+ "break_bits": [
+  13.0,
+  13.01
+ ],
+ "low_pulses_not_whole_bits": [],
+ "n_not_whole_bits": 0,
+ "pulses_shorter_than_half_bit_us": [
+  0.2,
+  0.2,
+  0.4,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2
+ ],
+ "n_short": 154
+}
+{
+ "hysteresis_V": [
+  4.32,
+  6.08
+ ],
+ "low_pulses": 394,
+ "n_short": 0,
+ "short": [],
+ "n_not_whole_bits": 0,
+ "not_whole": [],
+ "gaps_over_1ms": 18,
+ "gap_ms_range": [
+  2.02,
+  4.99
+ ],
+ "gap_pp_V_max": 2.0,
+ "gap_stdev_V_max": 0.16,
+ "gap_mean_V": [
+  9.28,
+  9.29
+ ]
+}

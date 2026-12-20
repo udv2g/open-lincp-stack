@@ -67,7 +67,11 @@ halting. A scope or a LIN bus monitor on each line does the rest. A BDM halt of 
 ## 4. What the host cannot show
 
 Each row names the scenario that shows it (a bring-up check of section 3, or a host scenario) or NOT RUN. Rows 1, 2, 3, 7 and 10 were observed on a part in
-a bench image of this build; no record of that run is published (the tag `[PART, no published record]` at the top). The rest has not run on a part.
+a bench image of this build; no record of that run is published (the tag `[PART, no published record]` at the top). A later run of a bench image of this build
+has a published record: [`tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/`](../../../tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/RECORD.md), a 62-minute
+soak as the LIN commander on a J3068 pilot wire with the second interface in the SCI's loop mode and four (three captured) sleep-and-wake cycles; its verdict is FAIL
+on one line as written. It gives figures for rows 1, 2, 3 (the 14-bit break, the delimiter and the bit rate), 7 and 10 (the stack over the soak). The rest has not
+run on a part.
 
 | # | Not shown by the host | Shown by | State |
 |---|---|---|---|
@@ -80,7 +84,7 @@ a bench image of this build; no record of that run is published (the tag `[PART,
 | 7 | Two buses scheduling at once on a part | check 7 | both interfaces scheduling at once, one on a LIN line and one in the SCI's loop mode [PART, no published record]; two real lines NOT RUN |
 | 8 | The sampling of a wake-up pulse on a real line | check 9; host `wake_pulse_thresholds` [MEASURED-HOST] | NOT RUN on a part |
 | 9 | A read-back error against a real transceiver (a bit error on the line) | check 10 (`rdbk`); host read-back scenarios [MEASURED-HOST] | NOT RUN on a part |
-| 10 | The stack depth (one level: nothing nests) | a stack paint | a stack paint in a run of the bench image [PART, no published record]; a soak NOT RUN |
+| 10 | The stack depth (one level: nothing nests) | a stack paint | a stack paint in a run of the bench image [PART, no published record]; over a 62-minute soak, 160 of 512 bytes at most (the 2026-12-11 record above) |
 | 11 | A build in the banked memory model | none planned | NOT RUN |
 | 12 | The tick-merge detector's 1.36 ms limit | none planned | NOT RUN |
 | 13 | The application's own LDF (frame buffers, schedules) | check 6 with that LDF | NOT RUN (the application's) |

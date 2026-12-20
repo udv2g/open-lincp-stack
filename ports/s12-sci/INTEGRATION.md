@@ -8,7 +8,10 @@ How to build this port into an application for an S12(X) part that runs the byte
 [`../../docs/platforms/s12-s12x.md`](../../docs/platforms/s12-s12x.md); the general route for any MCU is [`../../docs/PORTING.md`](../../docs/PORTING.md). The engine, the CPU side and the seam are the
 shared sources of [`../common/`](../common/) that the XGATE port compiles too ([`../s12x-xgate/INTEGRATION.md`](../s12x-xgate/INTEGRATION.md)); read that guide's sections 2, 4 and 6 first.
 
-**Status.** Built and host-simulated; **not run on a part**. The host tests (`tests/ports/s12-sci/`) run every scenario of the bench against register-level models of the S12SCIV5, the interrupt
+**Status.** Built and host-simulated, and run on a part as bench images: on an MC9S12XET256, as a J3068 SE commander and as a J3068 EV responder against a J3068 reference node,
+each an hour in Op at version 2 with every error counter of the port at 0 and no sleep and wake ([commander](../../tests/results/s12-sci/2026-12-20-mc9s12xet256-commander-soak/RECORD.md),
+[responder](../../tests/results/s12-sci/2026-12-20-mc9s12xet256-responder-soak/RECORD.md); the commander record's verdict is FAIL on one line as written); not yet **tested** in the sense
+of [`../../docs/HARDWARE-MATRIX.md`](../../docs/HARDWARE-MATRIX.md). The lite build's run on an MC9S12G96 is in [`lite/INTEGRATION.md`](lite/INTEGRATION.md). The host tests (`tests/ports/s12-sci/`) run every scenario of the bench against register-level models of the S12SCIV5, the interrupt
 module, the PIT and the TIM of **both parts**. The port, the shared sources and the generated configuration build and link for both parts with the HC12 compiler of the CodeWarrior for S12(X) 5.2 tool
 chain with no message from any of their files (section 8). Status words as in [`../../docs/HARDWARE-MATRIX.md`](../../docs/HARDWARE-MATRIX.md).
 
