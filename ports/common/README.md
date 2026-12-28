@@ -6,7 +6,7 @@
 The byte engine, its two adapters and the shared blocks that every port compiles, with the switches a new port selects its form by. The contract a port is written
 against is [`../../docs/PORT-CONTRACT.md`](../../docs/PORT-CONTRACT.md); the design and its reasons are [`DESIGN.md`](DESIGN.md).
 
-**Status: built, host-simulated.** The four ports compile from this tree; the three that existed before it (`s12x-xgate`, `s12-sci`, `lpc55-flexcomm`) compile each of their
+**Status: built.** It runs on parts inside the four ports (their records); it has no record of its own. The four ports compile from this tree; the three that existed before it (`s12x-xgate`, `s12-sci`, `lpc55-flexcomm`) compile each of their
 builds to the same tokens as before the tree existed (the eleven LPC55 target images are byte-identical, `DESIGN.md` section 12). The direct-call form and the lite adapter run on the host against the S12 SCI register model
 with every lite bench scenario; the S08PA port (`../s08pa-sci/`), the first to use them, has run once on a part in a bench image
 (its record: [`tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/`](../../tests/results/s08pa-sci/2026-12-01-mc9s08pa32-class-responder/RECORD.md)), not yet in a field build.

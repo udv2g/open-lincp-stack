@@ -74,8 +74,6 @@ LINK = re.compile(r"\]\(((?:\.\./)*tests/results/([^/)]+)/([^/)]+)/?(?:RECORD\.m
 STATUS_GAPS = {
     "common": "the shared skeleton has a README status (built, host-simulated) and a ports/README.md row but no matrix row and no record of its own; its builds are "
               "the ports' builds",
-    "lpc55-flexcomm": "README: builds and host-simulated with no link to a record per word (the target build records exist under tests/results/lpc55-flexcomm/)",
-    "s12x-xgate": "tested is linked to its record; builds and host-simulated have no record of their own, and docs/HARDWARE-MATRIX.md names tested only",
 }
 
 

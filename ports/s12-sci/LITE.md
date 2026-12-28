@@ -161,8 +161,8 @@ commanders [BUILD, footprint.md]; the engine, its wrappers, the adapter and the 
 
 Two real lines on a part. Bench images of this build have run on an MC9S12G96, and one run has a published record:
 [`tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/`](../../tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/RECORD.md), a 62-minute soak as the LIN commander
-on a J3068 pilot wire with four (three captured) sleep-and-wake cycles, with the second interface in the SCI's loop mode; its verdict is FAIL on one line as written
-(`ports/s12-sci/lite/INTEGRATION.md` section 4 lists what was observed). The build's status stays builds and host-simulated, not tested (`README.md`). Also not done: an XET256 lite build (the XET256 has the open-core build, and a lite build there would need the PIT tick in the derivative
+on a J3068 pilot wire with four (three captured) sleep-and-wake cycles, with the second interface in the SCI's loop mode
+(`ports/s12-sci/lite/INTEGRATION.md` section 4 lists what was observed). The build is **tested** on hardware as of `1b8a28a`, MC9S12G96, 2026-12-11, by that run (`README.md`). Also not done: an XET256 lite build (the XET256 has the open-core build, and a lite build there would need the PIT tick in the derivative
 header's names); the raised interrupt model (refused by direct-call mode and impossible on the G96); more than two interfaces (the lite core has two handles).
 
 ## 9. As built

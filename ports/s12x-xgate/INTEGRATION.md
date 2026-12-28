@@ -12,8 +12,8 @@ images ran on a part (section 6), compiled and linked with 0 errors; three of it
 78 and 81 of `linp_engine.c`, where an `#if` tests `defined(LINP_RAISED) && LINP_RAISED` and this port does not define `LINP_RAISED` (C4443: a macro an `#if`
 names is not defined and is read as 0). On an XET256 with a LIN transceiver, against a reference LIN node, it ran an hour with every error counter at 0 (section 6); sleep and wake worked in both
 directions (the record, with the bus captures: [`../../tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md`](../../tests/results/s12x-xgate/2026-10-20-xet256/RECORD.md); an early build of the port). The port's present files ran on an XET256 as a J3068 SE commander and as a J3068 EV responder against a J3068 reference node, each an hour in Op at version 2 with every error counter at 0
-(section 6; [commander](../../tests/results/s12x-xgate/2026-12-20-xet256-commander-soak/RECORD.md), [responder](../../tests/results/s12x-xgate/2026-12-20-xet256-responder-soak/RECORD.md)); they have not run sleep and wake on a part. What is not shown is listed in section 7. Status words as in [`../../docs/HARDWARE-MATRIX.md`](../../docs/HARDWARE-MATRIX.md): **tested** means run on a part, **builds**
-means compiled and linked, **host-simulated** means run against the models only.
+(section 6; [commander](../../tests/results/s12x-xgate/2026-12-20-xet256-commander-soak/RECORD.md), [responder](../../tests/results/s12x-xgate/2026-12-20-xet256-responder-soak/RECORD.md)); they have not run sleep and wake on a part. What is not shown is listed in section 7. Status words as in [`../../docs/HARDWARE-MATRIX.md`](../../docs/HARDWARE-MATRIX.md): the port is **tested** on hardware as of `1b8a28a`,
+MC9S12XET256, 2026-12-20.
 
 Tags: **[RM]** the reference manual, **[HOST]** shown by the host models, **[PART]** measured on a part, **[BUILD]** from a compile or link, **[ASSUMED]** an expectation to confirm.
 

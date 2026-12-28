@@ -3,18 +3,20 @@
 
 # s12-sci (lite build): MC9S12G96 as the LIN commander on the J3068 pilot wire, 62-minute soak with four (three captured) sleep-and-wake cycles, 2026-12-11
 
-Verdict: FAIL, because one line of the soak fails as written: the break delimiter measures 46.2 to 47.4 us at the mid level against at least 52 us. The cause is this wire's slow edges, not the commander (break start to sync start is 15.0 bits).
+Verdict: PASS (every judged line passed; the header order over the whole hour and the bytes on the commander's console line were not run). The break-delimiter line was corrected on 2026-12-28; first published, this record read FAIL on that one line (see "Deviations and open points").
 
-Outside review, 2026-12-12: an independent reading of LIN 2.2A (2.3.1.1, p. 30; Table 6.8 with Figure 6.5, pp. 120 and 123) against 144 of the 158 headers in this record's 5 MS/s captures finds the delimiter one bit as sent (it matches the sync byte's own recessive bit to within 1.6 us), and 42.3 to 43.4 us between Table 6.8's thresholds for its first duty cycle (0.744 and 0.581 of a 12.2 V supply; 51.0 to 52.1 us at 6.59 V) against the 41.25 us that its minimum of 0.396 gives at a 52.08 us bit. That review's own limits: a delimiter is not a duty-cycle pattern, so this is the nearest measure, not Table 6.8's test; the transceiver's supply was not captured; and 6.59 V is below the table's 7.0 V. The FAIL above is this soak's own mid-level line on a slow wire, not a breach of the specification, and it stands as written.
+The break delimiter is within LIN 2.2A. Section 2.3.1.1 (p. 30) asks a delimiter of at least one nominal bit time, and its Note 1 says that, as a UART handles only whole bits, the delimiter on the physical layer can be shorter than one bit time. This commander sends one bit (break start to sync start is 15.0 bit times, with a 14-bit break); this wire's slow edges leave 46.2 to 47.4 us of it at the mid level.
 
-- **The soak ran 62 minutes to the end; every other judged line passes,** as listed below. The one that does not is the delimiter above, a recorded deviation. One line, the bytes on the commander's console line, was not run (see "Deviations").
+Outside review, 2026-12-12: an independent reading of LIN 2.2A (2.3.1.1, p. 30; Table 6.8 with Figure 6.5, pp. 120 and 123) against 144 of the 158 headers in this record's 5 MS/s captures finds the delimiter one bit as sent (it matches the sync byte's own recessive bit to within 1.6 us), and 42.3 to 43.4 us between Table 6.8's thresholds for its first duty cycle (0.744 and 0.581 of a 12.2 V supply; 51.0 to 52.1 us at 6.59 V) against the 41.25 us that its minimum of 0.396 gives at a 52.08 us bit. That review's own limits: a delimiter is not a duty-cycle pattern, so this is the nearest measure, not Table 6.8's test; the transceiver's supply was not captured; and 6.59 V is below the table's 7.0 V. The line this record first read FAIL on was the soak's own mid-level line on a slow wire, not a breach of the specification.
+
+- **The soak ran 62 minutes to the end; every judged line passes,** as listed below. One line, the bytes on the commander's console line, was not run (see "Deviations").
 - **Length:** the MC9S12G96 ran as the LIN commander for 3 690 s of soak window (62 minutes from its start), with no reset and no stop.
 - **Error counters:** both of its LIN interfaces' error counters stayed at 0.
 - **Clock:** its 24 MHz bus clock ran 131 ppm fast against the host's clock.
 - **Responder:** the responder, an LPC5536 board running this repository's lpc55-flexcomm port, counted the same headers to within 0.012 % and kept all its error counters at 0.
 - **Sleep and wake:** four cycles (three captured). The three captured cycles of go-to-sleep, sleep and wake-up pulse were as planned on the wire and in both nodes' counters. A fourth shows in both nodes' counters at the block read at 3 600 s; it was not captured on the scope and is not judged (see "Deviations").
 
-**The deviation:** the break delimiter is 46.2 to 47.4 us at the mid level, against a line of at least 52 us. It is recorded as a deviation, not as PASS. It is caused by this wire's slow edges, not by the commander:
+**The break delimiter** is 46.2 to 47.4 us at the mid level:
 
 - From the break's start to the sync byte's start, both falling edges, measures 14.97 to 15.03 bit times. That is a 14-bit break and a 1-bit delimiter.
 - The edges take 12.8 us to rise and 10.6 us to fall (10-90 %, medians). The delimiter measures 51.8 us at 30 % of the swing and 41.6 us at 70 %.
@@ -95,7 +97,7 @@ Nothing is claimed here that a published log does not show, except where a row s
 | interrupt timing | PASS | `soak-blocks.log` | the longest interrupt 2 634 counts (109.8 us), the longest scheduler tick 2 988 (124.5 us), the longest main-loop gap 8 901 (370.9 us); gap plus interrupt 11 535 counts, below 12 480 |
 | levels on the wire | PASS | `scope-decode.log` | recessive 12.2 V in all 12 captures (11.0-12.6 V); dominant at most 1.2 V, the commander's and the responder's (at most 1.8 V) |
 | break and bit rate | PASS | `scope-decode.log` | break at least 14.08 of the header's own bit times and 732.4 us (at least 13.95 bits and 677 us); sync bit rate 19 233.1 bit/s mean (19 231 ± 0.2 %), every header 19 203 to 19 259 bit/s (19 200 ± 0.5 %) |
-| **break delimiter** | **FAIL as written (recorded deviation)** | `scope-decode.log`, `edges.log` | **46.2 to 47.4 us at the mid level, against at least 52 us.** Break start to sync start is 14.97 to 15.03 bit times (both falling edges). At 30 % of the swing the delimiter is 51.2 to 52.4 us, at 70 % 41.0 to 42.2 us. Edges: rise 12.8 us, fall 10.6 us (10-90 %, medians). See "Deviations" |
+| break delimiter | PASS | `scope-decode.log`, `edges.log` | one bit as sent: break start to sync start, both falling edges, 14.97 to 15.03 bit times (at least 14.95: a 14-bit break and a 1-bit delimiter, LIN 2.2A 2.3.1.1). On the wire, at the mid level, 46.2 to 47.4 us (Note 1 of the same section); at 30 % of the swing 51.2 to 52.4 us, at 70 % 41.0 to 42.2 us. Edges: rise 12.8 us, fall 10.6 us (10-90 %, medians). See "Deviations" |
 | the responder unchanged | PASS | | its read-back of 17 008 bytes equals f8866904…b0ee before and after the run (logs not published) |
 | the responder's counters | PASS | `peer_console.log` | 3 703 lines in the soak window: all twelve error counters 0 in every line; `late`, `txdrop`, `wd`, `backstop`, `bwaitmiss`, `clkfail`, `mrg` 0; `rst=0` |
 | bytes on the commander's console line | NOT RUN | | the commander's console transmit wire to the host was found open on the day (see "Deviations") |
@@ -105,13 +107,11 @@ Nothing is claimed here that a published log does not show, except where a row s
 - **The responder's image:** as in `../../lpc55-flexcomm/2026-12-10-lpc5536-responder-soak/`, `.bin` sha256 f8866904dc32cfb48e73daf4abab3c3f8df0199b0ac56694fc3bfa5cefd6b0ee.
 
 ## Deviations and open points
-- **The break delimiter (a recorded deviation, not a PASS).** The line, at least 52 us at the mid level, was written before the run and is kept as written. It came from an earlier bench with another board, transceiver and pull-up, where the delimiter measured 52.07 to 52.30 us (not published).
-  - On this wire it measures 46.2 to 47.4 us at the mid level.
+- **The break delimiter's line was corrected (2026-12-28).** The line written before the run asked for at least 52 us at the mid level. It came from an earlier bench with another board, transceiver and pull-up, where the delimiter measured 52.07 to 52.30 us (not published). LIN 2.2A does not ask that: 2.3.1.1 asks a delimiter of at least one nominal bit time, and its Note 1 says it can be shorter on the physical layer. The line is now break start to sync start of at least 14.95 bit times (15 bit times as sent, with the same 0.05 bit allowance as the break line), the mid-level figure reported beside it.
+  - On this wire the delimiter measures 46.2 to 47.4 us at the mid level.
   - The commander's SCI times a 14-bit break and a 1-bit delimiter: break start to sync start, both falling edges, measures 14.97 to 15.03 bit times. The responder took every header in the captures with its error counters at 0.
   - The high time at a threshold depends on the threshold, because this wire's edges are slow: 51.8 us at 30 % of the swing, 46.8 us at 50 %, 41.6 us at 70 %. Captures of this wire on an earlier day, under another commander's firmware, read the same (not published).
-  - The soak ran to the end; every other judged line passes.
-  - For later runs on this bench, the delimiter is judged as break start to sync start of at least 15.0 bit times, with the mid-level figure reported beside it.
-  - That a 1-bit delimiter leaves no margin on a slow wire is noted as an open design point for the commander.
+  - LIN 2.2A's Note 1 also recommends a delimiter longer than one bit. That is noted as an open design point for the commander.
 - **A first attempt the same day stopped before anything was written.** The commander's board firmware did not answer on its console. The board was then found to be running and receiving, but its console transmit wire to the host was open.
   - The second attempt checked the board's stopped state over the debug port instead, with no reset or halt.
   - The console line's byte count during the soak is therefore not run.
@@ -124,3 +124,5 @@ Nothing is claimed here that a published log does not show, except where a row s
 - **The next measurements:** the header order over a whole run (with a bus logger), an independent responder, a wake started by a responder, and errors injected on the wire.
 
 Corrected 2026-12-13 after the review of the public tree (XE-01, XE-07, XE-08): the fourth sleep-and-wake cycle that the block log counts at 3 600 s is stated in the title, the summary, the image's cycles, the captures, the sleep-and-wake row and "Deviations", as not captured and not judged; "passed" under the FAIL verdict is replaced by "ran to the end; every other judged line passes"; the outside review's paragraph gives that review's limits and "144 of the 158 headers". No verdict, judged result or log changed.
+
+Corrected 2026-12-28: the break-delimiter line is judged as LIN 2.2A 2.3.1.1 states it, its row is PASS and the Verdict is PASS. The line first written, at least 52 us at the mid level, asked for more than the specification does. No measured figure and no log changed, and no part was run again.

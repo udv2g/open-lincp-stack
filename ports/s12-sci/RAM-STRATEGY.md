@@ -78,7 +78,7 @@ Saved bytes are for the two-commander build unless said; "built" means in this r
 | (d3) a frame subset per interface | 8 B of data and 2 of flags per frame the interface does not use (flash: 11 more) | the LDF is the same file on both interfaces; if one interface needs fewer frames the generator needs a per-interface frame filter | not built |
 | (d4) bit-packed frame and updating flags | 46 B to 6 B per interface (23 frames at 1 bit each, two tables): 80 [CALC] | the core indexes the tables by byte and the generated accessors by name; a core change, only reasonable in the lite core | folded into (e) |
 | **(f) the stack** (`STACKSIZE 0x800`) | the high-water mark is not known; every byte below 2048 that it never touches | none for LIN; the CPU engine adds the engine's and the drain's frames to the interrupt that a vendor driver's routine had (not measured), the routine runs at the one level of the RTI, so one frame deep | the application's to measure: fill the stack with a pattern, run the soak, read the untouched bytes |
-| **(e) a lite core** | about 215 to 230 per interface, section 5 | the lite core, `lite/`, with a differential run against the open core | built as a core, host-simulated; the adapters from the S12 engines to its seam are not written yet (`lite/DESIGN.md`) |
+| **(e) a lite core** | about 215 to 230 per interface, section 5 | the lite core, `lite/`, with a differential run against the open core | built as a core; since then adapted to the shared CPU engine and run on a part, on the G96 (`LITE.md`); no adapter for the XGATE engine yet (`lite/DESIGN.md`) |
 
 ### What the levers add up to (two commanders)
 

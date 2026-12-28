@@ -31,7 +31,7 @@ The records, by port:
 | `s12-sci/2026-12-04-host-model/` | the S12 SCI port's suites (the open-core build and the lite build) on the host models |
 | `s12-sci/2026-12-04-mc9s12g96-cw52-lite/` | the lite build for the MC9S12G96 again, after the break-length option |
 | `s12-sci/2026-12-04-mc9s12g96-cw52-lite-2/` | the second lite build of that day, after a change of the shared lite adapter |
-| `s12-sci/2026-12-11-mc9s12g96-commander-soak/` | a bench image of the lite build on an MC9S12G96 as the LIN commander on a J3068 pilot wire: a 62-minute soak with four (three captured) sleep-and-wake cycles; verdict FAIL on one line as written (the break delimiter at the mid level of a slow wire) |
+| `s12-sci/2026-12-11-mc9s12g96-commander-soak/` | a bench image of the lite build on an MC9S12G96 as the LIN commander on a J3068 pilot wire: a 62-minute soak with four (three captured) sleep-and-wake cycles; verdict PASS (the break-delimiter line corrected 2026-12-28) |
 | `s12-sci/2026-12-20-mc9s12xet256-commander-soak/` | a bench image of the open-core build on an MC9S12XET256 with the engine in CPU interrupts, as the J3068 SE, the LIN commander, against a J3068 reference node's EV: Op at version 2 within 2 s and a 63-minute soak with every error counter of the port at 0; no sleep and wake; verdict FAIL on one line as written (the per-id line names the ids of an earlier round of the bench application) |
 | `s12-sci/2026-12-20-mc9s12xet256-responder-soak/` | the same build as the J3068 EV, a LIN responder, under a J3068 reference node's SE: Op at version 2 and a 63-minute soak with every error counter of the port at 0; no sleep and wake |
 

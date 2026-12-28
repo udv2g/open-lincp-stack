@@ -42,8 +42,8 @@ python3 -I tests/review/run_repros.py        # the host reproducers of the defec
 
 * Python code is standard library only. C code that a port or the core builds on a small embedded compiler is C90 (see
   [`docs/compilers.md`](docs/compilers.md)); host-only test code may be C99.
-* A new port ships with its host tests under `tests/ports/<name>/` and says honestly what was proved: **tested** on silicon,
-  **builds**, or **host-simulated** (`docs/HARDWARE-MATRIX.md`).
+* A new port ships with its host tests under `tests/ports/<name>/` and says honestly what was proved: **tested** on hardware
+  (as of a revision, on a named part and date), **builds**, or **host-simulated** (`docs/HARDWARE-MATRIX.md`).
 
 ## Reporting a defect
 

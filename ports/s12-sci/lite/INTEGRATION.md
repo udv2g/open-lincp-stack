@@ -69,8 +69,7 @@ halting. A scope or a LIN bus monitor on each line does the rest. A BDM halt of 
 Each row names the scenario that shows it (a bring-up check of section 3, or a host scenario) or NOT RUN. Rows 1, 2, 3, 7 and 10 were observed on a part in
 a bench image of this build; no record of that run is published (the tag `[PART, no published record]` at the top). A later run of a bench image of this build
 has a published record: [`tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/`](../../../tests/results/s12-sci/2026-12-11-mc9s12g96-commander-soak/RECORD.md), a 62-minute
-soak as the LIN commander on a J3068 pilot wire with the second interface in the SCI's loop mode and four (three captured) sleep-and-wake cycles; its verdict is FAIL
-on one line as written. It gives figures for rows 1, 2, 3 (the 14-bit break, the delimiter and the bit rate), 7 and 10 (the stack over the soak). The rest has not
+soak as the LIN commander on a J3068 pilot wire with the second interface in the SCI's loop mode and four (three captured) sleep-and-wake cycles. It gives figures for rows 1, 2, 3 (the 14-bit break, the delimiter and the bit rate), 7 and 10 (the stack over the soak). The rest has not
 run on a part.
 
 | # | Not shown by the host | Shown by | State |

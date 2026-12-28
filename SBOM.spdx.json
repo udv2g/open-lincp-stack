@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "open-lincp-stack-0.1.0",
-  "documentNamespace": "https://github.com/udv2g/open-lincp-stack/spdx/d72321078d21298dfcc546a947cc7daaad70fa0afa48996fea06e0d7364e51c4",
+  "documentNamespace": "https://github.com/udv2g/open-lincp-stack/spdx/f4bb761011fc80a5908735f0dcc481e23c7031f5ba458fe3a826f51b45e578b3",
   "creationInfo": {
-    "created": "2026-12-20T23:10:41Z",
+    "created": "2026-12-28T16:58:16Z",
     "creators": [
       "Organization: Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
       "Tool: open-lincp-stack-export-1"
@@ -32,7 +32,7 @@
       "originator": "Organization: Systems and Standards Group, Institute of Energy Conversion, University of Delaware",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "baf9b024e96297c1cef98ff3ea79db9b4aa71fe0"
+        "packageVerificationCodeValue": "43cdc7c1dbe165b88dbc9574bf20623fe558e122"
       },
       "licenseDeclared": "BSD-3-Clause",
       "licenseConcluded": "BSD-3-Clause",
@@ -113,11 +113,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a41aca68000cb237a9c9340c69723c15c39f1959"
+          "checksumValue": "9ed79755988ac34b7680d0ed13417ea57ad13aa5"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "5901fc6112ec2d00c48cc445722174b8e1dffdb25f5a18712c73a1fff481423f"
+          "checksumValue": "16d62c945ab28a313bbd4555ab9e85939c077cc39fca58735ff5ca473dc173ea"
         }
       ],
       "fileTypes": [
@@ -158,11 +158,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "aff30537c83168c1e3a012e66a569eda64b206d5"
+          "checksumValue": "758059f48e61bd1c10219db72d6ebd4c81d7dcab"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "dfe7f0c908a5cb34e3ae783f5706d3897befceb51ead0759950d02d8faa1cc67"
+          "checksumValue": "9c2470e89b41834b9b21aba5f31e1ab94900c17420cbd8b9f106a3d4d28317d8"
         }
       ],
       "fileTypes": [
@@ -271,11 +271,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "1d774cb692201dd63c295de2f211d88bf8c03ffd"
+          "checksumValue": "a39e4a9bef1483e77e6705d16c7833fde7db1dcb"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "4daea58f44d3245a379281a9e16bfe733aa06371768a318a00d077d8e8a4ee8f"
+          "checksumValue": "f93ec9ed86ed8cfd6b70d2aaf59abc601e20919a455c7400a65ed2b7f3967b17"
         }
       ],
       "fileTypes": [
@@ -315,11 +315,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "63f0c6270689f95474bf1074e24af847e7f9ea69"
+          "checksumValue": "55f9d1006b61cd5fc29bc886535768c2ecd8b04a"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "17be0036c13f9fdb3aa8e7e9b169b47f58b048ce9b3ccf89e6aac58faa25cbde"
+          "checksumValue": "c7919b84551d0aa535d6176fe41669d764fcc01e215f3632edfe7b3e4b7c7bd5"
         }
       ],
       "fileTypes": [
@@ -1095,11 +1095,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "da077e047f3edf3a472a86b89486b870228894cd"
+          "checksumValue": "f07bfb7faff6a0a0a9cb1e4870ddad5737d0d10c"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "4dc807407d4604911ebb2709373846222050d372f67e60dc67d94d48791254fa"
+          "checksumValue": "c65335496d03eaa9fe4c0b6a949ee4ee02a55a644553a9826982d68a9c3d81c9"
         }
       ],
       "fileTypes": [
@@ -1140,11 +1140,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f062752487ef6972d3a256b725d291211e2d5f66"
+          "checksumValue": "04ddd96962b7d9a4e06cc52b52db7041e1601ffe"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "55d18adcb3ad5e36367c8ab159dd4f91d10a1576c2d705c5b3d67fe2db353f8c"
+          "checksumValue": "61ae510270a3ba15df05ea874ce9bc850b198fe53b4475570212aa5d70bec3d8"
         }
       ],
       "fileTypes": [
@@ -1448,11 +1448,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "e735e73f8a0b2391df417b111f0d7cdfda9a2961"
+          "checksumValue": "129cb21617d8a9156b502638e392f9916b6de6f9"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "fe62d6f94f1623b0da6486902381179ff1fab1ef6a618cc1945228fd82567b51"
+          "checksumValue": "b6e97e063751ae37549fe31a03832540556f03122c9ae8315122c7ce1bc4632e"
         }
       ],
       "fileTypes": [
@@ -1492,11 +1492,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c6112e212e424585432c63e1660cac8d45af90e6"
+          "checksumValue": "f5a8258eb375e6f25e091d8c7ac1ac3869c6ade0"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "a03dc11f01725412901a30129e0f71a0e54d079165dea491ff5241a29fdeb312"
+          "checksumValue": "7ada2a3eadcd7962f3d3399ddfc8082833ef6f075e15b11570948b74b653840d"
         }
       ],
       "fileTypes": [
@@ -1822,11 +1822,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "63aea4fc735f0c4f0fce11e35dbd5405aac23aa1"
+          "checksumValue": "81d4fac5e745afaa1283eb524b72f1f80b6d3b81"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "457541f0b84022efb3469a08c679860df8e2dd6c20390c0ea1d9bcfe412e34ad"
+          "checksumValue": "422fb54ba699631bc222b7407489412eedb5d84291e103d4b17101cd3409aef9"
         }
       ],
       "fileTypes": [
@@ -2042,11 +2042,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "2a7da05caec5dc10f3173fbc137bb91a4b6475f7"
+          "checksumValue": "f209f70e5a31db749a5f28e992390a448ac2f383"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "fab47b8a33d417a33159ab90a1f6aa2159ea4b3d68cccbc9354317a645ad23ba"
+          "checksumValue": "96bb05b7e04c86c23ad896d01e961cfeccda7bffc610ab00b181588c8b60c7a8"
         }
       ],
       "fileTypes": [
@@ -2064,11 +2064,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "75d9ec4f69c00f257a44154f5bb9c28a16e61b89"
+          "checksumValue": "debeb53fda5027f79de9971b6cbe27caafa808c5"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "7b34f2b594ca57621bc77363588e909783c138304d29c265bb3567c6ee3e64c3"
+          "checksumValue": "7aa47fdc4a2e355e02a59098ea5194654904b94e3053b04ce31ae85d3da4f607"
         }
       ],
       "fileTypes": [
@@ -2108,11 +2108,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0230b2feb7c17d22b59a1a009b79dd9faf5503fe"
+          "checksumValue": "574d04e0e664404650fd39bc446f6feca40d9583"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "d77b84566d5010122cbbcfc7045d289b7849235db7d482202d90916b419764f9"
+          "checksumValue": "ddbe1fb1d226c831db83a63a00058f6e9614758da3a0d7f0a8443509f869ec2d"
         }
       ],
       "fileTypes": [
@@ -2130,11 +2130,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "97d71b4afd8ac6bf642e1005cb69046fdb2f777c"
+          "checksumValue": "30768e44a210271fa908a11c31d948d54ac116ab"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "e68d30d8a22ec015ee64f45230febe06ee19774d1edd0191824bf91c18093563"
+          "checksumValue": "1cd0b44a2b3d3cd69be5bc50c47eb6e82c943fd25613385aaaf3740db42bfd34"
         }
       ],
       "fileTypes": [
@@ -2262,11 +2262,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "22c3603c50cf2ec60a9b4d43195bd76cbb36eb61"
+          "checksumValue": "4bac5b6c888d16c2b7659cec3d210c1d241d4780"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "36dfe2e15dd4ac7ba31c50eb3410d852c6665bab5b89567cc4c10c524563e8b1"
+          "checksumValue": "9f5e5fc5d8fe07b4b9496b8b384c87507d914a10d46a766d1ceda32684223ee9"
         }
       ],
       "fileTypes": [
@@ -2592,11 +2592,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "71c2d22b57011954d20daf488057702725c5ea67"
+          "checksumValue": "a021e90a5e4c359d57238f1cd38e5bb66c3dc70a"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "0c07aa3ff669baf16accdabf99c3510ade50a46910804d546c8f076f6d25213d"
+          "checksumValue": "a51abbfb52ae0ac5149ec5ae32885926acf2557514d4f3a420dae38046cbc967"
         }
       ],
       "fileTypes": [
@@ -2636,11 +2636,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "069f1a8ed67c7e0df9e0bf460759545f896bbdf2"
+          "checksumValue": "042fceaca43e8890bfdd5e1b3e4f760a19491200"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "f67c6c305d4d66666917ed44f454a236ed2f4a466e7e344ed41bc2d7ac55f1d1"
+          "checksumValue": "62437b551a5a50a5ce33337f896fa60c3473684e8990fd82c0677b3be42c66f1"
         }
       ],
       "fileTypes": [
@@ -6336,11 +6336,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "17025bff16f5c137295770c9625a840dd0ee24e6"
+          "checksumValue": "8e60a776643571a38b8675d8db8892dfd92d8658"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "60b629f8872d71c5709a2f85da672aca90b7de79c1e090c72e442d15fa81d20c"
+          "checksumValue": "1f4836cad5487edcbebc6c316381986fe0811b9b1e5f65da2149b1cf64b1dacb"
         }
       ],
       "fileTypes": [
@@ -10203,11 +10203,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "b71771f9ba282de2b827c357c996c74a2ae21739"
+          "checksumValue": "e758f5e79015446aa29f84785e91e923e512320b"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "cd89db003d61b4061d97101dbb3af3685111e14a7831e7bca1b39a9056e89f0e"
+          "checksumValue": "464e4c93829945d8556c437b883bc826d4a5c486206b863b333e845aa765e34d"
         }
       ],
       "fileTypes": [
@@ -10225,11 +10225,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "78eec07a4d8188d1f6521b4527339c8239fb04aa"
+          "checksumValue": "c6edd336165a0172f5759a98b01846940226d598"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "bf094e52293f3b48c88c571747b9d1a9daf08cbedf84c201f289b82007c3ffb3"
+          "checksumValue": "a21c33f0a2d26065afd64b732f714dda221f4c9afdff620838edde10ef4c45f9"
         }
       ],
       "fileTypes": [
@@ -19237,11 +19237,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "8545941e6c29d88675554e2a1105b37367320737"
+          "checksumValue": "a416960508c090b31a43b430fe9355f3a43e242f"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "de25ef701ea0654d1089b231a9c45df72e495fb4eb35788d1499dbe79c873732"
+          "checksumValue": "0a8021709724607991f6cb5646bf059dcd86ae7c5a5e11d4846c940459809907"
         }
       ],
       "fileTypes": [
